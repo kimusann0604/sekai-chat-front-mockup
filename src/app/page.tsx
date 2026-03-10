@@ -11,14 +11,14 @@ export default function LandingPage() {
     <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-pink-50">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <h1 className="text-xl font-bold gradient-text">CharacterChat</h1>
+        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+          <h1 className="text-xl font-bold gradient-text">Sekai Chat</h1>
           <LanguageSwitcher locale={locale} onToggle={toggleLocale} />
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex flex-col items-center justify-center min-h-screen px-4 pt-16">
+      <main className="flex flex-col items-center justify-center min-h-screen px-4 pt-16 max-w-7xl mx-auto w-full">
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-6xl font-bold mb-6">
             <span className="gradient-text">{t('landing.title')}</span>

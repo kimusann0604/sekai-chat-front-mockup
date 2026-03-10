@@ -39,7 +39,7 @@ const initialCharacters: Character[] = [
     personality: '落ち着いていて知的。でも好きな人の前では素直になれない。',
     voiceSetting: 'female',
     extendedSettings: '好きなもの: 読書、コーヒー / 苦手なもの: 虫',
-    imageUrl: '/characters/sample2.gif',
+    imageUrl: '/characters/sample1.gif',
     isPublished: true,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
