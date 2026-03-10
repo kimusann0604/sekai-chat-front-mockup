@@ -13,14 +13,9 @@ Every screen in the app renders with a consistent dark theme, adapts to desktop 
 <decisions>
 ## Implementation Decisions
 
-### Dark Theme Color System
-- Base background: dark gray (#1a1a2e ~ #2d2d44) — OnlyFans-style, not pure black
-- Accent colors: keep existing pink (#FF6B9D) as main CTA and teal (#14B8A6) as sub-accent — both pop well on dark backgrounds
-- Text color: off-white (#E5E7EB ~ #F3F4F6) — easy on the eyes, balanced contrast
-- Card boundaries: subtle gray borders (not background-color differentiation) — clean separation like OnlyFans
-- Existing CSS component classes (`.card`, `.btn-gradient`, `.btn-outline`, `.input-field`, `.textarea-field`) must be rewritten for dark theme
-- CSS custom properties in `:root` must be updated to dark palette
-- `body` class changed from `bg-white` to dark background
+### Color System
+- **DECISION OVERRIDE (2026-03-10):** Keep current white/light theme as-is. No dark theme conversion.
+- Existing colors remain: primary (#1A2B3C), secondary (#FF6B9D), teal (#14B8A6), background (#FFFFFF)
 
 ### Age Verification Gate
 - Full-screen block — no content visible behind the gate
