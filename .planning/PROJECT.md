@@ -16,15 +16,23 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 
 ### Active
 
-- [ ] Creator KPI dashboard with per-character graphs (impressions, conversations) — OnlyFans/Pornhub creator page inspired
-- [ ] Creator character upload flow — multiple images/sketches with clear multi-upload UI
-- [ ] Creator character profile setup — name, personality, backstory, pricing settings
-- [ ] User browsing/discovery — find and preview characters
-- [ ] User payment page — shown before chat, click-through mock (pay and proceed)
-- [ ] User chat/interaction page — eroge-style layout: large character video/animation area, narrow chat sidebar
-- [ ] Responsive design — both mobile and desktop layouts equally prioritized
-- [ ] Real character images and video screenshots inserted into the mockup
-- [ ] Mobile chat layout — same principle: large character area, compact chat thread
+**Landing Page (Feedback 2 & 3):**
+- [ ] User→Creator nav order, C2C marketplace hero messaging, shop nav, social proof numbers
+- [ ] Login/account creation screen, user-focused entry (creators via MyPage)
+
+**User Flow:**
+- [ ] Character browse grid with creator name, attribute tags, play/view counts, likes, comments, custom thumbnails
+- [ ] Character profile detail, pricing tiers, payment gate mock
+- [ ] Center-aligned chat layout (novel game style): character centerpiece, input below, voice-style text, toggleable log
+- [ ] Chat social features: profile modal, favorites, shop link, like/comment
+
+**Creator Flow:**
+- [ ] Dashboard: KPI summary at top, per-character graphs, publish status (draft/public/limited), sort/filter, test→edit order
+- [ ] Upload: image-first layout, multi-image grid, guideline consent, required tags, pricing
+- [ ] Per-character analytics with graphs and earnings breakdown
+
+**Foundation:**
+- [ ] Dark theme, responsive layouts, real character images/video, age gate
 
 ### Out of Scope
 
@@ -39,8 +47,12 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 - Existing Next.js + Tailwind CSS project (brownfield)
 - Design references: OnlyFans (creator dashboard, monetization flow), Pornhub (creator page layout), Character.AI (chat interaction feel)
 - Mixed aesthetic: adult platform dark theme layout + modern AI chat interaction feel
-- Feedback received from stakeholders captured in `FEEDBACK-v1.md`
-- Character display: large video/animation area is the centerpiece of the user experience
+- Three rounds of stakeholder feedback integrated (Iguchi, Komine, Hashimoto) — see `.planning/feedback/`
+- Komine: C2C marketplace identity must be visible (shop nav, social proof, User→Creator order, monetization teaser)
+- Komine: Center-aligned chat layout (novel game style) to reduce eye movement, voice-style text
+- Hashimoto: User-focused entry, login/account screen, attribute tags, likes/comments, creator name on cards
+- Hashimoto: Chat input below character, toggleable log, publish status 3-tier
+- Character display: center-aligned with character as visual centerpiece, input below
 - Multi-image upload: UI must make it immediately obvious that multiple images/sketches can be uploaded
 
 ## Constraints
@@ -56,8 +68,8 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 |----------|-----------|---------|
 | Frontend-only mockup | Dev agency needs visual reference, not working prototype | — Pending |
 | OnlyFans + Pornhub + Character.AI hybrid design | Mix of adult platform layout with AI chat interaction feel | — Pending |
-| Eroge-style chat layout | Large character video area, narrow chat — immersive experience | — Pending |
+| Center-aligned chat layout | Novel game style — input below character, reduces L-R eye movement (revised from eroge sidebar per Komine/Hashimoto feedback) | — Pending |
 | Click-through payment mock | Shows payment UI, user clicks pay and proceeds to chat | — Pending |
 
 ---
-*Last updated: 2026-03-10 after initialization*
+*Last updated: 2026-03-10 after v1 revision (3 stakeholder feedbacks integrated)*

@@ -1,6 +1,7 @@
 # Requirements: Sekai Chat
 
 **Defined:** 2026-03-10
+**Revised:** 2026-03-10 (integrated feedback from Iguchi, Komine, Hashimoto)
 **Core Value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
 
 ## v1 Requirements
@@ -14,11 +15,27 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 - [ ] **FOUND-03**: Real character images and video screenshots inserted into mockup
 - [ ] **FOUND-04**: Age gate screen shown on first visit
 
+### Landing Page
+
+- [ ] **TOP-01**: User → Creator nav order in global navigation (users are primary audience)
+- [ ] **TOP-02**: Hero section includes C2C marketplace messaging ("creator-powered platform")
+- [ ] **TOP-03**: Social proof numbers displayed (registered characters, active users, etc.)
+- [ ] **TOP-04**: Shop/store link in global navigation bar
+- [ ] **TOP-05**: Creator monetization teaser link on creator section
+- [ ] **TOP-06**: Login/account creation screen mockup
+- [ ] **TOP-07**: User-focused entry point (character browsing first, creator tools in MyPage area)
+
 ### User - Browse
 
-- [ ] **BROWSE-01**: User can view a grid of character cards with thumbnail, name, tagline, and price indicator
+- [ ] **BROWSE-01**: User can view character card grid with thumbnail, name, tagline, and price indicator
 - [ ] **BROWSE-02**: User can filter/sort characters by tags, price, or popularity
 - [ ] **BROWSE-03**: Character cards display IP certification badge for verified creators
+- [ ] **BROWSE-04**: Creator name displayed on character cards
+- [ ] **BROWSE-05**: Attribute tags displayed on character cards
+- [ ] **BROWSE-06**: Play/view count displayed on character cards
+- [ ] **BROWSE-07**: Like count displayed on character cards
+- [ ] **BROWSE-08**: Comment count/preview accessible on characters
+- [ ] **BROWSE-09**: Creator-customizable thumbnail on character cards
 
 ### User - Character Profile
 
@@ -33,23 +50,34 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### User - Chat
 
-- [ ] **CHAT-01**: Desktop chat page has eroge-style layout: large character video/animation area (~70% width) + narrow chat sidebar (~30%)
-- [ ] **CHAT-02**: Mobile chat page has character display area (top ~60% of viewport) and compact chat thread below
-- [ ] **CHAT-03**: Chat shows static message bubbles as design reference with "AI typing..." indicator placeholder
-- [ ] **CHAT-04**: Character video/animation area is the visual centerpiece of the experience
+- [ ] **CHAT-01**: Center-aligned layout with character visual as centerpiece, text input positioned below character area
+- [ ] **CHAT-02**: Mobile chat: character area top, input below, compact layout
+- [ ] **CHAT-03**: Voice playback style text display at bottom of character area (character "speaks")
+- [ ] **CHAT-04**: Toggleable chat log (show/hide button, not always visible)
+- [ ] **CHAT-05**: Character profile modal/link from chat header with tags displayed
+- [ ] **CHAT-06**: Favorite/bookmark button in chat header
+- [ ] **CHAT-07**: Shop link (subtle cart icon) in chat interface
+- [ ] **CHAT-08**: Like/comment on character accessible from chat screen
 
 ### Creator - Dashboard
 
-- [ ] **DASH-01**: Creator can view dashboard home with overview of all their characters and aggregate stats
-- [ ] **DASH-02**: Creator can see per-character KPI cards with impression and conversation count graphs
+- [ ] **DASH-01**: Dashboard home with overview of all characters and aggregate stats
+- [ ] **DASH-02**: Per-character KPI cards with impression and conversation count graphs
 - [ ] **DASH-03**: Dashboard design references OnlyFans/Pornhub creator page aesthetics
+- [ ] **DASH-04**: KPI summary stats (total revenue, active fans, total conversations) at top of dashboard
+- [ ] **DASH-05**: Publish status per character: draft / public / limited-public with toggle
+- [ ] **DASH-06**: Button order: "Chat test" (primary) → "Edit" (secondary) per character
+- [ ] **DASH-07**: Sort/filter/search controls for character list
 
 ### Creator - Upload
 
 - [ ] **UPLOAD-01**: Creator can upload multiple character images/sketches via a multi-slot grid UI
-- [ ] **UPLOAD-02**: Upload UI makes it immediately obvious that multiple files can be uploaded (drag-and-drop zone, thumbnails, add-more button)
-- [ ] **UPLOAD-03**: Creator can fill character profile: name, personality/backstory, tags
+- [ ] **UPLOAD-02**: Upload UI makes multi-file obvious (drag-and-drop zone, thumbnails, add-more button)
+- [ ] **UPLOAD-03**: Creator can fill character profile: name, personality/backstory, enhanced settings
 - [ ] **UPLOAD-04**: Creator can set pricing (subscription tier or per-access price)
+- [ ] **UPLOAD-05**: Image upload positioned at top (mobile: top row, desktop: 2-column left layout)
+- [ ] **UPLOAD-06**: Guideline consent popup/checkbox before character creation begins
+- [ ] **UPLOAD-07**: Tags field (required) for search, filter, and ranking purposes
 
 ### Creator - Analytics
 
@@ -58,7 +86,7 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### Creator - Management
 
-- [ ] **MGMT-01**: Creator can view list of all uploaded characters with status and key stats
+- [ ] **MGMT-01**: Creator can view list of all uploaded characters with publish status and key stats
 - [ ] **MGMT-02**: Creator can navigate to edit or view analytics for each character
 
 ## v2 Requirements
@@ -74,8 +102,17 @@ Deferred to future release. Tracked but not in current roadmap.
 ### Social
 
 - **SOCIAL-01**: User following/timeline feed
-- **SOCIAL-02**: Character review/comment system
-- **SOCIAL-03**: Creator-to-user messaging
+- **SOCIAL-02**: Creator-to-user messaging
+
+### AI Assistance
+
+- **AI-01**: AI auto-generate buttons for character personality/backstory settings
+- **AI-02**: AI-assisted profile completion suggestions
+
+### Engagement
+
+- **ENGAGE-01**: Relationship/intimacy level visualization in chat
+- **ENGAGE-02**: Character ranking system on browse page
 
 ### Admin
 
@@ -88,12 +125,14 @@ Deferred to future release. Tracked but not in current roadmap.
 |---------|--------|
 | Working AI chat responses | Frontend mockup only — no real AI integration |
 | Real payment processing | Mock payment flow only — no Stripe/card forms |
-| User authentication (login/signup) | No real auth needed for mockup |
+| Real user authentication | No real auth needed — login screen is mockup only |
 | Admin panel / moderation | Not relevant to visual reference for core product |
 | Creator live streaming | Separate major feature set, outside MVP |
 | Notification system | Secondary feature, adds noise to mockup |
 | Content piracy protection | Backend concern, not a mockup screen |
 | Social feed / following timeline | Social network complexity outside core product |
+| AI auto-generate for character settings | Deferred to v2 per Komine feedback |
+| Relationship/intimacy visualization | Deferred to v2 per Komine feedback |
 
 ## Traceability
 
@@ -101,39 +140,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 2 | Pending |
-| FOUND-03 | Phase 6 | Pending |
-| FOUND-04 | Phase 1 | Pending |
-| BROWSE-01 | Phase 3 | Pending |
-| BROWSE-02 | Phase 3 | Pending |
-| BROWSE-03 | Phase 3 | Pending |
-| PROFILE-01 | Phase 3 | Pending |
-| PROFILE-02 | Phase 3 | Pending |
-| PROFILE-03 | Phase 3 | Pending |
-| PAY-01 | Phase 3 | Pending |
-| PAY-02 | Phase 3 | Pending |
-| CHAT-01 | Phase 2 | Pending |
-| CHAT-02 | Phase 2 | Pending |
-| CHAT-03 | Phase 2 | Pending |
-| CHAT-04 | Phase 2 | Pending |
-| DASH-01 | Phase 5 | Pending |
-| DASH-02 | Phase 5 | Pending |
-| DASH-03 | Phase 5 | Pending |
-| UPLOAD-01 | Phase 4 | Pending |
-| UPLOAD-02 | Phase 4 | Pending |
-| UPLOAD-03 | Phase 4 | Pending |
-| UPLOAD-04 | Phase 4 | Pending |
-| ANALYTICS-01 | Phase 5 | Pending |
-| ANALYTICS-02 | Phase 5 | Pending |
-| MGMT-01 | Phase 5 | Pending |
-| MGMT-02 | Phase 5 | Pending |
+| (populated during roadmap creation) | | |
 
 **Coverage:**
-- v1 requirements: 27 total
-- Mapped to phases: 27
-- Unmapped: 0
+- v1 requirements: 51 total
+- Mapped to phases: 0 (pending roadmap)
+- Unmapped: 51
 
 ---
 *Requirements defined: 2026-03-10*
-*Last updated: 2026-03-10 after roadmap creation — all 27 requirements mapped*
+*Last updated: 2026-03-10 after v1 revision (3 stakeholder feedbacks integrated)*
