@@ -2,7 +2,7 @@
 
 ## Overview
 
-Build a pixel-perfect frontend mockup of Sekai Chat — a C2C NSFW anime character interaction platform — that a dev agency can use as authoritative visual reference. Starting from an existing Next.js 14 + Tailwind scaffold, six phases deliver: a dark-themed foundation with age gate, the signature eroge chat layout, the full end-user discovery-to-chat funnel, the creator upload experience, the creator KPI dashboard and analytics, and a final polish/handoff pass with real media assets inserted.
+Build a complete frontend mockup of Sekai Chat -- a C2C NSFW anime character interaction platform -- that a dev agency can use as authoritative visual reference. Starting from an existing Next.js + Tailwind scaffold, seven phases deliver: a dark-themed foundation with age gate, the marketplace landing page with C2C identity, the character browse grid with social signals, the character profile and payment gate, the center-aligned novel game chat experience, the creator dashboard with publish status workflow, and the creator upload flow with analytics. All 51 v1 requirements (revised with 3 stakeholder feedbacks) are covered.
 
 ## Phases
 
@@ -12,92 +12,133 @@ Build a pixel-perfect frontend mockup of Sekai Chat — a C2C NSFW anime charact
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Dark theme, design system, age gate, and mock data
-- [ ] **Phase 2: Chat Interaction** - Eroge-style chat page (desktop + mobile) as visual benchmark
-- [ ] **Phase 3: User Discovery Flow** - Browse, character profile, and payment gate end-to-end
-- [ ] **Phase 4: Creator Upload** - Multi-image character upload form with pose slots
-- [ ] **Phase 5: Creator Dashboard and Analytics** - KPI dashboard, per-character analytics, character management
-- [ ] **Phase 6: Polish and Handoff** - Real media assets, i18n audit, dark theme audit, and agency prep
+- [ ] **Phase 1: Foundation** - Dark theme, responsive layouts, real character assets, and age gate
+- [ ] **Phase 2: Landing Page** - Marketplace identity, global navigation, login screen, and user-focused entry
+- [ ] **Phase 3: Character Browse** - Character card grid with social signals, tags, creator info, and filtering
+- [ ] **Phase 4: Character Profile and Payment** - Character detail page, pricing tiers, and click-through payment gate
+- [ ] **Phase 5: Chat Experience** - Center-aligned novel game layout, voice-style text, social features, and toggleable log
+- [ ] **Phase 6: Creator Dashboard and Management** - KPI overview, per-character stats, publish status workflow, and character list management
+- [ ] **Phase 7: Creator Upload and Analytics** - Multi-image upload with guideline consent, character settings, and per-character analytics
 
 ## Phase Details
 
 ### Phase 1: Foundation
-**Goal**: Every screen shares a consistent dark theme, the design system is in place, and first-time visitors see an age gate before any content
+**Goal**: Every screen in the app renders with a consistent dark theme, adapts to desktop and mobile viewports, uses real character images, and blocks underage access
 **Depends on**: Nothing (first phase)
-**Requirements**: FOUND-01, FOUND-04
+**Requirements**: FOUND-01, FOUND-02, FOUND-03, FOUND-04
 **Success Criteria** (what must be TRUE):
-  1. Every page in the app uses a deep dark background with no white or light-gray surfaces visible
-  2. A content warning / age gate screen appears when navigating to the app root before any character content is shown
-  3. shadcn/ui component primitives (Button, Card, Badge) render correctly with dark theme styling across all existing pages
-  4. `src/lib/mockData.ts` exists with 8-10 varied character entries including pricing tiers, KPI arrays, and edge-case data
+  1. All pages use dark backgrounds and light text consistent with OnlyFans/Pornhub aesthetic -- no white or light-gray surfaces visible
+  2. Any page viewed on mobile (375px) and desktop (1440px) renders without horizontal scroll or broken layout
+  3. Real character images appear in at least one placeholder screen (not stock photos or gray boxes)
+  4. First-time visitor sees an age verification gate before any content loads
 **Plans**: TBD
 
-### Phase 2: Chat Interaction
-**Goal**: Users can experience the signature eroge-style chat interface at both desktop and mobile viewport sizes, establishing the visual benchmark for all other screens
+Plans:
+- [ ] 01-01: TBD
+- [ ] 01-02: TBD
+
+### Phase 2: Landing Page
+**Goal**: A visitor arriving at the root URL immediately understands this is a creator-powered character marketplace, can navigate to browse or login, and sees social proof
 **Depends on**: Phase 1
-**Requirements**: CHAT-01, CHAT-02, CHAT-03, CHAT-04, FOUND-02
+**Requirements**: TOP-01, TOP-02, TOP-03, TOP-04, TOP-05, TOP-06, TOP-07
 **Success Criteria** (what must be TRUE):
-  1. On desktop, the chat page shows a character display area occupying approximately 70% of the viewport width with a narrow chat sidebar on the right
-  2. On mobile, the character area occupies at least 60dvh at the top of the viewport and the chat thread is scrollable below it with a pinned input bar
-  3. Static message bubbles are visible in the chat sidebar with an "AI typing..." placeholder indicator
-  4. The character video/animation area is the clear visual centerpiece — larger than any other element on the page
+  1. Global nav bar shows User-facing links before Creator links, includes a Shop link, and appears on all pages
+  2. Hero section communicates C2C marketplace identity with creator-powered messaging and social proof numbers
+  3. Creator section includes a monetization teaser link inviting creators to earn
+  4. Login/account creation screen is accessible from the nav and presents a user-focused entry (not a creator signup form)
+  5. Default entry point lands users on character browsing, with creator tools tucked into a MyPage area
 **Plans**: TBD
 
-### Phase 3: User Discovery Flow
-**Goal**: A user can navigate end-to-end from the character browse grid through a character profile page, through the payment gate, and into the chat page
+Plans:
+- [ ] 02-01: TBD
+- [ ] 02-02: TBD
+
+### Phase 3: Character Browse
+**Goal**: Users can discover characters through a rich card grid that shows creator identity, social engagement signals, and supports filtering
 **Depends on**: Phase 2
-**Requirements**: BROWSE-01, BROWSE-02, BROWSE-03, PROFILE-01, PROFILE-02, PROFILE-03, PAY-01, PAY-02
+**Requirements**: BROWSE-01, BROWSE-02, BROWSE-03, BROWSE-04, BROWSE-05, BROWSE-06, BROWSE-07, BROWSE-08, BROWSE-09
 **Success Criteria** (what must be TRUE):
-  1. The browse page displays a dark-themed grid of character cards each showing thumbnail, name, tagline, price indicator, and an IP certification badge for verified creators
-  2. The browse page has visible filter/sort controls for tags, price, and popularity
-  3. The character profile page shows character images, personality summary, tags, and two distinct pricing tiers (free preview vs. paid access) side by side
-  4. The payment gate page shows character preview, pricing, and an unlock button; clicking through a mock payment navigates the user to the chat page
+  1. Character grid displays cards with thumbnail, name, tagline, price indicator, creator name, attribute tags, and play/view count
+  2. Each card shows like count and comment count, with comment preview accessible on interaction
+  3. Cards display IP certification badge for verified creators and support creator-customizable thumbnails
+  4. User can filter and sort the grid by tags, price, or popularity
 **Plans**: TBD
 
-### Phase 4: Creator Upload
-**Goal**: A creator can fill out and submit the character creation form including multi-image upload with labeled pose slots, profile fields, and pricing settings
-**Depends on**: Phase 1
-**Requirements**: UPLOAD-01, UPLOAD-02, UPLOAD-03, UPLOAD-04
+Plans:
+- [ ] 03-01: TBD
+- [ ] 03-02: TBD
+
+### Phase 4: Character Profile and Payment
+**Goal**: Users can view a character's full detail page, understand pricing options, and click through a mock payment to unlock access
+**Depends on**: Phase 3
+**Requirements**: PROFILE-01, PROFILE-02, PROFILE-03, PAY-01, PAY-02
 **Success Criteria** (what must be TRUE):
-  1. The upload form shows a grid of 3-6 numbered upload slots with labeled pose types that are visually distinct from a single-file input
-  2. Each upload slot accepts drag-and-drop and shows a thumbnail preview after a file is selected, with a remove button
-  3. The form includes name, personality/backstory, and tags fields that are clearly labeled and usable
-  4. Pricing settings (subscription tier or per-access price) are visible and selectable on the same form
+  1. Character detail page shows images, personality summary, tags, and all profile information
+  2. Pricing tiers are visible (free preview vs paid tiers) with a clear CTA to proceed
+  3. Payment gate page shows character preview, price, and unlock button
+  4. Clicking through mock payment transitions the user into the chat screen as if payment succeeded
 **Plans**: TBD
 
-### Phase 5: Creator Dashboard and Analytics
-**Goal**: A creator can view aggregate platform stats, per-character KPI cards with graphs, a per-character analytics drill-down, and a list of all their characters with management actions
+Plans:
+- [ ] 04-01: TBD
+- [ ] 04-02: TBD
+
+### Phase 5: Chat Experience
+**Goal**: Users interact with a character in a center-aligned novel game style layout with the character as visual centerpiece, voice-style dialogue, and social engagement features
 **Depends on**: Phase 4
-**Requirements**: DASH-01, DASH-02, DASH-03, ANALYTICS-01, ANALYTICS-02, MGMT-01, MGMT-02
+**Requirements**: CHAT-01, CHAT-02, CHAT-03, CHAT-04, CHAT-05, CHAT-06, CHAT-07, CHAT-08
 **Success Criteria** (what must be TRUE):
-  1. The dashboard home displays aggregate stat cards (total revenue, active fans, total conversations) in an OnlyFans/Pornhub-inspired dark creator page layout
-  2. Per-character cards on the dashboard show impression count and conversation count with inline mini-graphs
-  3. A per-character analytics page shows impression and conversation graphs over time with a 30-day / 90-day toggle and an empty state for new characters
-  4. An earnings breakdown per character is visible on the analytics page
-  5. A character management list shows all uploaded characters with status, key stats, and edit/analytics navigation links
+  1. Desktop chat shows character visual centered with text input positioned below the character area (not a sidebar layout)
+  2. Mobile chat shows character area at top with input below in a compact layout
+  3. Character dialogue appears as voice-style text at the bottom of the character area, and a toggleable chat log can be shown or hidden
+  4. Chat header provides character profile modal, favorite/bookmark button, shop link (cart icon), and like/comment access
 **Plans**: TBD
 
-### Phase 6: Polish and Handoff
-**Goal**: Real character images and video assets are inserted, dark theme and i18n are audited across every screen, and the mockup is agency-ready with no visual inconsistencies
-**Depends on**: Phase 5
-**Requirements**: FOUND-03
+Plans:
+- [ ] 05-01: TBD
+- [ ] 05-02: TBD
+
+### Phase 6: Creator Dashboard and Management
+**Goal**: Creators can see their portfolio performance at a glance, manage publish status for each character, and navigate to edit or analyze any character
+**Depends on**: Phase 1
+**Requirements**: DASH-01, DASH-02, DASH-03, DASH-04, DASH-05, DASH-06, DASH-07, MGMT-01, MGMT-02
 **Success Criteria** (what must be TRUE):
-  1. Real character images appear in the browse grid, character profile, and chat pages instead of placeholder assets
-  2. No `bg-white` or `bg-gray-50` classes appear on any page — every screen uses the established dark theme palette
-  3. All Japanese strings are routed through `lib/i18n.ts` and no hardcoded Japanese text or `alert()` calls remain in components
-  4. The full user flow (age gate → browse → profile → payment → chat) is walkable without dead ends or broken navigation
+  1. Dashboard top shows KPI summary (total revenue, active fans, total conversations) with OnlyFans/Pornhub creator page aesthetics
+  2. Per-character cards display impression and conversation count graphs with publish status (draft/public/limited-public) and toggle
+  3. Each character card shows "Chat test" as primary button and "Edit" as secondary, with navigation to analytics
+  4. Character list supports sort, filter, and search, and shows all uploaded characters with key stats and publish status
 **Plans**: TBD
+
+Plans:
+- [ ] 06-01: TBD
+- [ ] 06-02: TBD
+
+### Phase 7: Creator Upload and Analytics
+**Goal**: Creators can upload new characters through an image-first flow with guideline consent, configure all settings with required tags, and view per-character performance analytics
+**Depends on**: Phase 6
+**Requirements**: UPLOAD-01, UPLOAD-02, UPLOAD-03, UPLOAD-04, UPLOAD-05, UPLOAD-06, UPLOAD-07, ANALYTICS-01, ANALYTICS-02
+**Success Criteria** (what must be TRUE):
+  1. Upload flow begins with guideline consent popup/checkbox before any fields appear
+  2. Image upload area is positioned at top with multi-slot grid, drag-and-drop zone, thumbnail previews, and add-more button making multi-file upload immediately obvious
+  3. Character creation form includes name, personality/backstory, enhanced settings, required tags field, and pricing tier selection
+  4. Per-character analytics page shows impression and conversation graphs over time plus earnings breakdown
+**Plans**: TBD
+
+Plans:
+- [ ] 07-01: TBD
+- [ ] 07-02: TBD
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 0/? | Not started | - |
-| 2. Chat Interaction | 0/? | Not started | - |
-| 3. User Discovery Flow | 0/? | Not started | - |
-| 4. Creator Upload | 0/? | Not started | - |
-| 5. Creator Dashboard and Analytics | 0/? | Not started | - |
-| 6. Polish and Handoff | 0/? | Not started | - |
+| 2. Landing Page | 0/? | Not started | - |
+| 3. Character Browse | 0/? | Not started | - |
+| 4. Character Profile and Payment | 0/? | Not started | - |
+| 5. Chat Experience | 0/? | Not started | - |
+| 6. Creator Dashboard and Management | 0/? | Not started | - |
+| 7. Creator Upload and Analytics | 0/? | Not started | - |

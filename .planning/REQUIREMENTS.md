@@ -17,7 +17,7 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### Landing Page
 
-- [ ] **TOP-01**: User → Creator nav order in global navigation (users are primary audience)
+- [ ] **TOP-01**: User -> Creator nav order in global navigation (users are primary audience)
 - [ ] **TOP-02**: Hero section includes C2C marketplace messaging ("creator-powered platform")
 - [ ] **TOP-03**: Social proof numbers displayed (registered characters, active users, etc.)
 - [ ] **TOP-04**: Shop/store link in global navigation bar
@@ -66,7 +66,7 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 - [ ] **DASH-03**: Dashboard design references OnlyFans/Pornhub creator page aesthetics
 - [ ] **DASH-04**: KPI summary stats (total revenue, active fans, total conversations) at top of dashboard
 - [ ] **DASH-05**: Publish status per character: draft / public / limited-public with toggle
-- [ ] **DASH-06**: Button order: "Chat test" (primary) → "Edit" (secondary) per character
+- [ ] **DASH-06**: Button order: "Chat test" (primary) -> "Edit" (secondary) per character
 - [ ] **DASH-07**: Sort/filter/search controls for character list
 
 ### Creator - Upload
@@ -123,9 +123,9 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Feature | Reason |
 |---------|--------|
-| Working AI chat responses | Frontend mockup only — no real AI integration |
-| Real payment processing | Mock payment flow only — no Stripe/card forms |
-| Real user authentication | No real auth needed — login screen is mockup only |
+| Working AI chat responses | Frontend mockup only -- no real AI integration |
+| Real payment processing | Mock payment flow only -- no Stripe/card forms |
+| Real user authentication | No real auth needed -- login screen is mockup only |
 | Admin panel / moderation | Not relevant to visual reference for core product |
 | Creator live streaming | Separate major feature set, outside MVP |
 | Notification system | Secondary feature, adds noise to mockup |
@@ -140,13 +140,63 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (populated during roadmap creation) | | |
+| FOUND-01 | Phase 1 | Pending |
+| FOUND-02 | Phase 1 | Pending |
+| FOUND-03 | Phase 1 | Pending |
+| FOUND-04 | Phase 1 | Pending |
+| TOP-01 | Phase 2 | Pending |
+| TOP-02 | Phase 2 | Pending |
+| TOP-03 | Phase 2 | Pending |
+| TOP-04 | Phase 2 | Pending |
+| TOP-05 | Phase 2 | Pending |
+| TOP-06 | Phase 2 | Pending |
+| TOP-07 | Phase 2 | Pending |
+| BROWSE-01 | Phase 3 | Pending |
+| BROWSE-02 | Phase 3 | Pending |
+| BROWSE-03 | Phase 3 | Pending |
+| BROWSE-04 | Phase 3 | Pending |
+| BROWSE-05 | Phase 3 | Pending |
+| BROWSE-06 | Phase 3 | Pending |
+| BROWSE-07 | Phase 3 | Pending |
+| BROWSE-08 | Phase 3 | Pending |
+| BROWSE-09 | Phase 3 | Pending |
+| PROFILE-01 | Phase 4 | Pending |
+| PROFILE-02 | Phase 4 | Pending |
+| PROFILE-03 | Phase 4 | Pending |
+| PAY-01 | Phase 4 | Pending |
+| PAY-02 | Phase 4 | Pending |
+| CHAT-01 | Phase 5 | Pending |
+| CHAT-02 | Phase 5 | Pending |
+| CHAT-03 | Phase 5 | Pending |
+| CHAT-04 | Phase 5 | Pending |
+| CHAT-05 | Phase 5 | Pending |
+| CHAT-06 | Phase 5 | Pending |
+| CHAT-07 | Phase 5 | Pending |
+| CHAT-08 | Phase 5 | Pending |
+| DASH-01 | Phase 6 | Pending |
+| DASH-02 | Phase 6 | Pending |
+| DASH-03 | Phase 6 | Pending |
+| DASH-04 | Phase 6 | Pending |
+| DASH-05 | Phase 6 | Pending |
+| DASH-06 | Phase 6 | Pending |
+| DASH-07 | Phase 6 | Pending |
+| MGMT-01 | Phase 6 | Pending |
+| MGMT-02 | Phase 6 | Pending |
+| UPLOAD-01 | Phase 7 | Pending |
+| UPLOAD-02 | Phase 7 | Pending |
+| UPLOAD-03 | Phase 7 | Pending |
+| UPLOAD-04 | Phase 7 | Pending |
+| UPLOAD-05 | Phase 7 | Pending |
+| UPLOAD-06 | Phase 7 | Pending |
+| UPLOAD-07 | Phase 7 | Pending |
+| ANALYTICS-01 | Phase 7 | Pending |
+| ANALYTICS-02 | Phase 7 | Pending |
 
 **Coverage:**
 - v1 requirements: 51 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 51
+- Mapped to phases: 51
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-10*
-*Last updated: 2026-03-10 after v1 revision (3 stakeholder feedbacks integrated)*
+*Last updated: 2026-03-10 -- roadmap traceability populated (51/51 mapped)*
