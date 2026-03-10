@@ -51,6 +51,18 @@ const translations = {
         voice: '音声再生',
       },
     },
+    ageGate: {
+      title: '年齢確認',
+      warning: 'このサイトは18歳以上向けのコンテンツを含みます。',
+      confirm: 'はい、18歳以上です',
+      deny: 'いいえ',
+    },
+    nav: {
+      home: 'ホーム',
+      browse: '探す',
+      create: '作る',
+      profile: 'マイページ',
+    },
     common: {
       loading: '読み込み中...',
       noCharacters: 'キャラクターがいません',
@@ -101,6 +113,18 @@ const translations = {
         send: 'Send',
         voice: 'Play Voice',
       },
+    },
+    ageGate: {
+      title: 'Age Verification',
+      warning: 'This site contains content intended for adults aged 18 and over.',
+      confirm: 'Yes, I am 18 or older',
+      deny: 'No',
+    },
+    nav: {
+      home: 'Home',
+      browse: 'Browse',
+      create: 'Create',
+      profile: 'My Page',
     },
     common: {
       loading: 'Loading...',

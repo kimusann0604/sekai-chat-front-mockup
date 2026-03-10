@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
+import AgeGate from '@/components/AgeGate';
 
 export const metadata: Metadata = {
-  title: 'Character Chat - NSFW AI Chat Platform',
+  title: 'Sekai Chat - AI Character Chat Platform',
   description: 'Talk with your own AI characters',
 };
 
@@ -14,7 +15,9 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body className="min-h-screen bg-white">
-        {children}
+        <AgeGate>
+          {children}
+        </AgeGate>
       </body>
     </html>
   );
