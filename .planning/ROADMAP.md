@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Responsive layouts, real character assets, and age gate (dark theme removed per user decision)
 - [x] **Phase 2: Landing Page** - Marketplace identity, global navigation, login screen, and user-focused entry
-- [ ] **Phase 3: Character Browse** - Character card grid with social signals, tags, creator info, and filtering
+- [x] **Phase 3: Character Browse** - Character card grid with social signals, tags, creator info, and filtering (completed 2026-03-11)
 - [ ] **Phase 4: Character Profile and Payment** - Character detail page, pricing tiers, and click-through payment gate
 - [ ] **Phase 5: Chat Experience** - Center-aligned novel game layout, voice-style text, social features, and toggleable log
 - [ ] **Phase 6: Creator Dashboard and Management** - KPI overview, per-character stats, publish status workflow, and character list management
@@ -137,7 +137,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-11 |
 | 2. Landing Page | 2/2 | Complete | 2026-03-12 |
-| 3. Character Browse | 1/2 | In progress | - |
+| 3. Character Browse | 1/2 | Complete    | 2026-03-11 |
 | 4. Character Profile and Payment | 0/? | Not started | - |
 | 5. Chat Experience | 0/? | Not started | - |
 | 6. Creator Dashboard and Management | 0/? | Not started | - |
