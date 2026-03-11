@@ -28,7 +28,7 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 ### User - Browse
 
 - [x] **BROWSE-01**: User can view character card grid with thumbnail, name, tagline, and price indicator
-- [ ] **BROWSE-02**: User can filter/sort characters by tags, price, or popularity
+- [x] **BROWSE-02**: User can filter/sort characters by tags, price, or popularity
 - [x] **BROWSE-03**: Character cards display IP certification badge for verified creators
 - [x] **BROWSE-04**: Creator name displayed on character cards
 - [x] **BROWSE-05**: Attribute tags displayed on character cards
@@ -152,7 +152,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TOP-06 | Phase 2 | Complete |
 | TOP-07 | Phase 2 | Complete |
 | BROWSE-01 | Phase 3 | Complete |
-| BROWSE-02 | Phase 3 | Pending |
+| BROWSE-02 | Phase 3 | Complete |
 | BROWSE-03 | Phase 3 | Complete |
 | BROWSE-04 | Phase 3 | Complete |
 | BROWSE-05 | Phase 3 | Complete |

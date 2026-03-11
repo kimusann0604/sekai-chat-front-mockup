@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-03-11T15:43:45Z"
-last_activity: 2026-03-12 -- CharacterCard rebuilt with social signals, badges, tags, comment preview
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-03-11T15:49:49Z"
+last_activity: 2026-03-12 -- Browse page filter bar with sort, price filter, tag chips
 progress:
   total_phases: 7
-  completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
-  percent: 36
+  completed_phases: 3
+  total_plans: 5
+  completed_plans: 5
+  percent: 43
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 3 in progress -- Character Browse (card grid with social signals)
+**Current focus:** Phase 3 complete -- Ready for Phase 4 (Chat & Payment)
 
 ## Current Position
 
-Phase: 3 of 7 (Character Browse) -- IN PROGRESS
-Plan: 1 of 2 complete
-Status: CharacterCard rebuilt with social signals, ready for filter/sort (Plan 03-02)
-Last activity: 2026-03-12 -- CharacterCard rebuilt with social signals, badges, tags, comment preview
+Phase: 3 of 7 (Character Browse) -- COMPLETE
+Plan: 2 of 2 complete
+Status: Browse page with filter/sort controls complete
+Last activity: 2026-03-12 -- Browse page filter bar with sort, price filter, tag chips
 
-Progress: [####......] 36%
+Progress: [#####.....] 43%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 8 min
-- Total execution time: 0.6 hours
+- Total plans completed: 6
+- Average duration: 7 min
+- Total execution time: 0.7 hours
 
 **By Phase:**
 
@@ -45,10 +45,10 @@ Progress: [####......] 36%
 |-------|-------|-------|----------|
 | 1. Foundation | 1 | 20 min | 20 min |
 | 2. Landing Page | 2 | 8 min | 4 min |
-| 3. Character Browse | 1 | 4 min | 4 min |
+| 3. Character Browse | 2 | 6 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (20 min), 02-01 (3 min), 02-02 (5 min), 03-01 (4 min)
+- Last 5 plans: 01-01 (20 min), 02-01 (3 min), 02-02 (5 min), 03-01 (4 min), 03-02 (2 min)
 - Trend: Accelerating
 
 *Updated after each plan completion*
@@ -77,6 +77,9 @@ Recent decisions affecting current work:
 - [03-01]: New Character browse fields are optional (?) to avoid breaking creator form's Omit<Character> type
 - [03-01]: Locale prop added to CharacterCard for compact number formatting (1.2万 vs 12.4K)
 - [03-01]: Comment preview uses hover on desktop and tap-toggle on mobile via single React state
+- [03-02]: Removed old /user page header (back-arrow + LanguageSwitcher) since GlobalNav already provides navigation
+- [03-02]: Tag filter uses AND logic (must have ALL selected tags) for narrowing browse results
+- [03-02]: Filter bar sticky at top-16 below GlobalNav with backdrop-blur for scroll continuity
 
 ### Pending Todos
 
@@ -89,6 +92,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-11T15:43:45Z
-Stopped at: Completed 03-01-PLAN.md
-Resume file: .planning/phases/03-character-browse/03-01-SUMMARY.md
+Last session: 2026-03-11T15:49:49Z
+Stopped at: Completed 03-02-PLAN.md
+Resume file: .planning/phases/03-character-browse/03-02-SUMMARY.md
