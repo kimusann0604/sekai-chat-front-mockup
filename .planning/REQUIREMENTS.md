@@ -22,7 +22,7 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 - [x] **TOP-03**: Social proof numbers displayed (registered characters, active users, etc.)
 - [x] **TOP-04**: Shop/store link in global navigation bar
 - [x] **TOP-05**: Creator monetization teaser link on creator section
-- [ ] **TOP-06**: Login/account creation screen mockup
+- [x] **TOP-06**: Login/account creation screen mockup
 - [x] **TOP-07**: User-focused entry point (character browsing first, creator tools in MyPage area)
 
 ### User - Browse
@@ -149,7 +149,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TOP-03 | Phase 2 | Complete |
 | TOP-04 | Phase 2 | Complete |
 | TOP-05 | Phase 2 | Complete |
-| TOP-06 | Phase 2 | Pending |
+| TOP-06 | Phase 2 | Complete |
 | TOP-07 | Phase 2 | Complete |
 | BROWSE-01 | Phase 3 | Pending |
 | BROWSE-02 | Phase 3 | Pending |
