@@ -17,13 +17,13 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### Landing Page
 
-- [ ] **TOP-01**: User -> Creator nav order in global navigation (users are primary audience)
-- [ ] **TOP-02**: Hero section includes C2C marketplace messaging ("creator-powered platform")
-- [ ] **TOP-03**: Social proof numbers displayed (registered characters, active users, etc.)
-- [ ] **TOP-04**: Shop/store link in global navigation bar
-- [ ] **TOP-05**: Creator monetization teaser link on creator section
+- [x] **TOP-01**: User -> Creator nav order in global navigation (users are primary audience)
+- [x] **TOP-02**: Hero section includes C2C marketplace messaging ("creator-powered platform")
+- [x] **TOP-03**: Social proof numbers displayed (registered characters, active users, etc.)
+- [x] **TOP-04**: Shop/store link in global navigation bar
+- [x] **TOP-05**: Creator monetization teaser link on creator section
 - [ ] **TOP-06**: Login/account creation screen mockup
-- [ ] **TOP-07**: User-focused entry point (character browsing first, creator tools in MyPage area)
+- [x] **TOP-07**: User-focused entry point (character browsing first, creator tools in MyPage area)
 
 ### User - Browse
 
@@ -144,13 +144,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FOUND-02 | Phase 1 | Complete |
 | FOUND-03 | Phase 1 | Complete |
 | FOUND-04 | Phase 1 | Complete |
-| TOP-01 | Phase 2 | Pending |
-| TOP-02 | Phase 2 | Pending |
-| TOP-03 | Phase 2 | Pending |
-| TOP-04 | Phase 2 | Pending |
-| TOP-05 | Phase 2 | Pending |
+| TOP-01 | Phase 2 | Complete |
+| TOP-02 | Phase 2 | Complete |
+| TOP-03 | Phase 2 | Complete |
+| TOP-04 | Phase 2 | Complete |
+| TOP-05 | Phase 2 | Complete |
 | TOP-06 | Phase 2 | Pending |
-| TOP-07 | Phase 2 | Pending |
+| TOP-07 | Phase 2 | Complete |
 | BROWSE-01 | Phase 3 | Pending |
 | BROWSE-02 | Phase 3 | Pending |
 | BROWSE-03 | Phase 3 | Pending |

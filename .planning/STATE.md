@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-03-11T07:44:24Z"
-last_activity: 2026-03-11 -- Completed Phase 1 Plan 01 (age gate, mobile tab bar, responsive layouts, character assets)
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-11T08:15:23Z"
+last_activity: 2026-03-11 -- Phase 2 Plan 01 complete (landing page with GlobalNav, hero, social proof)
 progress:
   total_phases: 7
-  completed_phases: 0
-  total_plans: 2
-  completed_plans: 1
-  percent: 7
+  completed_phases: 1
+  total_plans: 4
+  completed_plans: 3
+  percent: 21
 ---
 
 # Project State
@@ -21,33 +21,34 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 1 -- Foundation
+**Current focus:** Phase 2 -- Landing Page (Plan 02 remaining)
 
 ## Current Position
 
-Phase: 1 of 7 (Foundation)
-Plan: 2 of 2
-Status: Plan 01 complete, Plan 02 next
-Last activity: 2026-03-11 -- Completed Phase 1 Plan 01 (age gate, mobile tab bar, responsive layouts, character assets)
+Phase: 2 of 7 (Landing Page)
+Plan: 1 of 2 complete
+Status: Plan 02-01 complete, ready for Plan 02-02 (Login screen)
+Last activity: 2026-03-11 -- Marketplace landing page and GlobalNav complete
 
-Progress: [#.........] 7%
+Progress: [##........] 21%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 20 min
-- Total execution time: 0.3 hours
+- Total plans completed: 2
+- Average duration: 12 min
+- Total execution time: 0.4 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation | 1 | 20 min | 20 min |
+| 2. Landing Page | 1 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (20 min)
-- Trend: First plan completed
+- Last 5 plans: 01-01 (20 min), 02-01 (3 min)
+- Trend: Accelerating
 
 *Updated after each plan completion*
 
@@ -65,6 +66,10 @@ Recent decisions affecting current work:
 - [01-01]: AgeGate uses client-component wrapper pattern inside server layout -- avoids converting layout.tsx to client component
 - [01-01]: Replaced placeholder character assets with real Seira Aoi PNGs per stakeholder feedback
 - [01-01]: FOUND-01 (dark theme) removed from plan per user decision -- keeping current light theme
+- [02-01]: GlobalNav rendered inside AgeGate wrapper to maintain age gate coverage on all pages
+- [02-01]: MobileTabBar reduced to 3 tabs (Home, Browse, MyPage) -- Create tab removed per TOP-07 user-first principle
+- [02-01]: Shop link in GlobalNav points to /user (same as Browse) since no separate shop route in mockup
+- [02-01]: Featured characters section uses existing CharacterCard component in user mode for consistency
 
 ### Pending Todos
 
@@ -77,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-11T07:44:24Z
-Stopped at: Completed 01-01-PLAN.md
-Resume file: .planning/phases/01-foundation/01-01-SUMMARY.md
+Last session: 2026-03-11T08:15:23Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: .planning/phases/02-landing-page/02-01-SUMMARY.md

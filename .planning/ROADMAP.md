@@ -50,7 +50,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md -- Global navigation bar, marketplace hero with social proof, featured characters, and creator monetization teaser
+- [x] 02-01-PLAN.md -- Global navigation bar, marketplace hero with social proof, featured characters, and creator monetization teaser
 - [ ] 02-02-PLAN.md -- Login/account creation screen with login/signup toggle and social login placeholders
 
 ### Phase 3: Character Browse
@@ -136,7 +136,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-11 |
-| 2. Landing Page | 0/2 | Planning complete | - |
+| 2. Landing Page | 1/2 | Executing | - |
 | 3. Character Browse | 0/? | Not started | - |
 | 4. Character Profile and Payment | 0/? | Not started | - |
 | 5. Chat Experience | 0/? | Not started | - |
