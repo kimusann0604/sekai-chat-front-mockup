@@ -12,7 +12,7 @@ Build a complete frontend mockup of Sekai Chat -- a C2C NSFW anime character int
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Dark theme, responsive layouts, real character assets, and age gate
+- [x] **Phase 1: Foundation** - Responsive layouts, real character assets, and age gate (dark theme removed per user decision)
 - [ ] **Phase 2: Landing Page** - Marketplace identity, global navigation, login screen, and user-focused entry
 - [ ] **Phase 3: Character Browse** - Character card grid with social signals, tags, creator info, and filtering
 - [ ] **Phase 4: Character Profile and Payment** - Character detail page, pricing tiers, and click-through payment gate
@@ -35,7 +35,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-01-PLAN.md -- Age gate, mobile bottom tab bar, responsive layout containers, and real character image assets
-- [ ] 01-02-PLAN.md -- (removed per user decision -- dark theme not needed, keeping light theme)
+- [~] 01-02-PLAN.md -- (removed per user decision -- dark theme not needed, keeping light theme)
 
 ### Phase 2: Landing Page
 **Goal**: A visitor arriving at the root URL immediately understands this is a creator-powered character marketplace, can navigate to browse or login, and sees social proof
@@ -47,11 +47,11 @@ Plans:
   3. Creator section includes a monetization teaser link inviting creators to earn
   4. Login/account creation screen is accessible from the nav and presents a user-focused entry (not a creator signup form)
   5. Default entry point lands users on character browsing, with creator tools tucked into a MyPage area
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md -- Global navigation bar, marketplace hero with social proof, featured characters, and creator monetization teaser
+- [ ] 02-02-PLAN.md -- Login/account creation screen with login/signup toggle and social login placeholders
 
 ### Phase 3: Character Browse
 **Goal**: Users can discover characters through a rich card grid that shows creator identity, social engagement signals, and supports filtering
@@ -135,8 +135,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/2 | In progress | - |
-| 2. Landing Page | 0/? | Not started | - |
+| 1. Foundation | 2/2 | Complete | 2026-03-11 |
+| 2. Landing Page | 0/2 | Planning complete | - |
 | 3. Character Browse | 0/? | Not started | - |
 | 4. Character Profile and Payment | 0/? | Not started | - |
 | 5. Chat Experience | 0/? | Not started | - |
