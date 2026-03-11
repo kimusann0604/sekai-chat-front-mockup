@@ -34,8 +34,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md -- Dark theme rewrite: CSS custom properties, Tailwind tokens, and all existing pages/components converted from light to dark palette
-- [ ] 01-02-PLAN.md -- Age gate, mobile bottom tab bar, responsive layout containers, and character image verification
+- [x] 01-01-PLAN.md -- Age gate, mobile bottom tab bar, responsive layout containers, and real character image assets
+- [ ] 01-02-PLAN.md -- (removed per user decision -- dark theme not needed, keeping light theme)
 
 ### Phase 2: Landing Page
 **Goal**: A visitor arriving at the root URL immediately understands this is a creator-powered character marketplace, can navigate to browse or login, and sees social proof
@@ -135,7 +135,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Not started | - |
+| 1. Foundation | 1/2 | In progress | - |
 | 2. Landing Page | 0/? | Not started | - |
 | 3. Character Browse | 0/? | Not started | - |
 | 4. Character Profile and Payment | 0/? | Not started | - |

@@ -11,9 +11,9 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 ### Foundation
 
 - [ ] **FOUND-01**: App uses dark theme across all screens (OnlyFans/Pornhub-style dark backgrounds)
-- [ ] **FOUND-02**: All screens are responsive with both desktop and mobile layouts
-- [ ] **FOUND-03**: Real character images and video screenshots inserted into mockup
-- [ ] **FOUND-04**: Age gate screen shown on first visit
+- [x] **FOUND-02**: All screens are responsive with both desktop and mobile layouts
+- [x] **FOUND-03**: Real character images and video screenshots inserted into mockup
+- [x] **FOUND-04**: Age gate screen shown on first visit
 
 ### Landing Page
 
@@ -141,9 +141,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 1 | Pending |
-| FOUND-03 | Phase 1 | Pending |
-| FOUND-04 | Phase 1 | Pending |
+| FOUND-02 | Phase 1 | Complete |
+| FOUND-03 | Phase 1 | Complete |
+| FOUND-04 | Phase 1 | Complete |
 | TOP-01 | Phase 2 | Pending |
 | TOP-02 | Phase 2 | Pending |
 | TOP-03 | Phase 2 | Pending |
