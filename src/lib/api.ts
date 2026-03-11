@@ -11,6 +11,18 @@ export interface Character {
   isPublished: boolean;
   createdAt: string;
   updatedAt: string;
+  // Browse/social fields (optional so creator form still works without them)
+  tagline?: string;
+  creatorName?: string;
+  isVerifiedCreator?: boolean;
+  tags?: string[];
+  priceType?: 'free' | 'paid';
+  price?: number;
+  viewCount?: number;
+  likeCount?: number;
+  commentCount?: number;
+  commentPreview?: string;
+  thumbnailUrl?: string;
 }
 
 export interface Conversation {
@@ -31,6 +43,16 @@ const initialCharacters: Character[] = [
     isPublished: true,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
+    tagline: '学園のアイドル♡ あなたの放課後を甘くする',
+    creatorName: '星野アトリエ',
+    isVerifiedCreator: true,
+    tags: ['学園', 'アイドル', '甘え'],
+    priceType: 'paid',
+    price: 500,
+    viewCount: 12400,
+    likeCount: 3200,
+    commentCount: 89,
+    commentPreview: 'セイラちゃん最高♡ 毎日会いに来てる',
   },
   {
     id: 2,
@@ -43,6 +65,102 @@ const initialCharacters: Character[] = [
     isPublished: true,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
+    tagline: 'クールなお姉さんの優しい一面',
+    creatorName: '星野アトリエ',
+    isVerifiedCreator: true,
+    tags: ['お姉さん', 'クール', '知的'],
+    priceType: 'paid',
+    price: 500,
+    viewCount: 8700,
+    likeCount: 2100,
+    commentCount: 45,
+    commentPreview: 'ギャップがたまらない...',
+  },
+  {
+    id: 3,
+    name: '蒼井セイラ（Seira） - Fierce',
+    profile: '強気で負けず嫌い。でも本当は誰よりも仲間思いの熱血少女。',
+    personality: 'ツンデレ気質。素直になれないけど、行動で示すタイプ。',
+    voiceSetting: 'female',
+    extendedSettings: '好きなもの: 格闘技、辛い食べ物 / 苦手なもの: お化け',
+    imageUrl: '/characters/1-3.蒼井-セイラ-angry.png',
+    isPublished: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    tagline: '素直になれないけど...あんたのことは嫌いじゃない',
+    creatorName: '月影スタジオ',
+    isVerifiedCreator: false,
+    tags: ['ツンデレ', '格闘', '熱血', '学園'],
+    priceType: 'free',
+    viewCount: 5600,
+    likeCount: 1400,
+    commentCount: 32,
+    commentPreview: 'ツンデレ最高すぎる！',
+  },
+  {
+    id: 4,
+    name: '蒼井セイラ（Seira） - Melancholy',
+    profile: '物静かで感受性豊か。詩を書くのが好きな文学少女。',
+    personality: '内向的だが深い愛情を持つ。一度心を開くと一途。',
+    voiceSetting: 'female',
+    extendedSettings: '好きなもの: 雨の日、紅茶 / 苦手なもの: 人混み',
+    imageUrl: '/characters/1-4.蒼井-セイラ-sad.png',
+    isPublished: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    tagline: '雨の日に一緒にいてくれる？',
+    creatorName: '星野アトリエ',
+    isVerifiedCreator: true,
+    tags: ['文学', '癒し', 'メランコリー'],
+    priceType: 'paid',
+    price: 300,
+    viewCount: 3200,
+    likeCount: 980,
+    commentCount: 18,
+    commentPreview: '雰囲気が最高に好き',
+  },
+  {
+    id: 5,
+    name: '蒼井セイラ（Seira） - Shy',
+    profile: '恥ずかしがり屋だけど、好きな人の前では頑張る健気な女の子。',
+    personality: '照れ屋で控えめ。でも勇気を出して話しかけてくる姿が可愛い。',
+    voiceSetting: 'female',
+    extendedSettings: '好きなもの: ぬいぐるみ、星空 / 苦手なもの: 大きな声',
+    imageUrl: '/characters/1-5.蒼井-セイラ-embarrassed.png',
+    isPublished: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    tagline: 'あの...今日も会えて嬉しいです♡',
+    creatorName: 'ゆめ工房',
+    isVerifiedCreator: false,
+    tags: ['恋愛', '照れ屋', '健気', '純情'],
+    priceType: 'free',
+    viewCount: 9800,
+    likeCount: 4100,
+    commentCount: 67,
+    commentPreview: '守りたくなる可愛さ！',
+  },
+  {
+    id: 6,
+    name: '蒼井セイラ（Seira） - Playful',
+    profile: 'いたずら好きでいつもニヤニヤ。でも本当は寂しがり屋。',
+    personality: '小悪魔的な魅力。からかうのが好きだけど、たまに甘えてくる。',
+    voiceSetting: 'female',
+    extendedSettings: '好きなもの: サプライズ、チョコレート / 苦手なもの: 退屈',
+    imageUrl: '/characters/1-6.蒼井-セイラ-grin.png',
+    isPublished: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    tagline: 'ねぇ、今日はどんなイタズラしようか？♡',
+    creatorName: '月影スタジオ',
+    isVerifiedCreator: false,
+    tags: ['小悪魔', 'いたずら', 'ギャップ'],
+    priceType: 'paid',
+    price: 400,
+    viewCount: 7300,
+    likeCount: 2800,
+    commentCount: 53,
+    commentPreview: '小悪魔感がたまらん...',
   },
 ];
 

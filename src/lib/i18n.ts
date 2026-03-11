@@ -110,6 +110,15 @@ const translations = {
       create: '作る',
       profile: 'マイページ',
     },
+    browse: {
+      views: '回再生',
+      likes: 'いいね',
+      comments: 'コメント',
+      free: '無料',
+      priceUnit: '円',
+      verified: 'IP公認',
+      commentPreview: '最新コメント',
+    },
     common: {
       loading: '読み込み中...',
       noCharacters: 'キャラクターがいません',
@@ -219,6 +228,15 @@ const translations = {
       mypage: 'My Page',
       create: 'Create',
       profile: 'My Page',
+    },
+    browse: {
+      views: 'views',
+      likes: 'likes',
+      comments: 'comments',
+      free: 'Free',
+      priceUnit: 'JPY',
+      verified: 'IP Certified',
+      commentPreview: 'Latest Comment',
     },
     common: {
       loading: 'Loading...',
