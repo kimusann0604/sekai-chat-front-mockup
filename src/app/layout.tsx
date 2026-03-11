@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
 import AgeGate from '@/components/AgeGate';
+import GlobalNav from '@/components/GlobalNav';
 import MobileTabBar from '@/components/MobileTabBar';
 
 export const metadata: Metadata = {
@@ -15,8 +16,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja">
-      <body className="min-h-screen bg-white pb-16 md:pb-0">
+      <body className="min-h-screen bg-white pt-16 pb-16 md:pb-0">
         <AgeGate>
+          <GlobalNav />
           {children}
           <MobileTabBar />
         </AgeGate>

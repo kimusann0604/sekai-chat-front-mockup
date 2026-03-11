@@ -13,6 +13,30 @@ const translations = {
       creatorDesc: 'キャラクターを作る',
       user: 'User',
       userDesc: 'チャットを始める',
+      hero: {
+        title: 'お気に入りのキャラクターに会おう',
+        subtitle: '才能あるクリエイターが生み出し、AIが命を吹き込む。あなたの想像を、彼らの創造力で。',
+        browseCta: 'キャラクターを探す',
+        creatorCta: 'クリエイターになる',
+      },
+      social: {
+        characters: 'キャラクター',
+        users: 'ユーザー',
+        creators: 'クリエイター',
+        chats: 'チャット',
+      },
+      featured: {
+        title: '注目のキャラクター',
+        viewAll: 'すべてのキャラクターを見る',
+      },
+      creatorTeaser: {
+        title: 'クリエイターですか？',
+        subtitle: 'キャラクターをアップロードして、価格を設定し、すべてのインタラクションから収益を得ましょう',
+        cta: 'クリエイターを始める',
+      },
+      footer: {
+        copyright: '© 2026 Sekai Chat. All rights reserved.',
+      },
     },
     creator: {
       dashboard: 'マイキャラクター',
@@ -59,7 +83,11 @@ const translations = {
     },
     nav: {
       home: 'ホーム',
-      browse: '探す',
+      browse: 'キャラクター',
+      shop: 'ショップ',
+      creators: 'クリエイター',
+      login: 'ログイン',
+      mypage: 'マイページ',
       create: '作る',
       profile: 'マイページ',
     },
@@ -76,6 +104,30 @@ const translations = {
       creatorDesc: 'Create characters',
       user: 'User',
       userDesc: 'Start chatting',
+      hero: {
+        title: 'Meet Your Favorite Characters',
+        subtitle: 'Created by talented artists. Powered by AI. Your fantasy, their imagination.',
+        browseCta: 'Start Browsing',
+        creatorCta: 'Become a Creator',
+      },
+      social: {
+        characters: 'Characters',
+        users: 'Users',
+        creators: 'Creators',
+        chats: 'Chats',
+      },
+      featured: {
+        title: 'Featured Characters',
+        viewAll: 'View All Characters',
+      },
+      creatorTeaser: {
+        title: 'Are You a Creator?',
+        subtitle: 'Upload your characters, set your price, and earn from every interaction',
+        cta: 'Start Creating',
+      },
+      footer: {
+        copyright: '© 2026 Sekai Chat. All rights reserved.',
+      },
     },
     creator: {
       dashboard: 'My Characters',
@@ -123,6 +175,10 @@ const translations = {
     nav: {
       home: 'Home',
       browse: 'Browse',
+      shop: 'Shop',
+      creators: 'Creators',
+      login: 'Login',
+      mypage: 'My Page',
       create: 'Create',
       profile: 'My Page',
     },
