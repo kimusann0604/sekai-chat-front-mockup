@@ -27,15 +27,15 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### User - Browse
 
-- [ ] **BROWSE-01**: User can view character card grid with thumbnail, name, tagline, and price indicator
+- [x] **BROWSE-01**: User can view character card grid with thumbnail, name, tagline, and price indicator
 - [ ] **BROWSE-02**: User can filter/sort characters by tags, price, or popularity
-- [ ] **BROWSE-03**: Character cards display IP certification badge for verified creators
-- [ ] **BROWSE-04**: Creator name displayed on character cards
-- [ ] **BROWSE-05**: Attribute tags displayed on character cards
-- [ ] **BROWSE-06**: Play/view count displayed on character cards
-- [ ] **BROWSE-07**: Like count displayed on character cards
-- [ ] **BROWSE-08**: Comment count/preview accessible on characters
-- [ ] **BROWSE-09**: Creator-customizable thumbnail on character cards
+- [x] **BROWSE-03**: Character cards display IP certification badge for verified creators
+- [x] **BROWSE-04**: Creator name displayed on character cards
+- [x] **BROWSE-05**: Attribute tags displayed on character cards
+- [x] **BROWSE-06**: Play/view count displayed on character cards
+- [x] **BROWSE-07**: Like count displayed on character cards
+- [x] **BROWSE-08**: Comment count/preview accessible on characters
+- [x] **BROWSE-09**: Creator-customizable thumbnail on character cards
 
 ### User - Character Profile
 
@@ -151,15 +151,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TOP-05 | Phase 2 | Complete |
 | TOP-06 | Phase 2 | Complete |
 | TOP-07 | Phase 2 | Complete |
-| BROWSE-01 | Phase 3 | Pending |
+| BROWSE-01 | Phase 3 | Complete |
 | BROWSE-02 | Phase 3 | Pending |
-| BROWSE-03 | Phase 3 | Pending |
-| BROWSE-04 | Phase 3 | Pending |
-| BROWSE-05 | Phase 3 | Pending |
-| BROWSE-06 | Phase 3 | Pending |
-| BROWSE-07 | Phase 3 | Pending |
-| BROWSE-08 | Phase 3 | Pending |
-| BROWSE-09 | Phase 3 | Pending |
+| BROWSE-03 | Phase 3 | Complete |
+| BROWSE-04 | Phase 3 | Complete |
+| BROWSE-05 | Phase 3 | Complete |
+| BROWSE-06 | Phase 3 | Complete |
+| BROWSE-07 | Phase 3 | Complete |
+| BROWSE-08 | Phase 3 | Complete |
+| BROWSE-09 | Phase 3 | Complete |
 | PROFILE-01 | Phase 4 | Pending |
 | PROFILE-02 | Phase 4 | Pending |
 | PROFILE-03 | Phase 4 | Pending |

@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-03-11T15:18:29.039Z"
-last_activity: 2026-03-12 -- Login screen mockup complete with login/signup toggle
+status: in-progress
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-03-11T15:43:45Z"
+last_activity: 2026-03-12 -- CharacterCard rebuilt with social signals, badges, tags, comment preview
 progress:
   total_phases: 7
   completed_phases: 2
-  total_plans: 3
-  completed_plans: 3
-  percent: 29
+  total_plans: 4
+  completed_plans: 4
+  percent: 36
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 2 complete -- ready for Phase 3 (Character Browse)
+**Current focus:** Phase 3 in progress -- Character Browse (card grid with social signals)
 
 ## Current Position
 
-Phase: 2 of 7 (Landing Page) -- COMPLETE
-Plan: 2 of 2 complete
-Status: Phase 2 complete, ready for Phase 3 (Character Browse)
-Last activity: 2026-03-12 -- Login screen mockup complete with login/signup toggle
+Phase: 3 of 7 (Character Browse) -- IN PROGRESS
+Plan: 1 of 2 complete
+Status: CharacterCard rebuilt with social signals, ready for filter/sort (Plan 03-02)
+Last activity: 2026-03-12 -- CharacterCard rebuilt with social signals, badges, tags, comment preview
 
-Progress: [###.......] 29%
+Progress: [####......] 36%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 9 min
-- Total execution time: 0.5 hours
+- Total plans completed: 5
+- Average duration: 8 min
+- Total execution time: 0.6 hours
 
 **By Phase:**
 
@@ -45,9 +45,10 @@ Progress: [###.......] 29%
 |-------|-------|-------|----------|
 | 1. Foundation | 1 | 20 min | 20 min |
 | 2. Landing Page | 2 | 8 min | 4 min |
+| 3. Character Browse | 1 | 4 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (20 min), 02-01 (3 min), 02-02 (5 min)
+- Last 5 plans: 01-01 (20 min), 02-01 (3 min), 02-02 (5 min), 03-01 (4 min)
 - Trend: Accelerating
 
 *Updated after each plan completion*
@@ -73,6 +74,9 @@ Recent decisions affecting current work:
 - [02-02]: Form submit redirects to /user to simulate successful login (user-first entry per TOP-07)
 - [02-02]: Social login buttons (Google, X) are visual mockups only with proper SVG icons
 - [02-02]: Age confirmation checkbox on signup form matches AgeGate pattern for consistent UX
+- [03-01]: New Character browse fields are optional (?) to avoid breaking creator form's Omit<Character> type
+- [03-01]: Locale prop added to CharacterCard for compact number formatting (1.2万 vs 12.4K)
+- [03-01]: Comment preview uses hover on desktop and tap-toggle on mobile via single React state
 
 ### Pending Todos
 
@@ -85,6 +89,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-11T15:09:25Z
-Stopped at: Completed 02-02-PLAN.md
-Resume file: .planning/phases/02-landing-page/02-02-SUMMARY.md
+Last session: 2026-03-11T15:43:45Z
+Stopped at: Completed 03-01-PLAN.md
+Resume file: .planning/phases/03-character-browse/03-01-SUMMARY.md
