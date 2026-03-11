@@ -62,11 +62,11 @@ Plans:
   2. Each card shows like count and comment count, with comment preview accessible on interaction
   3. Cards display IP certification badge for verified creators and support creator-customizable thumbnails
   4. User can filter and sort the grid by tags, price, or popularity
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md -- Extend Character data model with social fields and rebuild CharacterCard with rich browse signals
+- [ ] 03-02-PLAN.md -- Browse page filter/sort controls with tag chips, price filter, and sort dropdown
 
 ### Phase 4: Character Profile and Payment
 **Goal**: Users can view a character's full detail page, understand pricing options, and click through a mock payment to unlock access
@@ -137,7 +137,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-11 |
 | 2. Landing Page | 2/2 | Complete | 2026-03-12 |
-| 3. Character Browse | 0/? | Not started | - |
+| 3. Character Browse | 0/2 | Not started | - |
 | 4. Character Profile and Payment | 0/? | Not started | - |
 | 5. Chat Experience | 0/? | Not started | - |
 | 6. Creator Dashboard and Management | 0/? | Not started | - |
