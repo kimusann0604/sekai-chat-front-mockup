@@ -55,6 +55,7 @@ export default function UserSelectPage() {
                 character={character}
                 mode="user"
                 t={t}
+                locale={locale}
               />
             ))}
           </div>

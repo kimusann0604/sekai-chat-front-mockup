@@ -14,7 +14,7 @@ const socialProofStats = [
 ];
 
 export default function LandingPage() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [characters, setCharacters] = useState<Character[]>([]);
 
   useEffect(() => {
@@ -87,6 +87,7 @@ export default function LandingPage() {
                   character={character}
                   mode="user"
                   t={t}
+                  locale={locale}
                 />
               ))}
             </div>
@@ -97,6 +98,7 @@ export default function LandingPage() {
                     character={character}
                     mode="user"
                     t={t}
+                    locale={locale}
                   />
                 </div>
               ))}
