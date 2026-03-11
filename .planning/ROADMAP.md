@@ -66,7 +66,7 @@ Plans:
 
 Plans:
 - [x] 03-01-PLAN.md -- Extend Character data model with social fields and rebuild CharacterCard with rich browse signals
-- [ ] 03-02-PLAN.md -- Browse page filter/sort controls with tag chips, price filter, and sort dropdown
+- [x] 03-02-PLAN.md -- Browse page filter/sort controls with tag chips, price filter, and sort dropdown
 
 ### Phase 4: Character Profile and Payment
 **Goal**: Users can view a character's full detail page, understand pricing options, and click through a mock payment to unlock access
@@ -77,11 +77,11 @@ Plans:
   2. Pricing tiers are visible (free preview vs paid tiers) with a clear CTA to proceed
   3. Payment gate page shows character preview, price, and unlock button
   4. Clicking through mock payment transitions the user into the chat screen as if payment succeeded
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md -- Character profile detail page with hero image, personality, tags, pricing tiers, and CTA to payment
+- [ ] 04-02-PLAN.md -- Payment gate page with mock payment flow and redirect to chat
 
 ### Phase 5: Chat Experience
 **Goal**: Users interact with a character in a center-aligned novel game style layout with the character as visual centerpiece, voice-style dialogue, and social engagement features
@@ -137,8 +137,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-11 |
 | 2. Landing Page | 2/2 | Complete | 2026-03-12 |
-| 3. Character Browse | 1/2 | Complete    | 2026-03-11 |
-| 4. Character Profile and Payment | 0/? | Not started | - |
+| 3. Character Browse | 2/2 | Complete | 2026-03-11 |
+| 4. Character Profile and Payment | 0/2 | Not started | - |
 | 5. Chat Experience | 0/? | Not started | - |
 | 6. Creator Dashboard and Management | 0/? | Not started | - |
 | 7. Creator Upload and Analytics | 0/? | Not started | - |
