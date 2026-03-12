@@ -81,7 +81,7 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
 
     return (
       <div className="card group relative min-w-[280px]">
-        <Link href={`/user/chat/${character.id}`} className="block">
+        <Link href={`/user/character/${character.id}`} className="block">
           {/* Thumbnail area */}
           <div className="relative h-52 bg-white overflow-hidden">
             <Image
