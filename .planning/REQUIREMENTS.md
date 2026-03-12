@@ -81,8 +81,8 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### Creator - Analytics
 
-- [ ] **ANALYTICS-01**: Creator can view per-character analytics with impression and conversation graphs over time
-- [ ] **ANALYTICS-02**: Creator can see earnings breakdown per character
+- [x] **ANALYTICS-01**: Creator can view per-character analytics with impression and conversation graphs over time
+- [x] **ANALYTICS-02**: Creator can see earnings breakdown per character
 
 ### Creator - Management
 
@@ -189,8 +189,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UPLOAD-05 | Phase 7 | Complete |
 | UPLOAD-06 | Phase 7 | Complete |
 | UPLOAD-07 | Phase 7 | Complete |
-| ANALYTICS-01 | Phase 7 | Pending |
-| ANALYTICS-02 | Phase 7 | Pending |
+| ANALYTICS-01 | Phase 7 | Complete |
+| ANALYTICS-02 | Phase 7 | Complete |
 
 **Coverage:**
 - v1 requirements: 51 total
