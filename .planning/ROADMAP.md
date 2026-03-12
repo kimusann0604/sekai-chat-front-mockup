@@ -95,8 +95,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md -- Center-aligned novel game chat layout with voice-style text overlay and toggleable chat log
-- [ ] 05-02-PLAN.md -- Chat header social features: profile modal, favorite, shop link, like/comment
+- [x] 05-01-PLAN.md -- Center-aligned novel game chat layout with voice-style text overlay and toggleable chat log
+- [x] 05-02-PLAN.md -- Chat header social features: profile modal, favorite, shop link, like/comment
 
 ### Phase 6: Creator Dashboard and Management
 **Goal**: Creators can see their portfolio performance at a glance, manage publish status for each character, and navigate to edit or analyze any character
@@ -107,11 +107,11 @@ Plans:
   2. Per-character cards display impression and conversation count graphs with publish status (draft/public/limited-public) and toggle
   3. Each character card shows "Chat test" as primary button and "Edit" as secondary, with navigation to analytics
   4. Character list supports sort, filter, and search, and shows all uploaded characters with key stats and publish status
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
+- [ ] 06-01-PLAN.md -- Dark-themed KPI dashboard with aggregate stats, per-character mini bar charts, publish status toggles, and Chat Test/Edit button ordering
+- [ ] 06-02-PLAN.md -- Sort/filter/search controls for character list and analytics navigation links
 
 ### Phase 7: Creator Upload and Analytics
 **Goal**: Creators can upload new characters through an image-first flow with guideline consent, configure all settings with required tags, and view per-character performance analytics
@@ -140,5 +140,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Character Browse | 2/2 | Complete | 2026-03-11 |
 | 4. Character Profile and Payment | 2/2 | Complete   | 2026-03-12 |
 | 5. Chat Experience | 2/2 | Complete   | 2026-03-12 |
-| 6. Creator Dashboard and Management | 0/? | Not started | - |
+| 6. Creator Dashboard and Management | 0/2 | Not started | - |
 | 7. Creator Upload and Analytics | 0/? | Not started | - |
