@@ -105,8 +105,8 @@ export default function UserBrowsePage() {
         </div>
 
         {/* Sticky filter/sort controls bar */}
-        <div className="sticky top-16 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 py-3 -mx-4 px-4 mb-6">
-          <div className="flex flex-wrap gap-3 items-center">
+        <div className="sticky top-16 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 py-2 sm:py-3 -mx-4 px-4 mb-4 sm:mb-6">
+          <div className="flex flex-wrap gap-2 sm:gap-3 items-center">
             {/* Sort dropdown */}
             <div className="relative">
               <select
@@ -200,7 +200,7 @@ export default function UserBrowsePage() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
             {filteredCharacters.map((character) => (
               <CharacterCard
                 key={character.id}

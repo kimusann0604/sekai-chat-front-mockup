@@ -151,7 +151,7 @@ export default function CharacterProfilePage() {
 
             {/* Tagline */}
             {character.tagline && (
-              <p className="text-lg text-gray-600 mb-4">{character.tagline}</p>
+              <p className="text-base sm:text-lg text-gray-600 mb-4">{character.tagline}</p>
             )}
 
             {/* Tags */}
@@ -169,7 +169,7 @@ export default function CharacterProfilePage() {
             )}
 
             {/* Social stats row */}
-            <div className="flex items-center gap-6 text-sm text-gray-500">
+            <div className="flex items-center gap-3 sm:gap-6 text-sm text-gray-500">
               <div className="flex items-center gap-1">
                 <EyeIcon />
                 <span>{formatCount(character.viewCount ?? 0, locale)}</span>
