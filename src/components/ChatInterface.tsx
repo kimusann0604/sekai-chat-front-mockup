@@ -23,7 +23,11 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isTalking, setIsTalking] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [showLog, setShowLog] = useState(false);
+  const logEndRef = useRef<HTMLDivElement>(null);
+
+  // Derive the latest character message for voice text overlay
+  const latestCharacterMessage = [...messages].reverse().find(m => m.role === 'character');
 
   useEffect(() => {
     // Load initial greeting
@@ -39,8 +43,10 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
   }, [character.name, locale]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+    if (showLog) {
+      logEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, showLog]);
 
   const handleSend = () => {
     if (!input.trim()) return;
@@ -86,47 +92,39 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
   };
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-80px)]">
-      {/* Character Display */}
-      <div className="lg:w-1/2 h-48 lg:h-full p-4">
-        <CharacterAnimation
-          imageUrl={character.imageUrl}
-          name={character.name}
-          isTalking={isTalking}
-        />
-      </div>
+    <div className="relative flex flex-col h-[calc(100vh-64px)]">
+      {/* Center-aligned novel game layout */}
+      <div className="flex-1 flex flex-col max-w-2xl w-full mx-auto relative">
+        {/* Chat log toggle button */}
+        <button
+          onClick={() => setShowLog(!showLog)}
+          className="absolute top-3 right-3 z-30 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full p-2 shadow-sm hover:bg-gray-50 transition-colors"
+          aria-label={showLog ? t('user.chat.hideLog') : t('user.chat.showLog')}
+          title={showLog ? t('user.chat.hideLog') : t('user.chat.showLog')}
+        >
+          <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            {showLog ? (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            )}
+          </svg>
+        </button>
 
-      {/* Chat Area */}
-      <div className="flex-1 flex flex-col bg-gray-50">
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 bg-white border-b border-gray-100">
-          <h2 className="font-semibold text-gray-900">{character.name}</h2>
-          <LanguageSwitcher locale={locale} onToggle={onToggleLocale} />
+        {/* Character area -- visual centerpiece */}
+        <div className="flex-1 p-3 pb-0 min-h-0">
+          <div className="h-full">
+            <CharacterAnimation
+              imageUrl={character.imageUrl}
+              name={character.name}
+              isTalking={isTalking}
+              voiceText={latestCharacterMessage?.content}
+            />
+          </div>
         </div>
 
-        {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {messages.map(message => (
-            <div
-              key={message.id}
-              className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
-            >
-              <div
-                className={`max-w-[80%] px-4 py-3 rounded-2xl ${
-                  message.role === 'user'
-                    ? 'bg-gradient-to-r from-teal-500 to-secondary text-white rounded-tr-md'
-                    : 'bg-white border border-gray-100 shadow-sm rounded-tl-md'
-                }`}
-              >
-                <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
-              </div>
-            </div>
-          ))}
-          <div ref={messagesEndRef} />
-        </div>
-
-        {/* Input */}
-        <div className="p-4 bg-white border-t border-gray-100">
+        {/* Text input area */}
+        <div className="p-3 pt-2">
           <div className="flex gap-3">
             <input
               type="text"
@@ -134,6 +132,7 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={t('user.chat.placeholder')}
+              aria-label={t('user.chat.inputLabel')}
               className="flex-1 input-field"
             />
             <button
@@ -146,6 +145,61 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
           </div>
         </div>
       </div>
+
+      {/* Toggleable chat log panel -- overlay */}
+      {showLog && (
+        <div className="absolute inset-0 z-20 flex items-stretch justify-end">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/20"
+            onClick={() => setShowLog(false)}
+          />
+
+          {/* Log panel -- right side on desktop, full-width bottom sheet on mobile */}
+          <div className="relative w-full sm:w-96 sm:ml-auto bg-white/95 backdrop-blur-md border-l border-gray-200 flex flex-col
+                          sm:rounded-none rounded-t-2xl sm:rounded-t-none
+                          max-h-full sm:max-h-full
+                          mt-auto sm:mt-0">
+            {/* Log header */}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+              <h3 className="font-semibold text-gray-900 text-sm">{t('user.chat.showLog')}</h3>
+              <div className="flex items-center gap-2">
+                <LanguageSwitcher locale={locale} onToggle={onToggleLocale} />
+                <button
+                  onClick={() => setShowLog(false)}
+                  className="text-gray-400 hover:text-gray-600 p-1"
+                  aria-label={t('user.chat.hideLog')}
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              {messages.map(message => (
+                <div
+                  key={message.id}
+                  className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  <div
+                    className={`max-w-[85%] px-4 py-3 rounded-2xl ${
+                      message.role === 'user'
+                        ? 'bg-gradient-to-r from-teal-500 to-secondary text-white rounded-tr-md'
+                        : 'bg-white border border-gray-100 shadow-sm rounded-tl-md'
+                    }`}
+                  >
+                    <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
+                  </div>
+                </div>
+              ))}
+              <div ref={logEndRef} />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
