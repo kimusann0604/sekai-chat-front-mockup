@@ -45,8 +45,8 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### User - Payment
 
-- [ ] **PAY-01**: User sees payment gate page before accessing chat (character preview + price + unlock button)
-- [ ] **PAY-02**: User can click through mock payment and proceed to chat as if paid
+- [x] **PAY-01**: User sees payment gate page before accessing chat (character preview + price + unlock button)
+- [x] **PAY-02**: User can click through mock payment and proceed to chat as if paid
 
 ### User - Chat
 
@@ -163,8 +163,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROFILE-01 | Phase 4 | Complete |
 | PROFILE-02 | Phase 4 | Complete |
 | PROFILE-03 | Phase 4 | Complete |
-| PAY-01 | Phase 4 | Pending |
-| PAY-02 | Phase 4 | Pending |
+| PAY-01 | Phase 4 | Complete |
+| PAY-02 | Phase 4 | Complete |
 | CHAT-01 | Phase 5 | Pending |
 | CHAT-02 | Phase 5 | Pending |
 | CHAT-03 | Phase 5 | Pending |

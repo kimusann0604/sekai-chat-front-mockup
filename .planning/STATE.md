@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-03-12T02:14:19Z"
-last_activity: 2026-03-12 -- Character profile detail page with hero, pricing tiers, and CTA
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-12T02:18:43Z"
+last_activity: 2026-03-12 -- Payment gate page with mock checkout flow and redirect to chat
 progress:
   total_phases: 7
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 7
-  completed_plans: 6
-  percent: 50
+  completed_plans: 7
+  percent: 57
 ---
 
 # Project State
@@ -21,22 +21,22 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 4 in progress -- Character Profile and Payment
+**Current focus:** Phase 4 complete -- ready for Phase 5 (Chat Experience)
 
 ## Current Position
 
-Phase: 4 of 7 (Character Profile and Payment)
-Plan: 1 of 2 complete
-Status: Character profile detail page complete, payment gate next
-Last activity: 2026-03-12 -- Character profile detail page with hero, pricing tiers, and CTA
+Phase: 4 of 7 (Character Profile and Payment) -- COMPLETE
+Plan: 2 of 2 complete
+Status: Phase 4 complete, all character profile and payment pages done
+Last activity: 2026-03-12 -- Payment gate page with mock checkout flow and redirect to chat
 
-Progress: [#####.....] 50%
+Progress: [######....] 57%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 6 min
+- Total plans completed: 8
+- Average duration: 5 min
 - Total execution time: 0.7 hours
 
 **By Phase:**
@@ -46,10 +46,10 @@ Progress: [#####.....] 50%
 | 1. Foundation | 1 | 20 min | 20 min |
 | 2. Landing Page | 2 | 8 min | 4 min |
 | 3. Character Browse | 2 | 6 min | 3 min |
-| 4. Character Profile and Payment | 1 | 2 min | 2 min |
+| 4. Character Profile and Payment | 2 | 3 min | 1.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-01 (3 min), 02-02 (5 min), 03-01 (4 min), 03-02 (2 min), 04-01 (2 min)
+- Last 5 plans: 02-02 (5 min), 03-01 (4 min), 03-02 (2 min), 04-01 (2 min), 04-02 (1 min)
 - Trend: Accelerating
 
 *Updated after each plan completion*
@@ -83,6 +83,8 @@ Recent decisions affecting current work:
 - [03-02]: Filter bar sticky at top-16 below GlobalNav with backdrop-blur for scroll continuity
 - [04-01]: Duplicated SVG icon helpers into profile page rather than extracting shared module -- keeps file self-contained
 - [04-01]: Free characters show single CTA card; paid characters show two-column free preview + premium tier layout
+- [04-02]: Timer cleanup via useRef to prevent memory leaks on early navigation during payment animation
+- [04-02]: Free character redirect guard auto-redirects to chat if free character reaches payment page
 
 ### Pending Todos
 
@@ -90,11 +92,10 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 4]: Payment transition UX (post-payment success state design) needs stakeholder decision -- what does the transition look like?
 - [Phase 6]: KPI metric definitions (names, units, chart types, time granularity, empty-state message) must be confirmed by stakeholder before Phase 6 starts
 
 ## Session Continuity
 
-Last session: 2026-03-12T02:14:19Z
-Stopped at: Completed 04-01-PLAN.md
-Resume file: .planning/phases/04-character-profile-and-payment/04-01-SUMMARY.md
+Last session: 2026-03-12T02:18:43Z
+Stopped at: Completed 04-02-PLAN.md
+Resume file: .planning/phases/04-character-profile-and-payment/04-02-SUMMARY.md
