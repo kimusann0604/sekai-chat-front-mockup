@@ -23,6 +23,7 @@ export interface Character {
   commentCount?: number;
   commentPreview?: string;
   thumbnailUrl?: string;
+  pdfUrls?: string[];
   // Creator dashboard fields
   publishStatus?: 'draft' | 'public' | 'limited-public';
   impressionHistory?: number[];   // Last 7 days of impressions

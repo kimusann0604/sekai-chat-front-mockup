@@ -112,6 +112,11 @@ const translations = {
         thumbnail: 'サムネイル画像',
         thumbnailHint: 'PNG, JPG, GIF (5MB以下・1枚)',
         thumbnailUpload: 'サムネイルを選択',
+        pdfUpload: 'PDF資料',
+        pdfUploadHint: '設定資料・世界観ドキュメント（PDF, 各10MB以下・最大3ファイル）',
+        pdfAdd: 'PDFを追加',
+        pdfDragDrop: 'ドラッグ&ドロップまたはクリックしてPDFを選択',
+        pdfMaxFiles: '最大3ファイルまで',
       },
       previewPage: {
         title: 'プレビュー',
@@ -403,6 +408,11 @@ const translations = {
         thumbnail: 'Thumbnail Image',
         thumbnailHint: 'PNG, JPG, GIF (Max 5MB, 1 image)',
         thumbnailUpload: 'Select Thumbnail',
+        pdfUpload: 'PDF Documents',
+        pdfUploadHint: 'Setting materials & worldbuilding docs (PDF, max 10MB each, up to 3 files)',
+        pdfAdd: 'Add PDF',
+        pdfDragDrop: 'Drag & drop or click to select PDF files',
+        pdfMaxFiles: 'Up to 3 files',
       },
       previewPage: {
         title: 'Preview',
