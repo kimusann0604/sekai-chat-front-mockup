@@ -81,7 +81,7 @@ Plans:
 
 Plans:
 - [x] 04-01-PLAN.md -- Character profile detail page with hero image, personality, tags, pricing tiers, and CTA to payment
-- [ ] 04-02-PLAN.md -- Payment gate page with mock payment flow and redirect to chat
+- [x] 04-02-PLAN.md -- Payment gate page with mock payment flow and redirect to chat
 
 ### Phase 5: Chat Experience
 **Goal**: Users interact with a character in a center-aligned novel game style layout with the character as visual centerpiece, voice-style dialogue, and social engagement features
@@ -92,11 +92,11 @@ Plans:
   2. Mobile chat shows character area at top with input below in a compact layout
   3. Character dialogue appears as voice-style text at the bottom of the character area, and a toggleable chat log can be shown or hidden
   4. Chat header provides character profile modal, favorite/bookmark button, shop link (cart icon), and like/comment access
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
+- [ ] 05-01-PLAN.md -- Center-aligned novel game chat layout with voice-style text overlay and toggleable chat log
+- [ ] 05-02-PLAN.md -- Chat header social features: profile modal, favorite, shop link, like/comment
 
 ### Phase 6: Creator Dashboard and Management
 **Goal**: Creators can see their portfolio performance at a glance, manage publish status for each character, and navigate to edit or analyze any character
@@ -139,6 +139,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 2. Landing Page | 2/2 | Complete | 2026-03-12 |
 | 3. Character Browse | 2/2 | Complete | 2026-03-11 |
 | 4. Character Profile and Payment | 2/2 | Complete   | 2026-03-12 |
-| 5. Chat Experience | 0/? | Not started | - |
+| 5. Chat Experience | 0/2 | Not started | - |
 | 6. Creator Dashboard and Management | 0/? | Not started | - |
 | 7. Creator Upload and Analytics | 0/? | Not started | - |
