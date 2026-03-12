@@ -29,7 +29,6 @@ export default function UploadPage() {
             </Link>
             <h1 className="text-xl font-bold text-gray-900">{t('creator.upload.title')}</h1>
           </div>
-          <LanguageSwitcher locale={locale} onToggle={toggleLocale} />
         </div>
       </header>
 

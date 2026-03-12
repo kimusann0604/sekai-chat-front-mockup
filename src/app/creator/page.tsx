@@ -231,9 +231,6 @@ export default function CreatorDashboard() {
                 + {t('creator.newCharacter')}
               </button>
             </Link>
-            <div className="hidden sm:block">
-              <LanguageSwitcher locale={locale} onToggle={toggleLocale} />
-            </div>
           </div>
         </div>
       </header>

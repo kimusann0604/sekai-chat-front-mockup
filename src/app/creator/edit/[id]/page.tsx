@@ -60,7 +60,6 @@ export default function EditPage() {
             </Link>
             <h1 className="text-xl font-bold text-gray-900">{character.name} - {t('creator.edit')}</h1>
           </div>
-          <LanguageSwitcher locale={locale} onToggle={toggleLocale} />
         </div>
       </header>
 

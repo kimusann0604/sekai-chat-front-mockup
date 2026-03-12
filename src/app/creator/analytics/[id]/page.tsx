@@ -211,7 +211,6 @@ export default function CharacterAnalyticsPage() {
               <p className="text-xs text-gray-500">{character.name}</p>
             </div>
           </div>
-          <LanguageSwitcher locale={locale} onToggle={toggleLocale} />
         </div>
       </header>
 
