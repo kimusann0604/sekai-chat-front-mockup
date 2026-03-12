@@ -2,7 +2,7 @@
 
 ## Overview
 
-Build a complete frontend mockup of Sekai Chat -- a C2C NSFW anime character interaction platform -- that a dev agency can use as authoritative visual reference. Starting from an existing Next.js + Tailwind scaffold, seven phases deliver: a dark-themed foundation with age gate, the marketplace landing page with C2C identity, the character browse grid with social signals, the character profile and payment gate, the center-aligned novel game chat experience, the creator dashboard with publish status workflow, and the creator upload flow with analytics. All 51 v1 requirements (revised with 3 stakeholder feedbacks) are covered.
+Build a complete frontend mockup of Sekai Chat -- a C2C NSFW anime character interaction platform -- that a dev agency can use as authoritative visual reference. Starting from an existing Next.js + Tailwind scaffold, seven phases deliver: a dark-themed foundation with age gate, the marketplace landing page with C2C identity, the character browse grid with social signals, the character profile and payment gate, the center-aligned novel game chat experience, the creator dashboard with publish status workflow, and the creator upload flow with analytics. All 51 v1 requirements (revised with 3 stakeholder feedbacks) are covered. Phase 8 applies UX feedback to refactor the top page, integrate creator tools into MyPage, fix image assets, and polish UI quality.
 
 ## Phases
 
@@ -19,6 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Chat Experience** - Center-aligned novel game layout, voice-style text, social features, and toggleable log (completed 2026-03-12)
 - [ ] **Phase 6: Creator Dashboard and Management** - KPI overview, per-character stats, publish status workflow, and character list management
 - [ ] **Phase 7: Creator Upload and Analytics** - Multi-image upload with guideline consent, character settings, and per-character analytics
+- [ ] **Phase 8: UX Refactoring** - User-first top page, MyPage creator integration, image fixes, UI quality polish
 
 ## Phase Details
 
@@ -128,10 +129,28 @@ Plans:
 - [ ] 07-01-PLAN.md -- Rebuild upload flow with guideline consent, multi-image grid, required tags, and pricing tier selection
 - [ ] 07-02-PLAN.md -- Per-character analytics page with impression/conversation time-series graphs and earnings breakdown
 
+### Phase 8: UXリファクタリング - ユーザーファースト化、マイページ統合、画像修正、UI品質改善
+
+**Goal:** Top page becomes a character-browse-first experience, creator tools are integrated into MyPage as a tab, all broken image references are fixed, and UI quality is polished across all pages to dev-agency-reference standard
+**Depends on:** Phase 7
+**Requirements**: UX-01, UX-02, UX-03, UX-04
+**Success Criteria** (what must be TRUE):
+  1. Visiting / shows a character browse grid with filter/sort controls and a compact banner -- not the old hero+auth landing page
+  2. MyPage has two tabs: Profile (user info, favorites) and My Characters (KPI, character management, create button)
+  3. All image references use real Seira PNG paths, no broken sample GIF references remain
+  4. Navigation is simplified to 2 links/tabs (Home, MyPage) across GlobalNav and MobileTabBar
+  5. All pages have consistent spacing, typography, hover states, and professional polish
+**Plans:** 3 plans
+
+Plans:
+- [ ] 08-01-PLAN.md -- Top page user-first redesign, navigation simplification, image fixes, and i18n updates
+- [ ] 08-02-PLAN.md -- MyPage tab integration with creator dashboard (Profile + My Characters tabs)
+- [ ] 08-03-PLAN.md -- UI quality polish across all pages (CSS enhancements, component refinements, visual verification)
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -142,3 +161,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 5. Chat Experience | 2/2 | Complete   | 2026-03-12 |
 | 6. Creator Dashboard and Management | 1/2 | In progress | - |
 | 7. Creator Upload and Analytics | 1/2 | In Progress|  |
+| 8. UX Refactoring | 0/3 | Not started | - |
