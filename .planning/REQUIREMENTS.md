@@ -50,10 +50,10 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### User - Chat
 
-- [ ] **CHAT-01**: Center-aligned layout with character visual as centerpiece, text input positioned below character area
-- [ ] **CHAT-02**: Mobile chat: character area top, input below, compact layout
-- [ ] **CHAT-03**: Voice playback style text display at bottom of character area (character "speaks")
-- [ ] **CHAT-04**: Toggleable chat log (show/hide button, not always visible)
+- [x] **CHAT-01**: Center-aligned layout with character visual as centerpiece, text input positioned below character area
+- [x] **CHAT-02**: Mobile chat: character area top, input below, compact layout
+- [x] **CHAT-03**: Voice playback style text display at bottom of character area (character "speaks")
+- [x] **CHAT-04**: Toggleable chat log (show/hide button, not always visible)
 - [ ] **CHAT-05**: Character profile modal/link from chat header with tags displayed
 - [ ] **CHAT-06**: Favorite/bookmark button in chat header
 - [ ] **CHAT-07**: Shop link (subtle cart icon) in chat interface
@@ -165,10 +165,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROFILE-03 | Phase 4 | Complete |
 | PAY-01 | Phase 4 | Complete |
 | PAY-02 | Phase 4 | Complete |
-| CHAT-01 | Phase 5 | Pending |
-| CHAT-02 | Phase 5 | Pending |
-| CHAT-03 | Phase 5 | Pending |
-| CHAT-04 | Phase 5 | Pending |
+| CHAT-01 | Phase 5 | Complete |
+| CHAT-02 | Phase 5 | Complete |
+| CHAT-03 | Phase 5 | Complete |
+| CHAT-04 | Phase 5 | Complete |
 | CHAT-05 | Phase 5 | Pending |
 | CHAT-06 | Phase 5 | Pending |
 | CHAT-07 | Phase 5 | Pending |

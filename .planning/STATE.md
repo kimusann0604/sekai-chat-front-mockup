@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-03-12T02:24:25.081Z"
-last_activity: 2026-03-12 -- Payment gate page with mock checkout flow and redirect to chat
+status: in-progress
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-03-12T03:12:47.162Z"
+last_activity: 2026-03-12 -- Center-aligned novel game chat layout with voice text overlay and toggleable log
 progress:
   total_phases: 7
   completed_phases: 4
-  total_plans: 7
-  completed_plans: 7
-  percent: 57
+  total_plans: 9
+  completed_plans: 8
+  percent: 89
 ---
 
 # Project State
@@ -21,21 +21,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 4 complete -- ready for Phase 5 (Chat Experience)
+**Current focus:** Phase 5 in progress -- Chat Experience (novel game layout complete, social features next)
 
 ## Current Position
 
-Phase: 4 of 7 (Character Profile and Payment) -- COMPLETE
-Plan: 2 of 2 complete
-Status: Phase 4 complete, all character profile and payment pages done
-Last activity: 2026-03-12 -- Payment gate page with mock checkout flow and redirect to chat
+Phase: 5 of 7 (Chat Experience)
+Plan: 1 of 2 complete
+Status: Chat layout rebuilt as center-aligned novel game style, Plan 02 (social features) remaining
+Last activity: 2026-03-12 -- Center-aligned novel game chat layout with voice text overlay and toggleable log
 
-Progress: [######....] 57%
+Progress: [█████████░] 89%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
+- Total plans completed: 9
 - Average duration: 5 min
 - Total execution time: 0.7 hours
 
@@ -47,9 +47,10 @@ Progress: [######....] 57%
 | 2. Landing Page | 2 | 8 min | 4 min |
 | 3. Character Browse | 2 | 6 min | 3 min |
 | 4. Character Profile and Payment | 2 | 3 min | 1.5 min |
+| 5. Chat Experience | 1 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (5 min), 03-01 (4 min), 03-02 (2 min), 04-01 (2 min), 04-02 (1 min)
+- Last 5 plans: 03-01 (4 min), 03-02 (2 min), 04-01 (2 min), 04-02 (1 min), 05-01 (2 min)
 - Trend: Accelerating
 
 *Updated after each plan completion*
@@ -85,6 +86,9 @@ Recent decisions affecting current work:
 - [04-01]: Free characters show single CTA card; paid characters show two-column free preview + premium tier layout
 - [04-02]: Timer cleanup via useRef to prevent memory leaks on early navigation during payment animation
 - [04-02]: Free character redirect guard auto-redirects to chat if free character reaches payment page
+- [05-01]: LanguageSwitcher moved into log panel header to keep novel game layout uncluttered
+- [05-01]: Chat log renders as right-side overlay on desktop and bottom-sheet on mobile with backdrop dismiss
+- [05-01]: Voice text overlay always shows latest character message (persistent, not transient)
 
 ### Pending Todos
 
@@ -96,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-12T02:18:43Z
-Stopped at: Completed 04-02-PLAN.md
-Resume file: .planning/phases/04-character-profile-and-payment/04-02-SUMMARY.md
+Last session: 2026-03-12T03:12:46.279Z
+Stopped at: Completed 05-01-PLAN.md
+Resume file: .planning/phases/05-chat-experience/05-01-SUMMARY.md
