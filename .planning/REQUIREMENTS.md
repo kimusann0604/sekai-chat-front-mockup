@@ -61,12 +61,12 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### Creator - Dashboard
 
-- [ ] **DASH-01**: Dashboard home with overview of all characters and aggregate stats
-- [ ] **DASH-02**: Per-character KPI cards with impression and conversation count graphs
-- [ ] **DASH-03**: Dashboard design references OnlyFans/Pornhub creator page aesthetics
-- [ ] **DASH-04**: KPI summary stats (total revenue, active fans, total conversations) at top of dashboard
-- [ ] **DASH-05**: Publish status per character: draft / public / limited-public with toggle
-- [ ] **DASH-06**: Button order: "Chat test" (primary) -> "Edit" (secondary) per character
+- [x] **DASH-01**: Dashboard home with overview of all characters and aggregate stats
+- [x] **DASH-02**: Per-character KPI cards with impression and conversation count graphs
+- [x] **DASH-03**: Dashboard design references OnlyFans/Pornhub creator page aesthetics
+- [x] **DASH-04**: KPI summary stats (total revenue, active fans, total conversations) at top of dashboard
+- [x] **DASH-05**: Publish status per character: draft / public / limited-public with toggle
+- [x] **DASH-06**: Button order: "Chat test" (primary) -> "Edit" (secondary) per character
 - [ ] **DASH-07**: Sort/filter/search controls for character list
 
 ### Creator - Upload
@@ -173,12 +173,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CHAT-06 | Phase 5 | Complete |
 | CHAT-07 | Phase 5 | Complete |
 | CHAT-08 | Phase 5 | Complete |
-| DASH-01 | Phase 6 | Pending |
-| DASH-02 | Phase 6 | Pending |
-| DASH-03 | Phase 6 | Pending |
-| DASH-04 | Phase 6 | Pending |
-| DASH-05 | Phase 6 | Pending |
-| DASH-06 | Phase 6 | Pending |
+| DASH-01 | Phase 6 | Complete |
+| DASH-02 | Phase 6 | Complete |
+| DASH-03 | Phase 6 | Complete |
+| DASH-04 | Phase 6 | Complete |
+| DASH-05 | Phase 6 | Complete |
+| DASH-06 | Phase 6 | Complete |
 | DASH-07 | Phase 6 | Pending |
 | MGMT-01 | Phase 6 | Pending |
 | MGMT-02 | Phase 6 | Pending |

@@ -110,7 +110,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 06-01-PLAN.md -- Dark-themed KPI dashboard with aggregate stats, per-character mini bar charts, publish status toggles, and Chat Test/Edit button ordering
+- [x] 06-01-PLAN.md -- Dark-themed KPI dashboard with aggregate stats, per-character mini bar charts, publish status toggles, and Chat Test/Edit button ordering
 - [ ] 06-02-PLAN.md -- Sort/filter/search controls for character list and analytics navigation links
 
 ### Phase 7: Creator Upload and Analytics
@@ -140,5 +140,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Character Browse | 2/2 | Complete | 2026-03-11 |
 | 4. Character Profile and Payment | 2/2 | Complete   | 2026-03-12 |
 | 5. Chat Experience | 2/2 | Complete   | 2026-03-12 |
-| 6. Creator Dashboard and Management | 0/2 | Not started | - |
+| 6. Creator Dashboard and Management | 1/2 | In progress | - |
 | 7. Creator Upload and Analytics | 0/? | Not started | - |
