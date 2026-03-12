@@ -4,8 +4,8 @@ milestone: v1.0
 milestone_name: milestone
 status: complete
 stopped_at: Completed 08-03-PLAN.md (all phases complete)
-last_updated: "2026-03-12T06:50:29Z"
-last_activity: 2026-03-12 -- Mock auth context, login guard, inline CreatorForm, UI polish
+last_updated: "2026-03-12T08:29:33Z"
+last_activity: 2026-03-12 -- Quick-2: PDF upload UI in CreatorForm
 progress:
   total_phases: 8
   completed_phases: 8
@@ -121,6 +121,8 @@ Recent decisions affecting current work:
 - [08-03]: MyPage login guard redirects to /login when not authenticated
 - [08-03]: CreatorForm embedded inline in My Characters tab with state toggle (no page navigation)
 - [08-03]: GlobalNav shows user avatar/name when logged in, login button when logged out
+- [Quick-2]: PDF upload section placed below images in left column, matching existing layout pattern
+- [Quick-2]: PDF max size 10MB with max 3 files; uses same ref/hidden-input pattern as image upload
 
 ### Pending Todos
 
@@ -135,9 +137,10 @@ None currently.
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 1 | Hashimoto feedback fixes: thumbnail upload UI, functional comments, delete button moved to edit page | 2026-03-12 | 3a3cac8 | [1-implement-3-remaining-hashimoto-feedback](./quick/1-implement-3-remaining-hashimoto-feedback/) |
+| 2 | PDF upload UI in CreatorForm with file picker, validation, and bilingual i18n | 2026-03-12 | 9082563 | [2-mypage-pdf](./quick/2-mypage-pdf/) |
 
 ## Session Continuity
 
-Last session: 2026-03-12T06:50:29Z
-Stopped at: Completed 08-03-PLAN.md (all phases complete)
-Resume file: .planning/phases/08-ux-ui/08-03-SUMMARY.md
+Last session: 2026-03-12T08:29:33Z
+Stopped at: Completed quick-2 (PDF upload in CreatorForm)
+Resume file: .planning/quick/2-mypage-pdf/2-SUMMARY.md
