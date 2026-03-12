@@ -1,156 +1,456 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { Character } from '@/lib/api';
+import { Locale } from '@/lib/i18n';
 
 interface CreatorFormProps {
   initialData?: Character;
   onSubmit: (data: Omit<Character, 'id' | 'createdAt' | 'updatedAt'>) => void;
   t: (key: string) => string;
   submitLabel?: string;
+  locale?: Locale;
 }
 
-export default function CreatorForm({ initialData, onSubmit, t, submitLabel }: CreatorFormProps) {
+const MAX_IMAGES = 6;
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ACCEPTED_TYPES = ['image/png', 'image/jpeg', 'image/gif'];
+
+export default function CreatorForm({ initialData, onSubmit, t, submitLabel, locale }: CreatorFormProps) {
+  // Guideline consent state
+  const [guidelineAccepted, setGuidelineAccepted] = useState(false);
+  const [guidelineChecked, setGuidelineChecked] = useState(false);
+
+  // Multi-image state
+  const [images, setImages] = useState<string[]>(initialData?.imageUrl ? [initialData.imageUrl] : []);
+  const [isDragOver, setIsDragOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Form data state
   const [formData, setFormData] = useState({
     name: initialData?.name || '',
+    tagline: initialData?.tagline || '',
     profile: initialData?.profile || '',
     personality: initialData?.personality || '',
     voiceSetting: initialData?.voiceSetting || 'female' as const,
     extendedSettings: initialData?.extendedSettings || '',
-    imageUrl: initialData?.imageUrl || '/characters/sample1.gif',
     isPublished: initialData?.isPublished || false,
   });
 
-  const [imagePreview, setImagePreview] = useState<string | null>(initialData?.imageUrl || null);
+  // Tags state
+  const [tags, setTags] = useState<string[]>(initialData?.tags || []);
+  const [tagInput, setTagInput] = useState('');
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        alert('ファイルサイズは5MB以下にしてください');
-        return;
-      }
-      const url = URL.createObjectURL(file);
-      setImagePreview(url);
-      setFormData(prev => ({ ...prev, imageUrl: url }));
+  // Pricing state
+  const [priceType, setPriceType] = useState<'free' | 'paid'>(initialData?.priceType || 'free');
+  const [price, setPrice] = useState<number>(initialData?.price || 0);
+
+  // Validation state
+  const [tagsError, setTagsError] = useState(false);
+
+  // --- Image handling ---
+  const processFiles = useCallback((files: FileList | File[]) => {
+    const fileArray = Array.from(files);
+    const validFiles = fileArray.filter(f => {
+      if (!ACCEPTED_TYPES.includes(f.type)) return false;
+      if (f.size > MAX_FILE_SIZE) return false;
+      return true;
+    });
+
+    setImages(prev => {
+      const remaining = MAX_IMAGES - prev.length;
+      const toAdd = validFiles.slice(0, remaining);
+      const newUrls = toAdd.map(f => URL.createObjectURL(f));
+      return [...prev, ...newUrls];
+    });
+  }, []);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      processFiles(e.target.files);
+      e.target.value = '';
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
-    onSubmit(formData);
+    setIsDragOver(true);
   };
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Character Name */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          {t('creator.upload.name')} *
-        </label>
-        <input
-          type="text"
-          value={formData.name}
-          onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-          className="input-field"
-          required
-        />
-      </div>
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+  };
 
-      {/* Profile */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          {t('creator.upload.profile')}
-          <span className="text-gray-400 ml-2">({t('creator.upload.profileHint')})</span>
-        </label>
-        <textarea
-          value={formData.profile}
-          onChange={(e) => setFormData(prev => ({ ...prev, profile: e.target.value.slice(0, 500) }))}
-          className="textarea-field"
-          rows={4}
-          maxLength={500}
-        />
-        <p className="text-xs text-gray-400 mt-1">{formData.profile.length}/500</p>
-      </div>
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+    if (e.dataTransfer.files) {
+      processFiles(e.dataTransfer.files);
+    }
+  };
 
-      {/* Personality */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          {t('creator.upload.personality')}
-        </label>
-        <textarea
-          value={formData.personality}
-          onChange={(e) => setFormData(prev => ({ ...prev, personality: e.target.value }))}
-          className="textarea-field"
-          rows={3}
-        />
-      </div>
+  const removeImage = (index: number) => {
+    setImages(prev => prev.filter((_, i) => i !== index));
+  };
 
-      {/* Voice Setting */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          {t('creator.upload.voice')}
-        </label>
-        <select
-          value={formData.voiceSetting}
-          onChange={(e) => setFormData(prev => ({ ...prev, voiceSetting: e.target.value as 'male' | 'female' | 'neutral' }))}
-          className="input-field"
-        >
-          <option value="female">{t('creator.upload.voiceFemale')}</option>
-          <option value="male">{t('creator.upload.voiceMale')}</option>
-          <option value="neutral">{t('creator.upload.voiceNeutral')}</option>
-        </select>
-      </div>
+  // --- Tags handling ---
+  const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const trimmed = tagInput.trim();
+      if (trimmed && !tags.includes(trimmed)) {
+        setTags(prev => [...prev, trimmed]);
+        setTagsError(false);
+      }
+      setTagInput('');
+    }
+  };
 
-      {/* Extended Settings */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          {t('creator.upload.extended')}
-        </label>
-        <textarea
-          value={formData.extendedSettings}
-          onChange={(e) => setFormData(prev => ({ ...prev, extendedSettings: e.target.value }))}
-          className="textarea-field"
-          rows={2}
-          placeholder="好きなもの: ... / 苦手なもの: ..."
-        />
-      </div>
+  const removeTag = (index: number) => {
+    setTags(prev => prev.filter((_, i) => i !== index));
+  };
 
-      {/* Image Upload */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          {t('creator.upload.image')}
-          <span className="text-gray-400 ml-2">({t('creator.upload.imageHint')})</span>
-        </label>
-        <div className="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-teal-500 transition-colors">
+  // --- Form submission ---
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (tags.length === 0) {
+      setTagsError(true);
+      return;
+    }
+
+    if (priceType === 'paid' && price <= 0) {
+      return;
+    }
+
+    onSubmit({
+      ...formData,
+      imageUrl: images[0] || '/characters/sample1.gif',
+      tags,
+      tagline: formData.tagline,
+      priceType,
+      price: priceType === 'paid' ? price : undefined,
+    });
+  };
+
+  // --- Guideline consent section ---
+  if (!guidelineAccepted) {
+    return (
+      <div className="space-y-6">
+        <div className="text-center">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-teal-50 mb-4">
+            <svg className="w-7 h-7 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">{t('creator.upload.guidelineTitle')}</h2>
+        </div>
+
+        <div className="border border-gray-200 rounded-xl p-6 bg-gray-50 max-h-64 overflow-y-auto">
+          <p className="text-gray-700 whitespace-pre-line text-sm leading-relaxed">
+            {t('creator.upload.guidelineText')}
+          </p>
+        </div>
+
+        <label className="flex items-start gap-3 cursor-pointer group">
           <input
-            type="file"
-            accept=".png,.jpg,.jpeg,.gif"
-            onChange={handleImageChange}
-            className="hidden"
-            id="image-upload"
+            type="checkbox"
+            checked={guidelineChecked}
+            onChange={(e) => setGuidelineChecked(e.target.checked)}
+            className="mt-0.5 w-5 h-5 rounded border-gray-300 text-teal-600 focus:ring-teal-500"
           />
-          <label htmlFor="image-upload" className="cursor-pointer">
-            {imagePreview ? (
-              <div className="relative w-32 h-48 mx-auto">
+          <span className="text-sm text-gray-700 group-hover:text-gray-900 transition-colors">
+            {t('creator.upload.guidelineAgree')}
+          </span>
+        </label>
+
+        <button
+          type="button"
+          disabled={!guidelineChecked}
+          onClick={() => setGuidelineAccepted(true)}
+          className="w-full btn-gradient py-4 text-lg disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          {t('creator.upload.guidelineProceed')}
+        </button>
+      </div>
+    );
+  }
+
+  // --- Main form ---
+  return (
+    <form onSubmit={handleSubmit} className="space-y-8">
+      {/* 2-column layout: images left, form right on desktop */}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        {/* Left column: Image upload grid */}
+        <div className="lg:col-span-2">
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            {t('creator.upload.images')}
+            <span className="text-gray-400 ml-2 font-normal">({t('creator.upload.imagesHint')})</span>
+          </label>
+
+          {/* Image grid */}
+          <div className="grid grid-cols-3 gap-3 mb-3">
+            {images.map((url, index) => (
+              <div key={index} className="relative aspect-[3/4] rounded-lg overflow-hidden border border-gray-200 group">
                 <img
-                  src={imagePreview}
-                  alt="Preview"
-                  className="w-full h-full object-cover rounded-lg"
+                  src={url}
+                  alt={`Image ${index + 1}`}
+                  className="w-full h-full object-cover"
                 />
+                {/* Main badge */}
+                {index === 0 && (
+                  <span className="absolute top-1 left-1 bg-teal-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                    {t('creator.upload.mainImage')}
+                  </span>
+                )}
+                {/* Remove button */}
+                <button
+                  type="button"
+                  onClick={() => removeImage(index)}
+                  className="absolute top-1 right-1 w-6 h-6 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
               </div>
-            ) : (
-              <div className="py-8">
-                <svg className="w-12 h-12 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            ))}
+
+            {/* Add more slot */}
+            {images.length < MAX_IMAGES && (
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
+                className={`aspect-[3/4] rounded-lg border-2 border-dashed cursor-pointer flex flex-col items-center justify-center transition-colors ${
+                  isDragOver
+                    ? 'border-teal-500 bg-teal-50'
+                    : 'border-gray-300 hover:border-teal-400 hover:bg-gray-50'
+                }`}
+              >
+                <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                 </svg>
-                <p className="mt-2 text-gray-600">クリックして画像を選択</p>
+                <span className="text-xs text-gray-500 mt-1">{t('creator.upload.addMore')}</span>
               </div>
             )}
-          </label>
+          </div>
+
+          {/* Drop zone hint when no images */}
+          {images.length === 0 && (
+            <div
+              onClick={() => fileInputRef.current?.click()}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${
+                isDragOver
+                  ? 'border-teal-500 bg-teal-50'
+                  : 'border-gray-300 hover:border-teal-400'
+              }`}
+            >
+              <svg className="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <p className="text-sm text-gray-600">{t('creator.upload.dragDrop')}</p>
+            </div>
+          )}
+
+          {/* Hidden file input */}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".png,.jpg,.jpeg,.gif"
+            multiple
+            onChange={handleFileChange}
+            className="hidden"
+          />
+        </div>
+
+        {/* Right column: Form fields */}
+        <div className="lg:col-span-3 space-y-6">
+          {/* Character Name */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              {t('creator.upload.name')} <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              value={formData.name}
+              onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+              className="input-field"
+              required
+            />
+          </div>
+
+          {/* Tagline */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              {t('creator.upload.tagline')}
+              <span className="text-gray-400 ml-2 font-normal">({t('creator.upload.taglineHint')})</span>
+            </label>
+            <input
+              type="text"
+              value={formData.tagline}
+              onChange={(e) => setFormData(prev => ({ ...prev, tagline: e.target.value }))}
+              className="input-field"
+            />
+          </div>
+
+          {/* Profile */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              {t('creator.upload.profile')}
+              <span className="text-gray-400 ml-2 font-normal">({t('creator.upload.profileHint')})</span>
+            </label>
+            <textarea
+              value={formData.profile}
+              onChange={(e) => setFormData(prev => ({ ...prev, profile: e.target.value.slice(0, 500) }))}
+              className="textarea-field"
+              rows={4}
+              maxLength={500}
+            />
+            <p className="text-xs text-gray-400 mt-1">{formData.profile.length}/500</p>
+          </div>
+
+          {/* Personality */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              {t('creator.upload.personality')}
+            </label>
+            <textarea
+              value={formData.personality}
+              onChange={(e) => setFormData(prev => ({ ...prev, personality: e.target.value }))}
+              className="textarea-field"
+              rows={3}
+            />
+          </div>
+
+          {/* Voice Setting */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              {t('creator.upload.voice')}
+            </label>
+            <select
+              value={formData.voiceSetting}
+              onChange={(e) => setFormData(prev => ({ ...prev, voiceSetting: e.target.value as 'male' | 'female' | 'neutral' }))}
+              className="input-field"
+            >
+              <option value="female">{t('creator.upload.voiceFemale')}</option>
+              <option value="male">{t('creator.upload.voiceMale')}</option>
+              <option value="neutral">{t('creator.upload.voiceNeutral')}</option>
+            </select>
+          </div>
+
+          {/* Extended Settings */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              {t('creator.upload.extended')}
+            </label>
+            <textarea
+              value={formData.extendedSettings}
+              onChange={(e) => setFormData(prev => ({ ...prev, extendedSettings: e.target.value }))}
+              className="textarea-field"
+              rows={2}
+              placeholder="好きなもの: ... / 苦手なもの: ..."
+            />
+          </div>
+
+          {/* Tags (required) */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              {t('creator.upload.tags')} <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              value={tagInput}
+              onChange={(e) => setTagInput(e.target.value)}
+              onKeyDown={handleTagKeyDown}
+              className={`input-field ${tagsError ? 'border-red-400 focus:ring-red-500' : ''}`}
+              placeholder={t('creator.upload.tagsPlaceholder')}
+            />
+            <p className="text-xs text-gray-400 mt-1">{t('creator.upload.tagsHint')}</p>
+            {tagsError && (
+              <p className="text-xs text-red-500 mt-1">
+                {locale === 'en' ? 'At least 1 tag is required' : '最低1つのタグが必要です'}
+              </p>
+            )}
+            {/* Tag chips */}
+            {tags.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-3">
+                {tags.map((tag, index) => (
+                  <span
+                    key={index}
+                    className="inline-flex items-center gap-1 bg-teal-50 text-teal-700 border border-teal-200 rounded-full px-3 py-1 text-sm"
+                  >
+                    {tag}
+                    <button
+                      type="button"
+                      onClick={() => removeTag(index)}
+                      className="w-4 h-4 rounded-full hover:bg-teal-200 flex items-center justify-center transition-colors"
+                    >
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Pricing */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-3">
+              {t('creator.upload.pricing')}
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setPriceType('free')}
+                className={`py-3 px-4 rounded-lg border-2 text-center font-medium transition-all ${
+                  priceType === 'free'
+                    ? 'border-teal-500 bg-teal-50 text-teal-700'
+                    : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
+                }`}
+              >
+                {t('creator.upload.pricingFree')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPriceType('paid')}
+                className={`py-3 px-4 rounded-lg border-2 text-center font-medium transition-all ${
+                  priceType === 'paid'
+                    ? 'border-teal-500 bg-teal-50 text-teal-700'
+                    : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
+                }`}
+              >
+                {t('creator.upload.pricingPaid')}
+              </button>
+            </div>
+            {priceType === 'paid' && (
+              <div className="mt-3">
+                <label className="block text-xs text-gray-500 mb-1">
+                  {t('creator.upload.priceAmount')}
+                </label>
+                <input
+                  type="number"
+                  value={price || ''}
+                  onChange={(e) => setPrice(Number(e.target.value))}
+                  className="input-field"
+                  placeholder={t('creator.upload.pricePlaceholder')}
+                  min={1}
+                  required
+                />
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
+      {/* Submit button */}
       <button type="submit" className="w-full btn-gradient py-4 text-lg">
         {submitLabel || t('creator.upload.submit')}
       </button>

@@ -33,9 +33,9 @@ export default function UploadPage() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-8">
+      <main className="max-w-4xl mx-auto px-4 py-8">
         <div className="card p-8">
-          <CreatorForm onSubmit={handleSubmit} t={t} />
+          <CreatorForm onSubmit={handleSubmit} t={t} locale={locale} />
         </div>
       </main>
     </div>
