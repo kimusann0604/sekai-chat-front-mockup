@@ -7,7 +7,6 @@ import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { api, Character } from '@/lib/api';
-import LanguageSwitcher from '@/components/LanguageSwitcher';
 import CreatorForm from '@/components/CreatorForm';
 
 /* ------------------------------------------------------------------ */
@@ -261,9 +260,8 @@ export default function MyPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center">
           <h1 className="text-xl font-bold text-gray-900">{t('mypage.title')}</h1>
-          <LanguageSwitcher locale={locale} onToggle={toggleLocale} />
         </div>
       </header>
 
