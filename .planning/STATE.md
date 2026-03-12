@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-stopped_at: Completed 06-01-PLAN.md
-last_updated: "2026-03-12T04:10:05Z"
-last_activity: 2026-03-12 -- Creator dashboard with dark KPI header and per-character stat cards
+stopped_at: Completed 06-02-PLAN.md
+last_updated: "2026-03-12T04:15:16Z"
+last_activity: 2026-03-12 -- Sort/filter/search controls and analytics links on creator dashboard
 progress:
   total_phases: 7
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 11
-  completed_plans: 10
-  percent: 91
+  completed_plans: 11
+  percent: 100
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 6 in progress -- Creator Dashboard plan 1 complete, plan 2 remaining
+**Current focus:** Phase 6 complete -- All creator dashboard and management features done
 
 ## Current Position
 
 Phase: 6 of 7 (Creator Dashboard and Management)
-Plan: 1 of 2 complete
-Status: Creator dashboard rebuilt with dark KPI header and per-character stat cards
-Last activity: 2026-03-12 -- Creator dashboard with dark KPI header and per-character stat cards
+Plan: 2 of 2 complete
+Status: Phase 6 complete -- sort/filter/search controls and analytics links added
+Last activity: 2026-03-12 -- Sort/filter/search controls and analytics links on creator dashboard
 
-Progress: [█████████░] 91%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
-- Average duration: 5 min
-- Total execution time: 0.75 hours
+- Total plans completed: 11
+- Average duration: 4 min
+- Total execution time: 0.78 hours
 
 **By Phase:**
 
@@ -48,10 +48,10 @@ Progress: [█████████░] 91%
 | 3. Character Browse | 2 | 6 min | 3 min |
 | 4. Character Profile and Payment | 2 | 3 min | 1.5 min |
 | 5. Chat Experience | 2 | 4 min | 2 min |
-| 6. Creator Dashboard | 1 | 3 min | 3 min |
+| 6. Creator Dashboard | 2 | 5 min | 2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (2 min), 04-02 (1 min), 05-01 (2 min), 05-02 (2 min), 06-01 (3 min)
+- Last 5 plans: 04-02 (1 min), 05-01 (2 min), 05-02 (2 min), 06-01 (3 min), 06-02 (2 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -95,6 +95,9 @@ Recent decisions affecting current work:
 - [06-01]: Renamed creator.dashboard string to creator.myCharacters to avoid conflict with new nested creator.dashboard.* namespace
 - [06-01]: Used inline SVG bar charts instead of charting library for lightweight mini sparklines
 - [06-01]: Delete button moved to small icon at top-right of card rather than removed entirely
+- [06-02]: Used select dropdowns for status filter and sort (simpler UX than segmented buttons for 4+ options)
+- [06-02]: Applied all 3 filters sequentially via useMemo: search -> status -> sort
+- [06-02]: Analytics link placed as tertiary text link after Chat Test and Edit buttons
 
 ### Pending Todos
 
@@ -106,6 +109,6 @@ None currently.
 
 ## Session Continuity
 
-Last session: 2026-03-12T04:10:05Z
-Stopped at: Completed 06-01-PLAN.md
+Last session: 2026-03-12T04:15:16Z
+Stopped at: Completed 06-02-PLAN.md
 Resume file: None

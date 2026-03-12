@@ -67,7 +67,7 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 - [x] **DASH-04**: KPI summary stats (total revenue, active fans, total conversations) at top of dashboard
 - [x] **DASH-05**: Publish status per character: draft / public / limited-public with toggle
 - [x] **DASH-06**: Button order: "Chat test" (primary) -> "Edit" (secondary) per character
-- [ ] **DASH-07**: Sort/filter/search controls for character list
+- [x] **DASH-07**: Sort/filter/search controls for character list
 
 ### Creator - Upload
 
@@ -86,8 +86,8 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### Creator - Management
 
-- [ ] **MGMT-01**: Creator can view list of all uploaded characters with publish status and key stats
-- [ ] **MGMT-02**: Creator can navigate to edit or view analytics for each character
+- [x] **MGMT-01**: Creator can view list of all uploaded characters with publish status and key stats
+- [x] **MGMT-02**: Creator can navigate to edit or view analytics for each character
 
 ## v2 Requirements
 
@@ -179,9 +179,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DASH-04 | Phase 6 | Complete |
 | DASH-05 | Phase 6 | Complete |
 | DASH-06 | Phase 6 | Complete |
-| DASH-07 | Phase 6 | Pending |
-| MGMT-01 | Phase 6 | Pending |
-| MGMT-02 | Phase 6 | Pending |
+| DASH-07 | Phase 6 | Complete |
+| MGMT-01 | Phase 6 | Complete |
+| MGMT-02 | Phase 6 | Complete |
 | UPLOAD-01 | Phase 7 | Pending |
 | UPLOAD-02 | Phase 7 | Pending |
 | UPLOAD-03 | Phase 7 | Pending |
