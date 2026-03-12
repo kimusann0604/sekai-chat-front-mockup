@@ -71,13 +71,13 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### Creator - Upload
 
-- [ ] **UPLOAD-01**: Creator can upload multiple character images/sketches via a multi-slot grid UI
-- [ ] **UPLOAD-02**: Upload UI makes multi-file obvious (drag-and-drop zone, thumbnails, add-more button)
-- [ ] **UPLOAD-03**: Creator can fill character profile: name, personality/backstory, enhanced settings
-- [ ] **UPLOAD-04**: Creator can set pricing (subscription tier or per-access price)
-- [ ] **UPLOAD-05**: Image upload positioned at top (mobile: top row, desktop: 2-column left layout)
-- [ ] **UPLOAD-06**: Guideline consent popup/checkbox before character creation begins
-- [ ] **UPLOAD-07**: Tags field (required) for search, filter, and ranking purposes
+- [x] **UPLOAD-01**: Creator can upload multiple character images/sketches via a multi-slot grid UI
+- [x] **UPLOAD-02**: Upload UI makes multi-file obvious (drag-and-drop zone, thumbnails, add-more button)
+- [x] **UPLOAD-03**: Creator can fill character profile: name, personality/backstory, enhanced settings
+- [x] **UPLOAD-04**: Creator can set pricing (subscription tier or per-access price)
+- [x] **UPLOAD-05**: Image upload positioned at top (mobile: top row, desktop: 2-column left layout)
+- [x] **UPLOAD-06**: Guideline consent popup/checkbox before character creation begins
+- [x] **UPLOAD-07**: Tags field (required) for search, filter, and ranking purposes
 
 ### Creator - Analytics
 
@@ -182,13 +182,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DASH-07 | Phase 6 | Complete |
 | MGMT-01 | Phase 6 | Complete |
 | MGMT-02 | Phase 6 | Complete |
-| UPLOAD-01 | Phase 7 | Pending |
-| UPLOAD-02 | Phase 7 | Pending |
-| UPLOAD-03 | Phase 7 | Pending |
-| UPLOAD-04 | Phase 7 | Pending |
-| UPLOAD-05 | Phase 7 | Pending |
-| UPLOAD-06 | Phase 7 | Pending |
-| UPLOAD-07 | Phase 7 | Pending |
+| UPLOAD-01 | Phase 7 | Complete |
+| UPLOAD-02 | Phase 7 | Complete |
+| UPLOAD-03 | Phase 7 | Complete |
+| UPLOAD-04 | Phase 7 | Complete |
+| UPLOAD-05 | Phase 7 | Complete |
+| UPLOAD-06 | Phase 7 | Complete |
+| UPLOAD-07 | Phase 7 | Complete |
 | ANALYTICS-01 | Phase 7 | Pending |
 | ANALYTICS-02 | Phase 7 | Pending |
 
