@@ -89,6 +89,13 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 - [x] **MGMT-01**: Creator can view list of all uploaded characters with publish status and key stats
 - [x] **MGMT-02**: Creator can navigate to edit or view analytics for each character
 
+### UX Refactoring
+
+- [x] **UX-01**: Top page (/) shows character browse grid with filter/sort controls, not the old hero+auth landing page
+- [ ] **UX-02**: MyPage has two tabs: Profile (user info, favorites) and My Characters (KPI, character management)
+- [x] **UX-03**: All image references use real Seira PNG paths, no broken sample GIF references
+- [x] **UX-04**: Navigation simplified to 2 links/tabs (Home, MyPage) across GlobalNav and MobileTabBar
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -191,10 +198,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UPLOAD-07 | Phase 7 | Complete |
 | ANALYTICS-01 | Phase 7 | Complete |
 | ANALYTICS-02 | Phase 7 | Complete |
+| UX-01 | Phase 8 | Complete |
+| UX-02 | Phase 8 | Pending |
+| UX-03 | Phase 8 | Complete |
+| UX-04 | Phase 8 | Complete |
 
 **Coverage:**
-- v1 requirements: 51 total
-- Mapped to phases: 51
+- v1 requirements: 55 total
+- Mapped to phases: 55
 - Unmapped: 0
 
 ---

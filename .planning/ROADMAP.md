@@ -143,7 +143,7 @@ Plans:
 **Plans:** 3 plans
 
 Plans:
-- [ ] 08-01-PLAN.md -- Top page user-first redesign, navigation simplification, image fixes, and i18n updates
+- [x] 08-01-PLAN.md -- Top page user-first redesign, navigation simplification, image fixes, and i18n updates
 - [ ] 08-02-PLAN.md -- MyPage tab integration with creator dashboard (Profile + My Characters tabs)
 - [ ] 08-03-PLAN.md -- UI quality polish across all pages (CSS enhancements, component refinements, visual verification)
 
@@ -161,4 +161,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 5. Chat Experience | 2/2 | Complete   | 2026-03-12 |
 | 6. Creator Dashboard and Management | 1/2 | In progress | - |
 | 7. Creator Upload and Analytics | 1/2 | In Progress|  |
-| 8. UX Refactoring | 0/3 | Not started | - |
+| 8. UX Refactoring | 1/3 | In Progress | - |
