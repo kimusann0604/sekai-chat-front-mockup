@@ -525,8 +525,8 @@ export default function MyPage() {
 
                       {/* Action Buttons */}
                       <div className="px-4 pb-4 flex items-center gap-2">
-                        <Link href={`/creator/preview/${character.id}`} className="flex-1">
-                          <button className="w-full py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors">
+                        <Link href={`/creator/preview/${character.id}`} className="shrink-0">
+                          <button className="px-3 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors whitespace-nowrap">
                             {t('mypage.chatTest')}
                           </button>
                         </Link>
