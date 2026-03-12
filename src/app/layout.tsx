@@ -3,6 +3,7 @@ import '@/styles/globals.css';
 import AgeGate from '@/components/AgeGate';
 import GlobalNav from '@/components/GlobalNav';
 import MobileTabBar from '@/components/MobileTabBar';
+import Providers from '@/components/Providers';
 
 export const metadata: Metadata = {
   title: 'Sekai Chat - AI Character Chat Platform',
@@ -17,11 +18,13 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body className="min-h-screen bg-white pt-16 pb-16 md:pb-0">
-        <AgeGate>
-          <GlobalNav />
-          {children}
-          <MobileTabBar />
-        </AgeGate>
+        <Providers>
+          <AgeGate>
+            <GlobalNav />
+            {children}
+            <MobileTabBar />
+          </AgeGate>
+        </Providers>
       </body>
     </html>
   );
