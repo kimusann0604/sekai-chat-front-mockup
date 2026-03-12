@@ -174,6 +174,8 @@ const translations = {
     },
     mypage: {
       title: 'マイページ',
+      tabProfile: 'プロフィール',
+      tabMyCharacters: 'マイキャラ',
       profileSection: 'プロフィール',
       username: 'ユーザー名',
       email: 'メールアドレス',
@@ -184,6 +186,17 @@ const translations = {
       createCharacterDesc: 'オリジナルのAIキャラクターを作成して公開しましょう',
       editProfile: 'プロフィール編集',
       logout: 'ログアウト',
+      kpi: {
+        revenue: '総収益',
+        fans: 'アクティブファン',
+        conversations: '会話数',
+      },
+      search: '名前で検索...',
+      characterCount: '件のキャラクター',
+      impressions: 'インプレッション',
+      convHistory: '会話数',
+      chatTest: 'チャットテスト',
+      analytics: '分析',
     },
     ageGate: {
       title: '年齢確認',
@@ -450,6 +463,8 @@ const translations = {
     },
     mypage: {
       title: 'My Page',
+      tabProfile: 'Profile',
+      tabMyCharacters: 'My Characters',
       profileSection: 'Profile',
       username: 'Username',
       email: 'Email',
@@ -460,6 +475,17 @@ const translations = {
       createCharacterDesc: 'Create and publish your own AI character',
       editProfile: 'Edit Profile',
       logout: 'Logout',
+      kpi: {
+        revenue: 'Total Revenue',
+        fans: 'Active Fans',
+        conversations: 'Conversations',
+      },
+      search: 'Search by name...',
+      characterCount: 'characters',
+      impressions: 'Impressions',
+      convHistory: 'Conversations',
+      chatTest: 'Chat Test',
+      analytics: 'Analytics',
     },
     ageGate: {
       title: 'Age Verification',
