@@ -122,11 +122,11 @@ Plans:
   2. Image upload area is positioned at top with multi-slot grid, drag-and-drop zone, thumbnail previews, and add-more button making multi-file upload immediately obvious
   3. Character creation form includes name, personality/backstory, enhanced settings, required tags field, and pricing tier selection
   4. Per-character analytics page shows impression and conversation graphs over time plus earnings breakdown
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 07-01: TBD
-- [ ] 07-02: TBD
+- [ ] 07-01-PLAN.md -- Rebuild upload flow with guideline consent, multi-image grid, required tags, and pricing tier selection
+- [ ] 07-02-PLAN.md -- Per-character analytics page with impression/conversation time-series graphs and earnings breakdown
 
 ## Progress
 
@@ -141,4 +141,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 4. Character Profile and Payment | 2/2 | Complete   | 2026-03-12 |
 | 5. Chat Experience | 2/2 | Complete   | 2026-03-12 |
 | 6. Creator Dashboard and Management | 1/2 | In progress | - |
-| 7. Creator Upload and Analytics | 0/? | Not started | - |
+| 7. Creator Upload and Analytics | 0/2 | Not started | - |
