@@ -15,6 +15,9 @@ interface CreatorFormProps {
 const MAX_IMAGES = 6;
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ['image/png', 'image/jpeg', 'image/gif'];
+const MAX_PDFS = 3;
+const MAX_PDF_SIZE = 10 * 1024 * 1024; // 10MB
+const ACCEPTED_PDF_TYPES = ['application/pdf'];
 
 export default function CreatorForm({ initialData, onSubmit, t, submitLabel, locale }: CreatorFormProps) {
   // Guideline consent state
@@ -24,6 +27,14 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
   // Thumbnail state
   const [thumbnail, setThumbnail] = useState<string>(initialData?.thumbnailUrl || '');
   const thumbnailInputRef = useRef<HTMLInputElement>(null);
+
+  // PDF state
+  const [pdfs, setPdfs] = useState<{ name: string; url: string }[]>(
+    initialData?.pdfUrls
+      ? initialData.pdfUrls.map(url => ({ name: url.split('/').pop() || url, url }))
+      : []
+  );
+  const pdfInputRef = useRef<HTMLInputElement>(null);
 
   // Multi-image state
   const [images, setImages] = useState<string[]>(initialData?.imageUrl ? [initialData.imageUrl] : []);
@@ -107,6 +118,28 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
     e.target.value = '';
   };
 
+  // --- PDF handling ---
+  const handlePdfChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const fileArray = Array.from(e.target.files);
+      const validFiles = fileArray.filter(f => {
+        if (!ACCEPTED_PDF_TYPES.includes(f.type)) return false;
+        if (f.size > MAX_PDF_SIZE) return false;
+        return true;
+      });
+      setPdfs(prev => {
+        const remaining = MAX_PDFS - prev.length;
+        const toAdd = validFiles.slice(0, remaining);
+        return [...prev, ...toAdd.map(f => ({ name: f.name, url: URL.createObjectURL(f) }))];
+      });
+      e.target.value = '';
+    }
+  };
+
+  const removePdf = (index: number) => {
+    setPdfs(prev => prev.filter((_, i) => i !== index));
+  };
+
   // --- Tags handling ---
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -141,6 +174,7 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
       ...formData,
       imageUrl: images[0] || '/characters/1-1.蒼井-セイラ-nomal.png',
       thumbnailUrl: thumbnail || undefined,
+      pdfUrls: pdfs.length > 0 ? pdfs.map(p => p.url) : undefined,
       tags,
       tagline: formData.tagline,
       priceType,
@@ -281,6 +315,62 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
             onChange={handleFileChange}
             className="hidden"
           />
+
+          {/* PDF upload section */}
+          <div className="mt-6 border border-gray-200 rounded-xl p-4 bg-white">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              {t('creator.upload.pdfUpload')}
+            </label>
+            <p className="text-xs text-gray-400 mb-3">{t('creator.upload.pdfUploadHint')}</p>
+
+            {/* PDF file list */}
+            {pdfs.length > 0 && (
+              <div className="space-y-2 mb-3">
+                {pdfs.map((pdf, index) => (
+                  <div key={index} className="flex items-center gap-2 bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
+                    {/* PDF icon */}
+                    <svg className="w-5 h-5 text-red-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 3.5L18.5 8H14V3.5zM6 20V4h7v5a1 1 0 001 1h5v10H6z"/>
+                      <text x="7" y="17" fontSize="5" fontWeight="bold" fill="currentColor">PDF</text>
+                    </svg>
+                    <span className="text-sm text-gray-700 truncate flex-1">{pdf.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => removePdf(index)}
+                      className="w-5 h-5 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center transition-colors flex-shrink-0"
+                    >
+                      <svg className="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Add PDF button / drop zone */}
+            {pdfs.length < MAX_PDFS && (
+              <div
+                onClick={() => pdfInputRef.current?.click()}
+                className="border-2 border-dashed border-gray-300 hover:border-teal-400 rounded-lg p-4 text-center cursor-pointer transition-colors"
+              >
+                <svg className="w-8 h-8 mx-auto text-gray-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+                <p className="text-xs text-gray-500">{t('creator.upload.pdfAdd')}</p>
+              </div>
+            )}
+
+            {/* Hidden PDF file input */}
+            <input
+              ref={pdfInputRef}
+              type="file"
+              accept=".pdf"
+              multiple
+              onChange={handlePdfChange}
+              className="hidden"
+            />
+          </div>
         </div>
 
         {/* Right column: Form fields */}
