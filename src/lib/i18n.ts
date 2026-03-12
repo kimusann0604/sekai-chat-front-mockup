@@ -73,6 +73,10 @@ const translations = {
         placeholder: 'メッセージを入力...',
         send: '送信',
         voice: '音声再生',
+        showLog: 'チャットログを表示',
+        hideLog: 'ログを閉じる',
+        voiceLabel: 'ボイス',
+        inputLabel: 'メッセージを入力してください',
       },
     },
     ageGate: {
@@ -239,6 +243,10 @@ const translations = {
         placeholder: 'Type a message...',
         send: 'Send',
         voice: 'Play Voice',
+        showLog: 'Show Chat Log',
+        hideLog: 'Hide Log',
+        voiceLabel: 'Voice',
+        inputLabel: 'Enter your message',
       },
     },
     ageGate: {

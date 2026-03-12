@@ -7,9 +7,10 @@ interface CharacterAnimationProps {
   imageUrl: string;
   name: string;
   isTalking?: boolean;
+  voiceText?: string;
 }
 
-export default function CharacterAnimation({ imageUrl, name, isTalking = false }: CharacterAnimationProps) {
+export default function CharacterAnimation({ imageUrl, name, isTalking = false, voiceText }: CharacterAnimationProps) {
   const [isBlinking, setIsBlinking] = useState(false);
 
   useEffect(() => {
@@ -45,9 +46,18 @@ export default function CharacterAnimation({ imageUrl, name, isTalking = false }
 
       {/* Subtle overlay effects */}
       <div className="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent pointer-events-none" />
-      <div className="absolute bottom-4 left-4 right-4 bg-white/80 backdrop-blur-sm rounded-lg px-4 py-2">
-        <p className="text-sm font-medium text-gray-700">{name}</p>
-      </div>
+
+      {/* Voice-style text overlay (visual novel text box) */}
+      {voiceText ? (
+        <div className="absolute bottom-0 left-0 right-0 bg-black/60 backdrop-blur-sm px-4 py-3 transition-opacity duration-300 ease-in-out">
+          <span className="inline-block text-xs font-semibold text-teal-300 mb-1">{name}</span>
+          <p className="text-white text-sm leading-relaxed">{voiceText}</p>
+        </div>
+      ) : (
+        <div className="absolute bottom-3 left-3 bg-black/40 backdrop-blur-sm rounded-md px-3 py-1">
+          <p className="text-xs font-medium text-white/90">{name}</p>
+        </div>
+      )}
     </div>
   );
 }
