@@ -19,7 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Chat Experience** - Center-aligned novel game layout, voice-style text, social features, and toggleable log (completed 2026-03-12)
 - [ ] **Phase 6: Creator Dashboard and Management** - KPI overview, per-character stats, publish status workflow, and character list management
 - [ ] **Phase 7: Creator Upload and Analytics** - Multi-image upload with guideline consent, character settings, and per-character analytics
-- [ ] **Phase 8: UX Refactoring** - User-first top page, MyPage creator integration, image fixes, UI quality polish
+- [x] **Phase 8: UX Refactoring** - User-first top page, MyPage creator integration, image fixes, UI quality polish (completed 2026-03-12)
 
 ## Phase Details
 
@@ -140,7 +140,7 @@ Plans:
   3. All image references use real Seira PNG paths, no broken sample GIF references remain
   4. Navigation is simplified to 2 links/tabs (Home, MyPage) across GlobalNav and MobileTabBar
   5. All pages have consistent spacing, typography, hover states, and professional polish
-**Plans:** 3 plans
+**Plans:** 3/3 plans complete
 
 Plans:
 - [x] 08-01-PLAN.md -- Top page user-first redesign, navigation simplification, image fixes, and i18n updates
@@ -161,4 +161,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 5. Chat Experience | 2/2 | Complete   | 2026-03-12 |
 | 6. Creator Dashboard and Management | 1/2 | In progress | - |
 | 7. Creator Upload and Analytics | 1/2 | In Progress|  |
-| 8. UX Refactoring | 1/3 | In Progress | - |
+| 8. UX Refactoring | 3/3 | Complete   | 2026-03-12 |
