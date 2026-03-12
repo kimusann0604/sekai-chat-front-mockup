@@ -80,10 +80,10 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
     const thumbnailSrc = character.thumbnailUrl || character.imageUrl;
 
     return (
-      <div className="card group relative min-w-[280px] transition-shadow duration-200">
-        <Link href={`/user/character/${character.id}`} className="block">
+      <div className="card group relative min-w-0 overflow-hidden transition-shadow duration-200">
+        <Link href={`/user/character/${character.id}`} className="block overflow-hidden">
           {/* Thumbnail area */}
-          <div className="relative h-52 bg-white overflow-hidden">
+          <div className="relative aspect-[3/4] sm:h-52 sm:aspect-auto bg-white overflow-hidden">
             <Image
               src={thumbnailSrc}
               alt={character.name}
@@ -114,14 +114,14 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
           </div>
 
           {/* Content area */}
-          <div className="p-4">
+          <div className="p-2.5 sm:p-4">
             {/* Creator name */}
             {character.creatorName && (
               <p className="text-xs text-gray-500 mb-0.5">by {character.creatorName}</p>
             )}
 
             {/* Character name */}
-            <h3 className="text-lg font-bold text-gray-900 truncate">{character.name}</h3>
+            <h3 className="text-sm sm:text-lg font-bold text-gray-900 truncate">{character.name}</h3>
 
             {/* Tagline */}
             {character.tagline && (
@@ -150,8 +150,8 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
         </Link>
 
         {/* Social stats bar */}
-        <div className="px-4 pb-3 pt-0">
-          <div className="flex items-center gap-3 text-xs text-gray-500 border-t border-gray-100 pt-2">
+        <div className="px-2.5 sm:px-4 pb-2 sm:pb-3 pt-0">
+          <div className="flex items-center gap-2 sm:gap-3 text-xs text-gray-500 border-t border-gray-100 pt-2">
             {/* Views */}
             <div className="flex items-center gap-1">
               <EyeIcon />
@@ -202,7 +202,7 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
   // Creator mode: unchanged from original
   return (
     <div className="card group">
-      <div className="relative h-64 bg-white">
+      <div className="relative aspect-[3/4] sm:h-64 sm:aspect-auto bg-white">
         <Image
           src={character.imageUrl}
           alt={character.name}
@@ -213,8 +213,8 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </div>
 
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-gray-900">{character.name}</h3>
+      <div className="p-3 sm:p-6">
+        <h3 className="text-base sm:text-xl font-bold text-gray-900">{character.name}</h3>
         <p className="text-gray-600 mt-2 line-clamp-2">{character.profile}</p>
 
         <div className="mt-4 flex gap-2">
