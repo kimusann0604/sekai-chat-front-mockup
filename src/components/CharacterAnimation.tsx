@@ -23,25 +23,28 @@ export default function CharacterAnimation({ imageUrl, name, isTalking = false, 
   }, []);
 
   return (
-    <div className="relative w-full h-full bg-gradient-to-br from-teal-100 via-white to-pink-100 rounded-xl overflow-hidden">
+    <div className="relative w-full h-full bg-gradient-to-br from-teal-100 via-white to-pink-100 overflow-hidden">
+      {/* Character image — scaled up and cropped to show upper body */}
       <div
         className={`
-          relative w-full h-full
+          absolute inset-0 flex items-start justify-center
           ${isTalking ? 'character-talk' : ''}
           character-container
         `}
       >
-        <Image
-          src={imageUrl}
-          alt={name}
-          fill
-          className={`
-            object-contain transition-opacity duration-150
-            ${isBlinking ? 'opacity-90' : 'opacity-100'}
-          `}
-          unoptimized
-          priority
-        />
+        <div className="relative h-[170%] aspect-[1496/2252]">
+          <Image
+            src={imageUrl}
+            alt={name}
+            fill
+            className={`
+              object-contain transition-opacity duration-150
+              ${isBlinking ? 'opacity-90' : 'opacity-100'}
+            `}
+            unoptimized
+            priority
+          />
+        </div>
       </div>
 
       {/* Subtle overlay effects */}

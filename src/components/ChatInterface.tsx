@@ -92,9 +92,9 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
   };
 
   return (
-    <div className="relative flex flex-col h-[calc(100vh-64px)]">
+    <div className="relative flex flex-col h-[calc(100vh-128px)]">
       {/* Center-aligned novel game layout */}
-      <div className="flex-1 flex flex-col max-w-2xl w-full mx-auto relative">
+      <div className="flex-1 flex flex-col w-full relative">
         {/* Chat log toggle button */}
         <button
           onClick={() => setShowLog(!showLog)}
@@ -111,8 +111,8 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
           </svg>
         </button>
 
-        {/* Character area -- visual centerpiece */}
-        <div className="flex-1 p-3 pb-0 min-h-0">
+        {/* Character area -- visual centerpiece, full width */}
+        <div className="flex-1 min-h-0">
           <div className="h-full">
             <CharacterAnimation
               imageUrl={character.imageUrl}
@@ -125,7 +125,7 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
 
         {/* Text input area */}
         <div className="p-3 pt-2">
-          <div className="flex gap-3">
+          <div className="max-w-4xl mx-auto flex gap-3">
             <input
               type="text"
               value={input}
