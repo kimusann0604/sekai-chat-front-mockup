@@ -16,16 +16,6 @@ const tabs = [
     ),
   },
   {
-    key: 'browse',
-    href: '/user',
-    labelKey: 'nav.browse',
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-      </svg>
-    ),
-  },
-  {
     key: 'mypage',
     href: '/mypage',
     labelKey: 'nav.mypage',
@@ -41,8 +31,9 @@ export default function MobileTabBar() {
   const pathname = usePathname();
   const { t } = useI18n();
 
-  const isActive = (href: string) => {
+  const isActive = (href: string, key: string) => {
     if (href === '/') return pathname === '/';
+    if (key === 'mypage') return pathname.startsWith('/mypage') || pathname.startsWith('/creator');
     return pathname.startsWith(href);
   };
 
@@ -50,7 +41,7 @@ export default function MobileTabBar() {
     <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
       <div className="flex items-center justify-around h-16">
         {tabs.map((tab) => {
-          const active = isActive(tab.href);
+          const active = isActive(tab.href, tab.key);
           return (
             <Link
               key={tab.key}

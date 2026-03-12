@@ -6,17 +6,7 @@ import { useI18n } from '@/lib/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 const navLinks = [
-  { key: 'browse', href: '/user', labelKey: 'nav.browse' },
-  {
-    key: 'shop',
-    href: '/user',
-    labelKey: 'nav.shop',
-    icon: (
-      <svg className="w-4 h-4 mr-1 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-      </svg>
-    ),
-  },
+  { key: 'home', href: '/', labelKey: 'nav.home' },
   { key: 'mypage', href: '/mypage', labelKey: 'nav.mypage' },
 ];
 
@@ -25,8 +15,8 @@ export default function GlobalNav() {
   const { locale, toggleLocale, t } = useI18n();
 
   const isActive = (href: string, key: string) => {
-    if (key === 'browse') return pathname === '/user' || pathname.startsWith('/user/');
-    if (key === 'mypage') return pathname === '/mypage';
+    if (key === 'home') return pathname === '/' || pathname.startsWith('/user/');
+    if (key === 'mypage') return pathname === '/mypage' || pathname.startsWith('/creator');
     return false;
   };
 
@@ -52,7 +42,6 @@ export default function GlobalNav() {
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
-                {'icon' in link && link.icon}
                 {t(link.labelKey)}
                 {active && (
                   <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-teal-500 rounded-full" />

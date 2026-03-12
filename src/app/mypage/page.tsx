@@ -7,12 +7,12 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 const mockUser = {
   username: 'sakura_fan_01',
   email: 'sakura@example.com',
-  avatarUrl: '/characters/sample1.gif',
+  avatarUrl: '/characters/1-1.蒼井-セイラ-nomal.png',
 };
 
 const mockFavorites = [
-  { id: 1, name: 'Sakura', imageUrl: '/characters/sample1.gif' },
-  { id: 2, name: 'Riku', imageUrl: '/characters/sample2.gif' },
+  { id: 1, name: '蒼井セイラ', imageUrl: '/characters/1-1.蒼井-セイラ-nomal.png' },
+  { id: 2, name: '蒼井セイラ - Smile', imageUrl: '/characters/1-2.蒼井-セイラ-smile.png' },
 ];
 
 export default function MyPage() {

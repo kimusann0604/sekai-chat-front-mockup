@@ -139,7 +139,7 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
 
     onSubmit({
       ...formData,
-      imageUrl: images[0] || '/characters/sample1.gif',
+      imageUrl: images[0] || '/characters/1-1.蒼井-セイラ-nomal.png',
       thumbnailUrl: thumbnail || undefined,
       tags,
       tagline: formData.tagline,

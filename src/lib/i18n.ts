@@ -13,6 +13,10 @@ const translations = {
       creatorDesc: 'キャラクターを作る',
       user: 'User',
       userDesc: 'チャットを始める',
+      banner: {
+        title: 'クリエイターが作ったキャラと会話しよう',
+        cta: 'すべて見る',
+      },
       hero: {
         title: 'お気に入りのキャラクターに会おう',
         subtitle: '才能あるクリエイターが生み出し、AIが命を吹き込む。あなたの想像を、彼らの創造力で。',
@@ -285,6 +289,10 @@ const translations = {
       creatorDesc: 'Create characters',
       user: 'User',
       userDesc: 'Start chatting',
+      banner: {
+        title: 'Chat with creator-made characters',
+        cta: 'View All',
+      },
       hero: {
         title: 'Meet Your Favorite Characters',
         subtitle: 'Created by talented artists. Powered by AI. Your fantasy, their imagination.',
