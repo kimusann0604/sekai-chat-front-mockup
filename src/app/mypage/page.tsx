@@ -272,7 +272,7 @@ export default function MyPage() {
         <div className="max-w-4xl mx-auto px-4 flex gap-0">
           <button
             onClick={() => setActiveTab('profile')}
-            className={`px-6 py-3 text-sm font-medium transition-colors border-b-2 ${
+            className={`flex-1 sm:flex-none px-4 sm:px-6 py-3 text-sm font-medium transition-colors border-b-2 ${
               activeTab === 'profile'
                 ? 'border-teal-500 text-teal-600 font-semibold'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -282,7 +282,7 @@ export default function MyPage() {
           </button>
           <button
             onClick={() => setActiveTab('characters')}
-            className={`px-6 py-3 text-sm font-medium transition-colors border-b-2 ${
+            className={`flex-1 sm:flex-none px-4 sm:px-6 py-3 text-sm font-medium transition-colors border-b-2 ${
               activeTab === 'characters'
                 ? 'border-teal-500 text-teal-600 font-semibold'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -524,21 +524,23 @@ export default function MyPage() {
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="px-4 pb-4 flex items-center gap-2">
-                        <Link href={`/creator/preview/${character.id}`} className="shrink-0">
-                          <button className="px-3 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors whitespace-nowrap">
-                            {t('mypage.chatTest')}
-                          </button>
-                        </Link>
-                        <Link href={`/creator/edit/${character.id}`} className="flex-1">
-                          <button className="w-full py-2 rounded-lg border border-gray-300 text-gray-600 hover:text-gray-900 hover:border-gray-400 text-sm font-semibold transition-colors">
-                            {t('creator.edit')}
-                          </button>
-                        </Link>
+                      <div className="px-4 pb-4 space-y-2">
+                        <div className="flex items-center gap-2">
+                          <Link href={`/creator/preview/${character.id}`} className="flex-1">
+                            <button className="w-full px-3 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+                              {t('mypage.chatTest')}
+                            </button>
+                          </Link>
+                          <Link href={`/creator/edit/${character.id}`} className="flex-1">
+                            <button className="w-full py-2 rounded-lg border border-gray-300 text-gray-600 hover:text-gray-900 hover:border-gray-400 text-xs sm:text-sm font-semibold transition-colors">
+                              {t('creator.edit')}
+                            </button>
+                          </Link>
+                        </div>
                         {/* Analytics Link */}
                         <Link
                           href={`/creator/analytics/${character.id}`}
-                          className="flex items-center gap-1 text-gray-500 hover:text-teal-600 transition-colors text-xs px-2 py-2"
+                          className="flex items-center gap-1 text-gray-500 hover:text-teal-600 transition-colors text-xs px-1 py-1"
                         >
                           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />

@@ -227,9 +227,9 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
 
   // --- Main form ---
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-8">
       {/* 2-column layout: images left, form right on desktop */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 sm:gap-8">
         {/* Left column: Image upload grid */}
         <div className="lg:col-span-2">
           <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -238,7 +238,7 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
           </label>
 
           {/* Image grid */}
-          <div className="grid grid-cols-3 gap-3 mb-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 mb-3">
             {images.map((url, index) => (
               <div key={index} className="relative aspect-[3/4] rounded-lg overflow-hidden border border-gray-200 group">
                 <img
@@ -374,7 +374,7 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
         </div>
 
         {/* Right column: Form fields */}
-        <div className="lg:col-span-3 space-y-6">
+        <div className="lg:col-span-3 space-y-4 sm:space-y-6">
           {/* Character Name */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">

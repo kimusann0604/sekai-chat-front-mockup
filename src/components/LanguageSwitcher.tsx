@@ -11,7 +11,7 @@ export default function LanguageSwitcher({ locale, onToggle }: LanguageSwitcherP
   return (
     <button
       onClick={onToggle}
-      className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-all duration-200 shadow-sm"
+      className="flex items-center gap-1.5 px-3 py-1.5 text-sm sm:gap-2 sm:px-4 sm:py-2 sm:text-base bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-all duration-200 shadow-sm"
     >
       {locale === 'ja' ? '🇯🇵 日本語' : '🇬🇧 English'}
     </button>
