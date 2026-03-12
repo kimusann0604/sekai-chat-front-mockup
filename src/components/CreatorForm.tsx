@@ -21,6 +21,10 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
   const [guidelineAccepted, setGuidelineAccepted] = useState(false);
   const [guidelineChecked, setGuidelineChecked] = useState(false);
 
+  // Thumbnail state
+  const [thumbnail, setThumbnail] = useState<string>(initialData?.thumbnailUrl || '');
+  const thumbnailInputRef = useRef<HTMLInputElement>(null);
+
   // Multi-image state
   const [images, setImages] = useState<string[]>(initialData?.imageUrl ? [initialData.imageUrl] : []);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -94,6 +98,15 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
     setImages(prev => prev.filter((_, i) => i !== index));
   };
 
+  // --- Thumbnail handling ---
+  const handleThumbnailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file && ACCEPTED_TYPES.includes(file.type) && file.size <= MAX_FILE_SIZE) {
+      setThumbnail(URL.createObjectURL(file));
+    }
+    e.target.value = '';
+  };
+
   // --- Tags handling ---
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -127,6 +140,7 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
     onSubmit({
       ...formData,
       imageUrl: images[0] || '/characters/sample1.gif',
+      thumbnailUrl: thumbnail || undefined,
       tags,
       tagline: formData.tagline,
       priceType,
@@ -448,6 +462,59 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
             )}
           </div>
         </div>
+      </div>
+
+      {/* Thumbnail upload section */}
+      <div className="border border-gray-200 rounded-xl p-6 bg-white">
+        <label className="block text-sm font-medium text-gray-700 mb-1">
+          {t('creator.upload.thumbnail')}
+        </label>
+        <p className="text-xs text-gray-400 mb-3">{t('creator.upload.thumbnailHint')}</p>
+
+        <div className="flex items-center gap-4">
+          {/* Thumbnail preview */}
+          {thumbnail ? (
+            <div className="relative w-20 h-20 rounded-lg overflow-hidden border border-gray-200 flex-shrink-0 group">
+              <img src={thumbnail} alt="Thumbnail" className="w-full h-full object-cover" />
+              <button
+                type="button"
+                onClick={() => setThumbnail('')}
+                className="absolute top-0.5 right-0.5 w-5 h-5 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          ) : (
+            <div
+              onClick={() => thumbnailInputRef.current?.click()}
+              className="w-20 h-20 rounded-lg border-2 border-dashed border-gray-300 hover:border-teal-400 cursor-pointer flex items-center justify-center transition-colors"
+            >
+              <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+          )}
+
+          {/* Upload button */}
+          <button
+            type="button"
+            onClick={() => thumbnailInputRef.current?.click()}
+            className="text-sm text-teal-600 hover:text-teal-700 font-medium transition-colors"
+          >
+            {t('creator.upload.thumbnailUpload')}
+          </button>
+        </div>
+
+        {/* Hidden file input for thumbnail */}
+        <input
+          ref={thumbnailInputRef}
+          type="file"
+          accept=".png,.jpg,.jpeg,.gif"
+          onChange={handleThumbnailChange}
+          className="hidden"
+        />
       </div>
 
       {/* Submit button */}

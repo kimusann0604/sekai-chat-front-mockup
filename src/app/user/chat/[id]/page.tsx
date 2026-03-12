@@ -19,6 +19,15 @@ export default function ChatPage() {
   const [isFavorited, setIsFavorited] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [showCommentSection, setShowCommentSection] = useState(false);
+  const [commentText, setCommentText] = useState('');
+  const [postedComments, setPostedComments] = useState<string[]>([]);
+
+  const handleSendComment = () => {
+    const trimmed = commentText.trim();
+    if (!trimmed) return;
+    setPostedComments(prev => [...prev, trimmed]);
+    setCommentText('');
+  };
 
   useEffect(() => {
     const load = async () => {
@@ -140,13 +149,31 @@ export default function ChatPage() {
                 <p className="text-sm text-gray-600">{character.commentPreview}</p>
               </div>
             )}
-            {/* Mock comment input */}
-            <input
-              type="text"
-              placeholder={t('user.chat.commentPlaceholder')}
-              className="input-field w-full text-sm"
-              readOnly
-            />
+            {/* Posted comments */}
+            {postedComments.map((comment, index) => (
+              <div key={index} className="bg-teal-50 rounded-lg p-3">
+                <p className="text-sm text-gray-700">{comment}</p>
+              </div>
+            ))}
+            {/* Comment input with send button */}
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') handleSendComment(); }}
+                placeholder={t('user.chat.commentPlaceholder')}
+                className="input-field flex-1 text-sm"
+              />
+              <button
+                type="button"
+                onClick={handleSendComment}
+                disabled={!commentText.trim()}
+                className="px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-600 text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {t('user.chat.commentSend')}
+              </button>
+            </div>
           </div>
         )}
       </header>
