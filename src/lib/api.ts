@@ -23,6 +23,13 @@ export interface Character {
   commentCount?: number;
   commentPreview?: string;
   thumbnailUrl?: string;
+  // Creator dashboard fields
+  publishStatus?: 'draft' | 'public' | 'limited-public';
+  impressionHistory?: number[];   // Last 7 days of impressions
+  conversationHistory?: number[]; // Last 7 days of conversations
+  totalRevenue?: number;
+  activeSubscribers?: number;
+  totalConversations?: number;
 }
 
 export interface Conversation {
@@ -53,6 +60,12 @@ const initialCharacters: Character[] = [
     likeCount: 3200,
     commentCount: 89,
     commentPreview: 'セイラちゃん最高♡ 毎日会いに来てる',
+    publishStatus: 'public',
+    impressionHistory: [320, 280, 410, 350, 490, 380, 420],
+    conversationHistory: [45, 52, 38, 67, 55, 72, 61],
+    totalRevenue: 48500,
+    activeSubscribers: 128,
+    totalConversations: 1240,
   },
   {
     id: 2,
@@ -75,6 +88,12 @@ const initialCharacters: Character[] = [
     likeCount: 2100,
     commentCount: 45,
     commentPreview: 'ギャップがたまらない...',
+    publishStatus: 'public',
+    impressionHistory: [180, 220, 190, 250, 210, 270, 230],
+    conversationHistory: [22, 31, 18, 35, 28, 42, 33],
+    totalRevenue: 32100,
+    activeSubscribers: 87,
+    totalConversations: 820,
   },
   {
     id: 3,
@@ -96,6 +115,12 @@ const initialCharacters: Character[] = [
     likeCount: 1400,
     commentCount: 32,
     commentPreview: 'ツンデレ最高すぎる！',
+    publishStatus: 'public',
+    impressionHistory: [95, 130, 110, 150, 120, 170, 140],
+    conversationHistory: [12, 18, 15, 22, 19, 28, 21],
+    totalRevenue: 0,
+    activeSubscribers: 42,
+    totalConversations: 560,
   },
   {
     id: 4,
@@ -118,6 +143,12 @@ const initialCharacters: Character[] = [
     likeCount: 980,
     commentCount: 18,
     commentPreview: '雰囲気が最高に好き',
+    publishStatus: 'limited-public',
+    impressionHistory: [60, 85, 70, 95, 80, 110, 90],
+    conversationHistory: [8, 14, 10, 18, 12, 20, 15],
+    totalRevenue: 18700,
+    activeSubscribers: 35,
+    totalConversations: 310,
   },
   {
     id: 5,
@@ -139,6 +170,12 @@ const initialCharacters: Character[] = [
     likeCount: 4100,
     commentCount: 67,
     commentPreview: '守りたくなる可愛さ！',
+    publishStatus: 'public',
+    impressionHistory: [200, 250, 230, 310, 280, 350, 300],
+    conversationHistory: [30, 38, 25, 45, 35, 52, 40],
+    totalRevenue: 0,
+    activeSubscribers: 95,
+    totalConversations: 980,
   },
   {
     id: 6,
@@ -161,6 +198,12 @@ const initialCharacters: Character[] = [
     likeCount: 2800,
     commentCount: 53,
     commentPreview: '小悪魔感がたまらん...',
+    publishStatus: 'public',
+    impressionHistory: [150, 190, 170, 230, 200, 260, 220],
+    conversationHistory: [20, 28, 22, 35, 30, 40, 32],
+    totalRevenue: 26200,
+    activeSubscribers: 72,
+    totalConversations: 680,
   },
 ];
 
@@ -269,6 +312,14 @@ export const api = {
     return conversations[characterId]?.[locale] || [
       { user: locale === 'ja' ? 'こんにちは' : 'Hello', character: locale === 'ja' ? 'やあ♡' : 'Hey there♡' },
     ];
+  },
+
+  getCreatorStats(chars: Character[]): { totalRevenue: number; activeFans: number; totalConversations: number } {
+    return {
+      totalRevenue: chars.reduce((sum, c) => sum + (c.totalRevenue ?? 0), 0),
+      activeFans: chars.reduce((sum, c) => sum + (c.activeSubscribers ?? 0), 0),
+      totalConversations: chars.reduce((sum, c) => sum + (c.totalConversations ?? 0), 0),
+    };
   },
 
   getResponse(characterId: number, userMessage: string, locale: 'ja' | 'en'): string {

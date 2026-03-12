@@ -39,7 +39,25 @@ const translations = {
       },
     },
     creator: {
-      dashboard: 'マイキャラクター',
+      myCharacters: 'マイキャラクター',
+      dashboard: {
+        title: 'クリエイターダッシュボード',
+        kpi: {
+          revenue: '総収益',
+          fans: 'アクティブファン',
+          conversations: '会話数',
+        },
+        status: {
+          draft: '下書き',
+          public: '公開中',
+          limited: '限定公開',
+        },
+        chatTest: 'チャットテスト',
+        impressions: 'インプレッション',
+        convHistory: '会話数',
+        publishToggle: '公開設定',
+        analytics: '分析',
+      },
       newCharacter: '新規作成',
       edit: '編集',
       delete: '削除',
@@ -224,7 +242,25 @@ const translations = {
       },
     },
     creator: {
-      dashboard: 'My Characters',
+      myCharacters: 'My Characters',
+      dashboard: {
+        title: 'Creator Dashboard',
+        kpi: {
+          revenue: 'Total Revenue',
+          fans: 'Active Fans',
+          conversations: 'Conversations',
+        },
+        status: {
+          draft: 'Draft',
+          public: 'Public',
+          limited: 'Limited',
+        },
+        chatTest: 'Chat Test',
+        impressions: 'Impressions',
+        convHistory: 'Conversations',
+        publishToggle: 'Publish Status',
+        analytics: 'Analytics',
+      },
       newCharacter: 'New Character',
       edit: 'Edit',
       delete: 'Delete',
