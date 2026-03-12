@@ -2,11 +2,154 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
-import CharacterCard from '@/components/CharacterCard';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
+/* ------------------------------------------------------------------ */
+/* Mini bar chart component (inline SVG, no charting library needed)   */
+/* ------------------------------------------------------------------ */
+function MiniBarChart({
+  data,
+  color,
+  label,
+  latestValue,
+}: {
+  data: number[];
+  color: string;
+  label: string;
+  latestValue: number;
+}) {
+  const max = Math.max(...data, 1);
+  const barWidth = 6;
+  const gap = 3;
+  const height = 32;
+  const width = data.length * (barWidth + gap) - gap;
+
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex items-center gap-2">
+        <span className="text-[10px] text-gray-500 uppercase tracking-wider">{label}</span>
+        <span className="text-xs font-semibold" style={{ color }}>{latestValue}</span>
+      </div>
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+        {data.map((val, i) => {
+          const barH = (val / max) * (height - 2);
+          return (
+            <rect
+              key={i}
+              x={i * (barWidth + gap)}
+              y={height - barH}
+              width={barWidth}
+              height={barH}
+              rx={1.5}
+              fill={color}
+              opacity={i === data.length - 1 ? 1 : 0.5}
+            />
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Publish status badge + dropdown                                     */
+/* ------------------------------------------------------------------ */
+function PublishStatusBadge({
+  status,
+  onChange,
+  t,
+}: {
+  status: 'draft' | 'public' | 'limited-public';
+  onChange: (s: 'draft' | 'public' | 'limited-public') => void;
+  t: (key: string) => string;
+}) {
+  const [open, setOpen] = useState(false);
+
+  const config: Record<string, { dot: string; label: string }> = {
+    draft: { dot: 'bg-gray-500', label: t('creator.dashboard.status.draft') },
+    public: { dot: 'bg-teal-400', label: t('creator.dashboard.status.public') },
+    'limited-public': { dot: 'bg-amber-400', label: t('creator.dashboard.status.limited') },
+  };
+
+  const current = config[status];
+  const options: ('draft' | 'public' | 'limited-public')[] = ['draft', 'public', 'limited-public'];
+
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-800 border border-gray-700 hover:border-gray-600 transition-colors text-xs"
+      >
+        <span className={`w-2 h-2 rounded-full ${current.dot}`} />
+        <span className="text-gray-300">{current.label}</span>
+        <svg className="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
+          <div className="absolute top-full left-0 mt-1 z-20 bg-gray-800 border border-gray-700 rounded-lg shadow-xl py-1 min-w-[120px]">
+            {options.map((opt) => (
+              <button
+                key={opt}
+                onClick={() => {
+                  onChange(opt);
+                  setOpen(false);
+                }}
+                className={`w-full flex items-center gap-2 px-3 py-1.5 text-xs hover:bg-gray-700 transition-colors ${
+                  opt === status ? 'text-white' : 'text-gray-400'
+                }`}
+              >
+                <span className={`w-2 h-2 rounded-full ${config[opt].dot}`} />
+                {config[opt].label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Format number with commas (for yen amounts)                         */
+/* ------------------------------------------------------------------ */
+function formatNumber(n: number): string {
+  return n.toLocaleString();
+}
+
+/* ------------------------------------------------------------------ */
+/* KPI Card                                                            */
+/* ------------------------------------------------------------------ */
+function KpiCard({
+  label,
+  value,
+  accentColor,
+  prefix,
+}: {
+  label: string;
+  value: number;
+  accentColor: string;
+  prefix?: string;
+}) {
+  return (
+    <div className="bg-gray-900 rounded-xl p-5 border border-gray-800 relative overflow-hidden">
+      <div className="absolute left-0 top-0 bottom-0 w-1 rounded-l-xl" style={{ background: accentColor }} />
+      <p className="text-2xl font-bold text-white pl-3">
+        {prefix}{formatNumber(value)}
+      </p>
+      <p className="text-xs text-gray-400 mt-1 pl-3 uppercase tracking-wider">{label}</p>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Main Dashboard                                                      */
+/* ------------------------------------------------------------------ */
 export default function CreatorDashboard() {
   const { locale, toggleLocale, t } = useI18n();
   const [characters, setCharacters] = useState<Character[]>([]);
@@ -21,29 +164,30 @@ export default function CreatorDashboard() {
     load();
   }, []);
 
-  const handleDelete = async (id: number) => {
-    if (confirm('本当に削除しますか？')) {
-      await api.deleteCharacter(id);
-      setCharacters(prev => prev.filter(c => c.id !== id));
-    }
+  const handleStatusChange = (id: number, status: 'draft' | 'public' | 'limited-public') => {
+    setCharacters(prev =>
+      prev.map(c => (c.id === id ? { ...c, publishStatus: status } : c))
+    );
   };
 
+  const stats = api.getCreatorStats(characters);
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div className="min-h-screen bg-gray-950">
+      {/* Dark Header */}
+      <header className="sticky top-0 z-50 bg-gray-950/80 backdrop-blur-md border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link href="/" className="text-gray-500 hover:text-gray-700">
+            <Link href="/" className="text-gray-400 hover:text-white transition-colors">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
             </Link>
-            <h1 className="text-xl font-bold text-gray-900">{t('creator.dashboard')}</h1>
+            <h1 className="text-xl font-bold text-white">{t('creator.dashboard.title')}</h1>
           </div>
           <div className="flex items-center gap-4">
             <Link href="/creator/upload">
-              <button className="btn-gradient">
+              <button className="btn-gradient text-sm py-2 px-4">
                 + {t('creator.newCharacter')}
               </button>
             </Link>
@@ -54,11 +198,18 @@ export default function CreatorDashboard() {
 
       <main className="max-w-7xl mx-auto px-4 py-8">
         {loading ? (
+          /* Dark loading spinner */
           <div className="flex justify-center py-16">
-            <div className="w-8 h-8 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-10 h-10 border-2 border-teal-400 border-t-transparent rounded-full animate-spin" />
           </div>
         ) : characters.length === 0 ? (
+          /* Dark empty state */
           <div className="text-center py-16">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-900 flex items-center justify-center">
+              <svg className="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
             <p className="text-gray-500 mb-6">{t('common.noCharacters')}</p>
             <Link href="/creator/upload">
               <button className="btn-gradient">
@@ -67,17 +218,107 @@ export default function CreatorDashboard() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {characters.map(character => (
-              <CharacterCard
-                key={character.id}
-                character={character}
-                mode="creator"
-                onDelete={() => handleDelete(character.id)}
-                t={t}
+          <>
+            {/* KPI Summary Section */}
+            <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+              <KpiCard
+                label={t('creator.dashboard.kpi.revenue')}
+                value={stats.totalRevenue}
+                accentColor="#2dd4bf"
+                prefix={locale === 'ja' ? '\u00a5' : '\u00a5'}
               />
-            ))}
-          </div>
+              <KpiCard
+                label={t('creator.dashboard.kpi.fans')}
+                value={stats.activeFans}
+                accentColor="#f472b6"
+              />
+              <KpiCard
+                label={t('creator.dashboard.kpi.conversations')}
+                value={stats.totalConversations}
+                accentColor="#22d3ee"
+              />
+            </section>
+
+            {/* Per-Character Stat Cards */}
+            <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {characters.map(character => (
+                <div
+                  key={character.id}
+                  className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden hover:border-gray-700 transition-colors"
+                >
+                  {/* Card Header: avatar + name + status */}
+                  <div className="p-4 flex items-start gap-3">
+                    <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-gray-800">
+                      <Image
+                        src={character.imageUrl}
+                        alt={character.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-sm font-semibold text-white truncate">{character.name}</h3>
+                      {character.tagline && (
+                        <p className="text-xs text-gray-500 mt-0.5 truncate">{character.tagline}</p>
+                      )}
+                      <div className="mt-2">
+                        <PublishStatusBadge
+                          status={character.publishStatus ?? 'draft'}
+                          onChange={(s) => handleStatusChange(character.id, s)}
+                          t={t}
+                        />
+                      </div>
+                    </div>
+                    {/* Delete icon (small, top-right) */}
+                    <button
+                      onClick={() => {
+                        if (confirm('Delete this character?')) {
+                          api.deleteCharacter(character.id);
+                          setCharacters(prev => prev.filter(c => c.id !== character.id));
+                        }
+                      }}
+                      className="text-gray-700 hover:text-red-400 transition-colors p-1 flex-shrink-0"
+                      title={t('creator.delete')}
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  {/* Mini Charts */}
+                  <div className="px-4 pb-3 flex gap-6">
+                    <MiniBarChart
+                      data={character.impressionHistory ?? [0, 0, 0, 0, 0, 0, 0]}
+                      color="#2dd4bf"
+                      label={t('creator.dashboard.impressions')}
+                      latestValue={character.impressionHistory?.[character.impressionHistory.length - 1] ?? 0}
+                    />
+                    <MiniBarChart
+                      data={character.conversationHistory ?? [0, 0, 0, 0, 0, 0, 0]}
+                      color="#f472b6"
+                      label={t('creator.dashboard.convHistory')}
+                      latestValue={character.conversationHistory?.[character.conversationHistory.length - 1] ?? 0}
+                    />
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="px-4 pb-4 flex gap-2">
+                    <Link href={`/creator/preview/${character.id}`} className="flex-1">
+                      <button className="w-full py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors">
+                        {t('creator.dashboard.chatTest')}
+                      </button>
+                    </Link>
+                    <Link href={`/creator/edit/${character.id}`} className="flex-1">
+                      <button className="w-full py-2 rounded-lg border border-gray-700 text-gray-400 hover:text-white hover:border-gray-600 text-sm font-semibold transition-colors">
+                        {t('creator.edit')}
+                      </button>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </section>
+          </>
         )}
       </main>
     </div>
