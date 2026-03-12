@@ -27,7 +27,7 @@ const tabs = [
   },
   {
     key: 'mypage',
-    href: '#',
+    href: '/mypage',
     labelKey: 'nav.mypage',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -43,7 +43,6 @@ export default function MobileTabBar() {
 
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
-    if (href === '#') return false;
     return pathname.startsWith(href);
   };
 

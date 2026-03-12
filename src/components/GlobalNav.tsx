@@ -17,7 +17,7 @@ const navLinks = [
       </svg>
     ),
   },
-  { key: 'creators', href: '/creator', labelKey: 'nav.creators' },
+  { key: 'mypage', href: '/mypage', labelKey: 'nav.mypage' },
 ];
 
 export default function GlobalNav() {
@@ -26,7 +26,7 @@ export default function GlobalNav() {
 
   const isActive = (href: string, key: string) => {
     if (key === 'browse') return pathname === '/user' || pathname.startsWith('/user/');
-    if (key === 'creators') return pathname === '/creator' || pathname.startsWith('/creator/');
+    if (key === 'mypage') return pathname === '/mypage';
     return false;
   };
 
@@ -65,7 +65,7 @@ export default function GlobalNav() {
         {/* Right Side: Login + Language Switcher */}
         <div className="flex items-center gap-3">
           <Link
-            href="/login"
+            href="/"
             className="border-2 border-teal-500 text-teal-600 rounded-lg py-1.5 px-4 text-sm font-semibold hover:bg-teal-50 transition-all duration-300"
           >
             {t('nav.login')}

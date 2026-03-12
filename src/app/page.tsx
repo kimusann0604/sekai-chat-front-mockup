@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
 import CharacterCard from '@/components/CharacterCard';
+import AuthForm from '@/components/AuthForm';
 
 const socialProofStats = [
   { key: 'characters', value: '1,200+', labelKey: 'landing.social.characters' },
@@ -25,30 +26,31 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
+      {/* Hero Section with Auth Form */}
       <section className="relative bg-gradient-to-br from-teal-50 via-white to-pink-50 overflow-hidden">
         {/* Decorative blur circles */}
         <div className="absolute top-20 left-10 w-72 h-72 bg-teal-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
         <div className="absolute bottom-20 right-10 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
 
-        <div className="relative max-w-7xl mx-auto px-4 py-24 md:py-32 flex flex-col items-center text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            <span className="gradient-text">{t('landing.hero.title')}</span>
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-10">
-            {t('landing.hero.subtitle')}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link href="/user">
-              <button className="btn-gradient text-lg px-8 py-4">
-                {t('landing.hero.browseCta')}
-              </button>
-            </Link>
-            <Link href="/creator">
-              <button className="btn-outline text-lg px-8 py-4">
-                {t('landing.hero.creatorCta')}
-              </button>
-            </Link>
+        <div className="relative max-w-7xl mx-auto px-4 py-24 md:py-32 flex flex-col lg:flex-row items-center gap-12">
+          {/* Left: headline text */}
+          <div className="flex-1 text-center lg:text-left">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              <span className="gradient-text">{t('landing.hero.title')}</span>
+            </h1>
+            <p className="text-lg md:text-xl text-gray-600 max-w-2xl mb-8">
+              {t('landing.hero.subtitle')}
+            </p>
+          </div>
+
+          {/* Right: Auth Form */}
+          <div className="w-full max-w-md">
+            <div className="card p-8">
+              <h2 className="text-2xl font-bold text-center mb-6">
+                <span className="gradient-text">Sekai Chat</span>
+              </h2>
+              <AuthForm t={t} />
+            </div>
           </div>
         </div>
       </section>
@@ -118,23 +120,6 @@ export default function LandingPage() {
           </div>
         </section>
       )}
-
-      {/* Creator Teaser Section */}
-      <section className="py-16 md:py-20 bg-gradient-to-r from-teal-50 to-pink-50">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">
-            <span className="gradient-text">{t('landing.creatorTeaser.title')}</span>
-          </h2>
-          <p className="text-lg text-gray-600 mb-8 max-w-xl mx-auto">
-            {t('landing.creatorTeaser.subtitle')}
-          </p>
-          <Link href="/creator">
-            <button className="btn-gradient text-lg px-8 py-4">
-              {t('landing.creatorTeaser.cta')}
-            </button>
-          </Link>
-        </div>
-      </section>
 
       {/* Footer */}
       <footer className="py-8 bg-white border-t border-gray-100">

@@ -5,7 +5,7 @@ milestone_name: milestone
 status: completed
 stopped_at: Completed 07-02-PLAN.md -- All plans complete
 last_updated: "2026-03-12T05:39:04Z"
-last_activity: 2026-03-12 -- Quick task 1: Hashimoto feedback (thumbnail, comments, delete move)
+last_activity: 2026-03-12 - Completed quick task 1: Hashimoto feedback fixes (thumbnail, comments, delete move)
 progress:
   total_phases: 7
   completed_phases: 7
@@ -117,6 +117,12 @@ None yet.
 ### Blockers/Concerns
 
 None currently.
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 1 | Hashimoto feedback fixes: thumbnail upload UI, functional comments, delete button moved to edit page | 2026-03-12 | 3a3cac8 | [1-implement-3-remaining-hashimoto-feedback](./quick/1-implement-3-remaining-hashimoto-feedback/) |
 
 ## Session Continuity
 
