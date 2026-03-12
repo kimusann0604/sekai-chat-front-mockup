@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useI18n } from '@/lib/i18n';
@@ -154,6 +154,9 @@ export default function CreatorDashboard() {
   const { locale, toggleLocale, t } = useI18n();
   const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'public' | 'limited-public' | 'draft'>('all');
+  const [sortBy, setSortBy] = useState<'name' | 'revenue' | 'impressions' | 'conversations'>('revenue');
 
   useEffect(() => {
     const load = async () => {
@@ -171,6 +174,43 @@ export default function CreatorDashboard() {
   };
 
   const stats = api.getCreatorStats(characters);
+
+  /* Filtered + sorted character list */
+  const filteredCharacters = useMemo(() => {
+    let result = characters;
+
+    // Search filter
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      result = result.filter(c => c.name.toLowerCase().includes(q));
+    }
+
+    // Status filter
+    if (statusFilter !== 'all') {
+      result = result.filter(c => (c.publishStatus ?? 'draft') === statusFilter);
+    }
+
+    // Sort
+    result = [...result].sort((a, b) => {
+      switch (sortBy) {
+        case 'name':
+          return a.name.localeCompare(b.name);
+        case 'revenue':
+          return (b.totalRevenue ?? 0) - (a.totalRevenue ?? 0);
+        case 'impressions': {
+          const aImp = a.impressionHistory?.reduce((s, v) => s + v, 0) ?? 0;
+          const bImp = b.impressionHistory?.reduce((s, v) => s + v, 0) ?? 0;
+          return bImp - aImp;
+        }
+        case 'conversations':
+          return (b.totalConversations ?? 0) - (a.totalConversations ?? 0);
+        default:
+          return 0;
+      }
+    });
+
+    return result;
+  }, [characters, search, statusFilter, sortBy]);
 
   return (
     <div className="min-h-screen bg-gray-950">
@@ -239,9 +279,70 @@ export default function CreatorDashboard() {
               />
             </section>
 
+            {/* Sort / Filter / Search Controls */}
+            <section className="mb-6">
+              <div className="flex flex-wrap gap-3 items-center">
+                {/* Search Input */}
+                <div className="relative w-full sm:w-auto sm:flex-1 sm:max-w-xs">
+                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder={t('creator.dashboard.search')}
+                    className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-teal-500 transition-colors"
+                  />
+                </div>
+
+                {/* Status Filter */}
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-gray-500 uppercase tracking-wider">{t('creator.dashboard.filterStatus')}</span>
+                  <select
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
+                    className="px-3 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm focus:outline-none focus:border-teal-500 transition-colors appearance-none cursor-pointer pr-8"
+                    style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 0.5rem center', backgroundSize: '1rem' }}
+                  >
+                    <option value="all">{t('creator.dashboard.filterAll')}</option>
+                    <option value="public">{t('creator.dashboard.status.public')}</option>
+                    <option value="limited-public">{t('creator.dashboard.status.limited')}</option>
+                    <option value="draft">{t('creator.dashboard.status.draft')}</option>
+                  </select>
+                </div>
+
+                {/* Sort */}
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-gray-500 uppercase tracking-wider">{t('creator.dashboard.sortBy')}</span>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                    className="px-3 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm focus:outline-none focus:border-teal-500 transition-colors appearance-none cursor-pointer pr-8"
+                    style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 0.5rem center', backgroundSize: '1rem' }}
+                  >
+                    <option value="revenue">{t('creator.dashboard.sortRevenue')}</option>
+                    <option value="name">{t('creator.dashboard.sortName')}</option>
+                    <option value="impressions">{t('creator.dashboard.sortImpressions')}</option>
+                    <option value="conversations">{t('creator.dashboard.sortConversations')}</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Result Count */}
+              <p className="text-xs text-gray-500 mt-3">
+                {filteredCharacters.length} {t('creator.dashboard.characterCount')}
+              </p>
+            </section>
+
             {/* Per-Character Stat Cards */}
+            {filteredCharacters.length === 0 ? (
+              <div className="text-center py-16">
+                <p className="text-gray-500">{locale === 'ja' ? '条件に合うキャラクターがありません' : 'No characters match your filters'}</p>
+              </div>
+            ) : (
             <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {characters.map(character => (
+              {filteredCharacters.map(character => (
                 <div
                   key={character.id}
                   className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden hover:border-gray-700 transition-colors"
@@ -286,6 +387,12 @@ export default function CreatorDashboard() {
                     </button>
                   </div>
 
+                  {/* Stat Summary Row */}
+                  <div className="px-4 pb-2 flex gap-4 text-[10px] text-gray-500">
+                    <span>{t('creator.dashboard.impressions')}: <span className="text-gray-300 font-medium">{formatNumber(character.impressionHistory?.reduce((s, v) => s + v, 0) ?? 0)}</span></span>
+                    <span>{t('creator.dashboard.kpi.revenue')}: <span className="text-gray-300 font-medium">{'\u00a5'}{formatNumber(character.totalRevenue ?? 0)}</span></span>
+                  </div>
+
                   {/* Mini Charts */}
                   <div className="px-4 pb-3 flex gap-6">
                     <MiniBarChart
@@ -303,7 +410,7 @@ export default function CreatorDashboard() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="px-4 pb-4 flex gap-2">
+                  <div className="px-4 pb-4 flex items-center gap-2">
                     <Link href={`/creator/preview/${character.id}`} className="flex-1">
                       <button className="w-full py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors">
                         {t('creator.dashboard.chatTest')}
@@ -314,10 +421,21 @@ export default function CreatorDashboard() {
                         {t('creator.edit')}
                       </button>
                     </Link>
+                    {/* Analytics Link */}
+                    <Link
+                      href={`/creator/analytics/${character.id}`}
+                      className="flex items-center gap-1 text-gray-500 hover:text-teal-400 transition-colors text-xs px-2 py-2"
+                    >
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                      </svg>
+                      {t('creator.dashboard.analytics')}
+                    </Link>
                   </div>
                 </div>
               ))}
             </section>
+            )}
           </>
         )}
       </main>
