@@ -314,6 +314,52 @@ export const api = {
     ];
   },
 
+  getCharacterAnalytics(characterId: number): {
+    impressions30d: number[];
+    conversations30d: number[];
+    earnings: {
+      subscriptions: number;
+      perChat: number;
+      tips: number;
+      total: number;
+    };
+    labels30d: string[];
+  } {
+    const character = characters.find(c => c.id === characterId);
+    const base7Imp = character?.impressionHistory ?? [100, 120, 110, 130, 115, 140, 125];
+    const base7Conv = character?.conversationHistory ?? [15, 20, 18, 25, 22, 30, 20];
+    const totalRevenue = character?.totalRevenue ?? 0;
+
+    // Expand 7-day data to 30 days with variance
+    const impressions30d: number[] = [];
+    const conversations30d: number[] = [];
+    for (let i = 0; i < 30; i++) {
+      const baseIdx = i % 7;
+      const variance = 0.8 + Math.random() * 0.4; // 0.8x - 1.2x
+      impressions30d.push(Math.round(base7Imp[baseIdx] * variance));
+      conversations30d.push(Math.round(base7Conv[baseIdx] * variance));
+    }
+
+    // Generate date labels (MM/DD) for last 30 days
+    const labels30d: string[] = [];
+    const now = new Date();
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date(now);
+      d.setDate(d.getDate() - i);
+      labels30d.push(`${d.getMonth() + 1}/${d.getDate()}`);
+    }
+
+    // Earnings breakdown from totalRevenue: 60% subscriptions, 30% per-chat, 10% tips
+    const earnings = {
+      subscriptions: Math.round(totalRevenue * 0.6),
+      perChat: Math.round(totalRevenue * 0.3),
+      tips: Math.round(totalRevenue * 0.1),
+      total: totalRevenue,
+    };
+
+    return { impressions30d, conversations30d, earnings, labels30d };
+  },
+
   getCreatorStats(chars: Character[]): { totalRevenue: number; activeFans: number; totalConversations: number } {
     return {
       totalRevenue: chars.reduce((sum, c) => sum + (c.totalRevenue ?? 0), 0),
