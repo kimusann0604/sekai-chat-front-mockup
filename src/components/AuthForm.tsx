@@ -7,9 +7,10 @@ type AuthMode = 'login' | 'signup';
 
 interface AuthFormProps {
   t: (key: string) => string;
+  onLogin?: () => void;
 }
 
-export default function AuthForm({ t }: AuthFormProps) {
+export default function AuthForm({ t, onLogin }: AuthFormProps) {
   const router = useRouter();
   const [mode, setMode] = useState<AuthMode>('login');
   const [email, setEmail] = useState('');
@@ -20,7 +21,8 @@ export default function AuthForm({ t }: AuthFormProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push('/user');
+    if (onLogin) onLogin();
+    router.push('/mypage');
   };
 
   return (

@@ -3,9 +3,12 @@
 import { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth';
 import { api, Character } from '@/lib/api';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import CreatorForm from '@/components/CreatorForm';
 
 /* ------------------------------------------------------------------ */
 /* Mock data for profile tab                                           */
@@ -166,9 +169,25 @@ function KpiCard({
 /* ------------------------------------------------------------------ */
 export default function MyPage() {
   const { locale, toggleLocale, t } = useI18n();
+  const { isLoggedIn, logout } = useAuth();
+  const router = useRouter();
+
+  /* Auth guard: redirect to login if not authenticated */
+  useEffect(() => {
+    // Small delay to let hydration complete before checking
+    const timer = setTimeout(() => {
+      if (!isLoggedIn) {
+        router.push('/login');
+      }
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [isLoggedIn, router]);
 
   /* Tab state */
   const [activeTab, setActiveTab] = useState<'profile' | 'characters'>('profile');
+
+  /* Inline creator form state */
+  const [showCreateForm, setShowCreateForm] = useState(false);
 
   /* My Characters state (lazy loaded) */
   const [characters, setCharacters] = useState<Character[]>([]);
@@ -204,7 +223,39 @@ export default function MyPage() {
     );
   };
 
+  /* Handle create form submission */
+  const handleCreateSubmit = (data: Omit<Character, 'id' | 'createdAt' | 'updatedAt'>) => {
+    // Mock: add to local character list
+    const newChar: Character = {
+      ...data,
+      id: Date.now(),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      publishStatus: 'draft',
+      impressionHistory: [0, 0, 0, 0, 0, 0, 0],
+      conversationHistory: [0, 0, 0, 0, 0, 0, 0],
+      totalRevenue: 0,
+    } as Character;
+    setCharacters(prev => [newChar, ...prev]);
+    setShowCreateForm(false);
+  };
+
+  /* Handle logout */
+  const handleLogout = () => {
+    logout();
+    router.push('/login');
+  };
+
   const stats = api.getCreatorStats(characters);
+
+  /* Show nothing while checking auth (prevents flash of content) */
+  if (!isLoggedIn) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="w-10 h-10 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -273,7 +324,10 @@ export default function MyPage() {
               <button className="btn-outline text-sm py-2 px-4">
                 {t('mypage.editProfile')}
               </button>
-              <button className="text-sm py-2 px-4 text-red-500 hover:text-red-600 transition-colors">
+              <button
+                onClick={handleLogout}
+                className="text-sm py-2 px-4 text-red-500 hover:text-red-600 transition-colors"
+              >
                 {t('mypage.logout')}
               </button>
             </div>
@@ -315,36 +369,61 @@ export default function MyPage() {
       {/* ============================================================ */}
       {activeTab === 'characters' && (
         <main className="max-w-4xl mx-auto px-4 py-8">
-          {/* Create Character Button */}
-          <div className="mb-6">
-            <Link href="/creator/upload">
-              <button className="btn-gradient text-sm py-2.5 px-6">
-                + {t('mypage.createCharacter')}
-              </button>
-            </Link>
-          </div>
-
-          {loading ? (
-            /* Loading spinner */
-            <div className="flex justify-center py-16">
-              <div className="w-10 h-10 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
-            </div>
-          ) : characters.length === 0 ? (
-            /* Empty state */
-            <div className="text-center py-16">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center">
-                <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
+          {/* Inline Creator Form */}
+          {showCreateForm ? (
+            <div>
+              <button
+                onClick={() => setShowCreateForm(false)}
+                className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors mb-6"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
+                {t('mypage.backToList')}
+              </button>
+              <div className="card p-6">
+                <h2 className="text-lg font-bold text-gray-900 mb-6">{t('creator.upload.title')}</h2>
+                <CreatorForm
+                  onSubmit={handleCreateSubmit}
+                  t={t}
+                  locale={locale}
+                />
               </div>
-              <p className="text-gray-500 mb-6">{t('common.noCharacters')}</p>
-              <Link href="/creator/upload">
-                <button className="btn-gradient">
-                  + {t('mypage.createCharacter')}
-                </button>
-              </Link>
             </div>
           ) : (
+            <>
+              {/* Create Character Button */}
+              <div className="mb-6">
+                <button
+                  onClick={() => setShowCreateForm(true)}
+                  className="btn-gradient text-sm py-2.5 px-6"
+                >
+                  + {t('mypage.createCharacter')}
+                </button>
+              </div>
+
+              {loading ? (
+                /* Loading spinner */
+                <div className="flex justify-center py-16">
+                  <div className="w-10 h-10 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+                </div>
+              ) : characters.length === 0 ? (
+                /* Empty state */
+                <div className="text-center py-16">
+                  <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center">
+                    <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
+                    </svg>
+                  </div>
+                  <p className="text-gray-500 mb-6">{t('common.noCharacters')}</p>
+                  <button
+                    onClick={() => setShowCreateForm(true)}
+                    className="btn-gradient"
+                  >
+                    + {t('mypage.createCharacter')}
+                  </button>
+                </div>
+              ) : (
             <>
               {/* KPI Summary Section */}
               <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
@@ -472,6 +551,8 @@ export default function MyPage() {
                 </section>
               )}
             </>
+          )}
+          </>
           )}
         </main>
       )}

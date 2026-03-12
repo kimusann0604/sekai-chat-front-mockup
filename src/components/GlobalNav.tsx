@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 const navLinks = [
@@ -12,12 +13,19 @@ const navLinks = [
 
 export default function GlobalNav() {
   const pathname = usePathname();
+  const router = useRouter();
   const { locale, toggleLocale, t } = useI18n();
+  const { isLoggedIn, user, logout } = useAuth();
 
   const isActive = (href: string, key: string) => {
     if (key === 'home') return pathname === '/' || pathname.startsWith('/user/');
     if (key === 'mypage') return pathname === '/mypage' || pathname.startsWith('/creator');
     return false;
+  };
+
+  const handleLogout = () => {
+    logout();
+    router.push('/');
   };
 
   return (
@@ -51,14 +59,37 @@ export default function GlobalNav() {
           })}
         </nav>
 
-        {/* Right Side: Login + Language Switcher */}
+        {/* Right Side: Auth state + Language Switcher */}
         <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            className="border-2 border-teal-500 text-teal-600 rounded-lg py-1.5 px-4 text-sm font-semibold hover:bg-teal-50 transition-all duration-300"
-          >
-            {t('nav.login')}
-          </Link>
+          {isLoggedIn && user ? (
+            /* Logged-in state: avatar + name + logout */
+            <div className="flex items-center gap-3">
+              <Link href="/mypage" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                <div className="w-8 h-8 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                  <img
+                    src={user.avatarUrl}
+                    alt={user.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="hidden md:block text-sm font-medium text-gray-700">{user.name}</span>
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="text-xs text-gray-500 hover:text-red-500 transition-colors"
+              >
+                {t('nav.logout')}
+              </button>
+            </div>
+          ) : (
+            /* Logged-out state: Login button */
+            <Link
+              href="/login"
+              className="border-2 border-teal-500 text-teal-600 rounded-lg py-1.5 px-4 text-sm font-semibold hover:bg-teal-50 transition-all duration-300"
+            >
+              {t('nav.login')}
+            </Link>
+          )}
           <LanguageSwitcher locale={locale} onToggle={toggleLocale} />
         </div>
       </div>

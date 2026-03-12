@@ -197,6 +197,7 @@ const translations = {
       convHistory: '会話数',
       chatTest: 'チャットテスト',
       analytics: '分析',
+      backToList: '一覧に戻る',
     },
     ageGate: {
       title: '年齢確認',
@@ -229,6 +230,7 @@ const translations = {
       shop: 'ショップ',
       creators: 'クリエイター',
       login: 'ログイン',
+      logout: 'ログアウト',
       mypage: 'マイページ',
       create: '作る',
       profile: 'マイページ',
@@ -486,6 +488,7 @@ const translations = {
       convHistory: 'Conversations',
       chatTest: 'Chat Test',
       analytics: 'Analytics',
+      backToList: 'Back to List',
     },
     ageGate: {
       title: 'Age Verification',
@@ -518,6 +521,7 @@ const translations = {
       shop: 'Shop',
       creators: 'Creators',
       login: 'Login',
+      logout: 'Logout',
       mypage: 'My Page',
       create: 'Create',
       profile: 'My Page',
