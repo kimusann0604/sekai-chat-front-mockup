@@ -39,9 +39,9 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 
 ### User - Character Profile
 
-- [ ] **PROFILE-01**: User can view character detail page with images, personality summary, and tags
-- [ ] **PROFILE-02**: User can see character pricing tiers (free preview vs paid access)
-- [ ] **PROFILE-03**: User can click CTA to proceed to payment gate
+- [x] **PROFILE-01**: User can view character detail page with images, personality summary, and tags
+- [x] **PROFILE-02**: User can see character pricing tiers (free preview vs paid access)
+- [x] **PROFILE-03**: User can click CTA to proceed to payment gate
 
 ### User - Payment
 
@@ -160,9 +160,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BROWSE-07 | Phase 3 | Complete |
 | BROWSE-08 | Phase 3 | Complete |
 | BROWSE-09 | Phase 3 | Complete |
-| PROFILE-01 | Phase 4 | Pending |
-| PROFILE-02 | Phase 4 | Pending |
-| PROFILE-03 | Phase 4 | Pending |
+| PROFILE-01 | Phase 4 | Complete |
+| PROFILE-02 | Phase 4 | Complete |
+| PROFILE-03 | Phase 4 | Complete |
 | PAY-01 | Phase 4 | Pending |
 | PAY-02 | Phase 4 | Pending |
 | CHAT-01 | Phase 5 | Pending |

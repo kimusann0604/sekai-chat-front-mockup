@@ -80,7 +80,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md -- Character profile detail page with hero image, personality, tags, pricing tiers, and CTA to payment
+- [x] 04-01-PLAN.md -- Character profile detail page with hero image, personality, tags, pricing tiers, and CTA to payment
 - [ ] 04-02-PLAN.md -- Payment gate page with mock payment flow and redirect to chat
 
 ### Phase 5: Chat Experience
@@ -138,7 +138,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 1. Foundation | 2/2 | Complete | 2026-03-11 |
 | 2. Landing Page | 2/2 | Complete | 2026-03-12 |
 | 3. Character Browse | 2/2 | Complete | 2026-03-11 |
-| 4. Character Profile and Payment | 0/2 | Not started | - |
+| 4. Character Profile and Payment | 1/2 | In progress | - |
 | 5. Chat Experience | 0/? | Not started | - |
 | 6. Creator Dashboard and Management | 0/? | Not started | - |
 | 7. Creator Upload and Analytics | 0/? | Not started | - |
