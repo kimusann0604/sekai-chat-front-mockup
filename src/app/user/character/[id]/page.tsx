@@ -104,10 +104,10 @@ export default function CharacterProfilePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-pink-50 pt-16 pb-20 md:pb-8">
-      <div className="max-w-4xl mx-auto px-4 py-6">
+      <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Back navigation */}
         <Link
-          href="/user"
+          href="/"
           className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-6"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -117,7 +117,7 @@ export default function CharacterProfilePage() {
         </Link>
 
         {/* Hero section */}
-        <div className="flex flex-col md:flex-row gap-6 md:gap-8 mb-8">
+        <div className="flex flex-col md:flex-row gap-6 md:gap-8 mb-10">
           {/* Character image */}
           <div className="w-full md:w-1/2">
             <div className="relative aspect-[3/4] max-h-[400px] md:max-h-none rounded-2xl overflow-hidden bg-white shadow-sm">
@@ -147,7 +147,7 @@ export default function CharacterProfilePage() {
             )}
 
             {/* Character name */}
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">{character.name}</h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">{character.name}</h1>
 
             {/* Tagline */}
             {character.tagline && (
@@ -160,7 +160,7 @@ export default function CharacterProfilePage() {
                 {character.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm"
+                    className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs"
                   >
                     {tag}
                   </span>
@@ -169,7 +169,7 @@ export default function CharacterProfilePage() {
             )}
 
             {/* Social stats row */}
-            <div className="flex items-center gap-4 text-sm text-gray-500">
+            <div className="flex items-center gap-6 text-sm text-gray-500">
               <div className="flex items-center gap-1">
                 <EyeIcon />
                 <span>{formatCount(character.viewCount ?? 0, locale)}</span>
@@ -190,23 +190,23 @@ export default function CharacterProfilePage() {
         </div>
 
         {/* Personality / Profile section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           {/* Personality card */}
           <div className="bg-white rounded-2xl shadow-sm p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-3">{t('profile.personality')}</h2>
+            <h2 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.personality')}</h2>
             <p className="text-gray-600 leading-relaxed">{character.personality}</p>
           </div>
 
           {/* Profile / Backstory card */}
           <div className="bg-white rounded-2xl shadow-sm p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-3">{t('profile.backstory')}</h2>
+            <h2 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.backstory')}</h2>
             <p className="text-gray-600 leading-relaxed">{character.profile}</p>
           </div>
 
           {/* Extended settings card (full width if present) */}
           {character.extendedSettings && (
             <div className="bg-white rounded-2xl shadow-sm p-6 md:col-span-2">
-              <h2 className="text-lg font-bold text-gray-900 mb-3">{t('profile.extendedSettings')}</h2>
+              <h2 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.extendedSettings')}</h2>
               <p className="text-gray-600 leading-relaxed">{character.extendedSettings}</p>
             </div>
           )}
@@ -225,7 +225,7 @@ export default function CharacterProfilePage() {
                 <p className="text-sm text-gray-500 mb-6">{t('profile.freePreviewDesc')}</p>
                 <Link
                   href={`/user/chat/${character.id}`}
-                  className="block w-full text-center btn-outline py-3 rounded-xl font-medium"
+                  className="block w-full text-center btn-outline py-3 rounded-xl font-medium transition-colors"
                 >
                   {t('profile.startChat')}
                 </Link>
@@ -246,7 +246,7 @@ export default function CharacterProfilePage() {
                 <p className="text-sm text-gray-500 mb-6">{t('profile.paidAccessDesc')}</p>
                 <Link
                   href={`/user/character/${character.id}/payment`}
-                  className="block w-full text-center btn-gradient py-3 rounded-xl font-medium"
+                  className="block w-full text-center btn-gradient py-3 rounded-xl font-medium transition-colors"
                 >
                   {t('profile.unlockAccess')}
                 </Link>
@@ -260,7 +260,7 @@ export default function CharacterProfilePage() {
                 <p className="text-sm text-gray-500 mb-6">{t('profile.freePreviewDesc')}</p>
                 <Link
                   href={`/user/chat/${character.id}`}
-                  className="block w-full text-center btn-gradient py-3 rounded-xl font-medium"
+                  className="block w-full text-center btn-gradient py-3 rounded-xl font-medium transition-colors"
                 >
                   {t('profile.startChat')}
                 </Link>

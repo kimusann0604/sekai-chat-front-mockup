@@ -125,7 +125,7 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
 
         {/* Text input area */}
         <div className="p-3 pt-2">
-          <div className="max-w-4xl mx-auto flex gap-3">
+          <div className="max-w-4xl mx-auto flex gap-3 bg-white rounded-xl shadow-sm p-2">
             <input
               type="text"
               value={input}
@@ -133,12 +133,12 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
               onKeyDown={handleKeyDown}
               placeholder={t('user.chat.placeholder')}
               aria-label={t('user.chat.inputLabel')}
-              className="flex-1 input-field"
+              className="flex-1 px-3 py-2 text-sm focus:outline-none bg-transparent"
             />
             <button
               onClick={handleSend}
               disabled={!input.trim()}
-              className="btn-gradient px-6 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-gradient px-6 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {t('user.chat.send')}
             </button>
@@ -185,7 +185,7 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
                   className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] px-4 py-3 rounded-2xl ${
+                    className={`max-w-[85%] px-4 py-2.5 rounded-2xl ${
                       message.role === 'user'
                         ? 'bg-gradient-to-r from-teal-500 to-secondary text-white rounded-tr-md'
                         : 'bg-white border border-gray-100 shadow-sm rounded-tl-md'

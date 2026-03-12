@@ -80,7 +80,7 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
     const thumbnailSrc = character.thumbnailUrl || character.imageUrl;
 
     return (
-      <div className="card group relative min-w-[280px]">
+      <div className="card group relative min-w-[280px] transition-shadow duration-200">
         <Link href={`/user/character/${character.id}`} className="block">
           {/* Thumbnail area */}
           <div className="relative h-52 bg-white overflow-hidden">
@@ -88,18 +88,18 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
               src={thumbnailSrc}
               alt={character.name}
               fill
-              className="object-cover object-top"
+              className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
               unoptimized
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
             {/* Price badge - top right */}
             {character.priceType === 'paid' && character.price != null ? (
-              <span className="absolute top-2 right-2 bg-teal-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+              <span className="absolute top-2 right-2 bg-teal-500 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
                 &yen;{character.price.toLocaleString()}
               </span>
             ) : character.priceType === 'free' ? (
-              <span className="absolute top-2 right-2 bg-gradient-to-r from-teal-400 to-pink-400 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+              <span className="absolute top-2 right-2 bg-gradient-to-r from-teal-400 to-pink-400 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
                 {t('browse.free')}
               </span>
             ) : null}
@@ -151,22 +151,18 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
 
         {/* Social stats bar */}
         <div className="px-4 pb-3 pt-0">
-          <div className="flex items-center text-xs text-gray-500 border-t border-gray-100 pt-2">
+          <div className="flex items-center gap-3 text-xs text-gray-500 border-t border-gray-100 pt-2">
             {/* Views */}
             <div className="flex items-center gap-1">
               <EyeIcon />
               <span>{formatCount(character.viewCount ?? 0, locale)}</span>
             </div>
 
-            <span className="mx-2 text-gray-200">|</span>
-
             {/* Likes */}
             <div className="flex items-center gap-1">
               <HeartIcon />
               <span>{formatCount(character.likeCount ?? 0, locale)}</span>
             </div>
-
-            <span className="mx-2 text-gray-200">|</span>
 
             {/* Comments with preview */}
             <div
