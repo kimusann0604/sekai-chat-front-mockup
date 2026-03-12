@@ -54,10 +54,10 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 - [x] **CHAT-02**: Mobile chat: character area top, input below, compact layout
 - [x] **CHAT-03**: Voice playback style text display at bottom of character area (character "speaks")
 - [x] **CHAT-04**: Toggleable chat log (show/hide button, not always visible)
-- [ ] **CHAT-05**: Character profile modal/link from chat header with tags displayed
-- [ ] **CHAT-06**: Favorite/bookmark button in chat header
-- [ ] **CHAT-07**: Shop link (subtle cart icon) in chat interface
-- [ ] **CHAT-08**: Like/comment on character accessible from chat screen
+- [x] **CHAT-05**: Character profile modal/link from chat header with tags displayed
+- [x] **CHAT-06**: Favorite/bookmark button in chat header
+- [x] **CHAT-07**: Shop link (subtle cart icon) in chat interface
+- [x] **CHAT-08**: Like/comment on character accessible from chat screen
 
 ### Creator - Dashboard
 
@@ -169,10 +169,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CHAT-02 | Phase 5 | Complete |
 | CHAT-03 | Phase 5 | Complete |
 | CHAT-04 | Phase 5 | Complete |
-| CHAT-05 | Phase 5 | Pending |
-| CHAT-06 | Phase 5 | Pending |
-| CHAT-07 | Phase 5 | Pending |
-| CHAT-08 | Phase 5 | Pending |
+| CHAT-05 | Phase 5 | Complete |
+| CHAT-06 | Phase 5 | Complete |
+| CHAT-07 | Phase 5 | Complete |
+| CHAT-08 | Phase 5 | Complete |
 | DASH-01 | Phase 6 | Pending |
 | DASH-02 | Phase 6 | Pending |
 | DASH-03 | Phase 6 | Pending |
