@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-stopped_at: Completed 08-01-PLAN.md
-last_updated: "2026-03-12T06:23:27Z"
-last_activity: 2026-03-12 -- Top page redesigned as character browse grid, nav simplified to 2 links
+stopped_at: Completed 08-02-PLAN.md
+last_updated: "2026-03-12T06:30:16Z"
+last_activity: 2026-03-12 -- MyPage rebuilt with Profile + My Characters tabs, creator dashboard embedded
 progress:
   total_phases: 8
   completed_phases: 7
   total_plans: 16
-  completed_plans: 14
-  percent: 87
+  completed_plans: 15
+  percent: 94
 ---
 
 # Project State
@@ -26,18 +26,18 @@ See: .planning/PROJECT.md (updated 2026-03-10)
 ## Current Position
 
 Phase: 8 of 8 (UX/UI Refinement)
-Plan: 1 of 3 complete
-Status: Top page redesigned as character browse grid, nav simplified to 2 links
-Last activity: 2026-03-12 -- Top page redesigned as character browse grid, nav simplified to 2 links
+Plan: 2 of 3 complete
+Status: MyPage rebuilt with Profile + My Characters tabs, creator dashboard embedded
+Last activity: 2026-03-12 -- MyPage rebuilt with Profile + My Characters tabs, creator dashboard embedded
 
-Progress: [████████░░] 87%
+Progress: [█████████░] 94%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 15
 - Average duration: 4 min
-- Total execution time: 0.92 hours
+- Total execution time: 0.97 hours
 
 **By Phase:**
 
@@ -50,10 +50,10 @@ Progress: [████████░░] 87%
 | 5. Chat Experience | 2 | 4 min | 2 min |
 | 6. Creator Dashboard | 2 | 5 min | 2.5 min |
 | 7. Creator Upload & Analytics | 2 | 5 min | 2.5 min |
-| 8. UX/UI Refinement | 1 | 3 min | 3 min |
+| 8. UX/UI Refinement | 2 | 6 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 06-01 (3 min), 06-02 (2 min), 07-01 (3 min), 07-02 (2 min), 08-01 (3 min)
+- Last 5 plans: 06-02 (2 min), 07-01 (3 min), 07-02 (2 min), 08-01 (3 min), 08-02 (3 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -113,6 +113,10 @@ Recent decisions affecting current work:
 - [08-01]: Top page (/) is now the character browse grid, not a landing/marketing page
 - [08-01]: Navigation simplified to exactly 2 items: Home and MyPage
 - [08-01]: Compact single-line gradient banner replaces large hero section
+- [08-02]: Creator dashboard embedded as My Characters tab in MyPage, not linked as separate page
+- [08-02]: Characters lazy-loaded on first My Characters tab activation with boolean cache flag
+- [08-02]: Inline components (MiniBarChart, PublishStatusBadge, KpiCard) copied into MyPage for self-containment
+- [08-02]: Back arrow removed from MyPage header since GlobalNav handles navigation
 
 ### Pending Todos
 
@@ -130,6 +134,6 @@ None currently.
 
 ## Session Continuity
 
-Last session: 2026-03-12T06:23:27Z
-Stopped at: Completed 08-01-PLAN.md
-Resume file: .planning/phases/08-ux-ui/08-01-SUMMARY.md
+Last session: 2026-03-12T06:30:16Z
+Stopped at: Completed 08-02-PLAN.md
+Resume file: .planning/phases/08-ux-ui/08-02-SUMMARY.md

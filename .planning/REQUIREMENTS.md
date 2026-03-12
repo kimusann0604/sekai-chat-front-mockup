@@ -92,7 +92,7 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 ### UX Refactoring
 
 - [x] **UX-01**: Top page (/) shows character browse grid with filter/sort controls, not the old hero+auth landing page
-- [ ] **UX-02**: MyPage has two tabs: Profile (user info, favorites) and My Characters (KPI, character management)
+- [x] **UX-02**: MyPage has two tabs: Profile (user info, favorites) and My Characters (KPI, character management)
 - [x] **UX-03**: All image references use real Seira PNG paths, no broken sample GIF references
 - [x] **UX-04**: Navigation simplified to 2 links/tabs (Home, MyPage) across GlobalNav and MobileTabBar
 
@@ -199,7 +199,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ANALYTICS-01 | Phase 7 | Complete |
 | ANALYTICS-02 | Phase 7 | Complete |
 | UX-01 | Phase 8 | Complete |
-| UX-02 | Phase 8 | Pending |
+| UX-02 | Phase 8 | Complete |
 | UX-03 | Phase 8 | Complete |
 | UX-04 | Phase 8 | Complete |
 
