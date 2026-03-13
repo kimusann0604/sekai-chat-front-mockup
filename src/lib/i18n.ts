@@ -247,6 +247,7 @@ const translations = {
       create: '作る',
       profile: 'マイページ',
       creatorStudio: 'クリエイタースタジオ',
+      createCharacter: 'キャラを作成',
     },
     browse: {
       title: 'キャラクターを探す',
@@ -560,6 +561,7 @@ const translations = {
       create: 'Create',
       profile: 'My Page',
       creatorStudio: 'Creator Studio',
+      createCharacter: 'Create Character',
     },
     browse: {
       title: 'Browse Characters',

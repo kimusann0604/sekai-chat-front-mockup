@@ -16,20 +16,19 @@ export default function CreateCharacterFAB() {
   return (
     <Link
       href="/creator/upload"
-      aria-label={t('fab.createCharacter')}
-      title={t('fab.createCharacter')}
-      className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50 flex items-center justify-center w-14 h-14 bg-gradient-to-r from-teal-500 to-pink-500 text-white rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"
+      className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50 flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-teal-500 to-pink-500 text-white rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 font-bold text-sm"
     >
       <svg
-        className="w-6 h-6"
+        className="w-5 h-5"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
-        strokeWidth={2}
+        strokeWidth={2.5}
       >
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14" />
         <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14" />
       </svg>
+      {t('nav.createCharacter')}
     </Link>
   );
 }

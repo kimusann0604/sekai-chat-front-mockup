@@ -1,15 +1,25 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useI18n } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth';
 import { api, Character } from '@/lib/api';
 import CreatorForm from '@/components/CreatorForm';
-import LanguageSwitcher from '@/components/LanguageSwitcher';
+import AuthModal from '@/components/AuthModal';
 
 export default function UploadPage() {
   const router = useRouter();
   const { locale, toggleLocale, t } = useI18n();
+  const { isLoggedIn } = useAuth();
+  const [showAuthModal, setShowAuthModal] = useState(false);
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      setShowAuthModal(true);
+    }
+  }, [isLoggedIn]);
 
   const handleSubmit = async (data: Omit<Character, 'id' | 'createdAt' | 'updatedAt'>) => {
     await api.createCharacter(data);
@@ -37,6 +47,11 @@ export default function UploadPage() {
           <CreatorForm onSubmit={handleSubmit} t={t} locale={locale} />
         </div>
       </main>
+      <AuthModal
+        isOpen={showAuthModal && !isLoggedIn}
+        onClose={() => setShowAuthModal(false)}
+        onLoginSuccess={() => setShowAuthModal(false)}
+      />
     </div>
   );
 }
