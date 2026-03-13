@@ -5,7 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
-import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { useAuth } from '@/lib/auth';
+import AuthModal from '@/components/AuthModal';
 
 /* ------------------------------------------------------------------ */
 /* Mini bar chart component (inline SVG, no charting library needed)   */
@@ -152,11 +153,20 @@ function KpiCard({
 /* ------------------------------------------------------------------ */
 export default function CreatorDashboard() {
   const { locale, toggleLocale, t } = useI18n();
+  const { isLoggedIn } = useAuth();
   const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'public' | 'limited-public' | 'draft'>('all');
   const [sortBy, setSortBy] = useState<'name' | 'revenue' | 'impressions' | 'conversations'>('revenue');
+  const [showAuthModal, setShowAuthModal] = useState(false);
+
+  // Show auth modal when user is not logged in
+  useEffect(() => {
+    if (!isLoggedIn) {
+      setShowAuthModal(true);
+    }
+  }, [isLoggedIn]);
 
   useEffect(() => {
     const load = async () => {
@@ -425,6 +435,13 @@ export default function CreatorDashboard() {
           </>
         )}
       </main>
+
+      {/* Auth modal for unauthenticated users */}
+      <AuthModal
+        isOpen={showAuthModal && !isLoggedIn}
+        onClose={() => setShowAuthModal(false)}
+        onLoginSuccess={() => setShowAuthModal(false)}
+      />
     </div>
   );
 }

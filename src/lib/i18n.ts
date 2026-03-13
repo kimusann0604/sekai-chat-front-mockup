@@ -43,9 +43,10 @@ const translations = {
       },
     },
     creator: {
+      studioTitle: 'クリエイタースタジオ',
       myCharacters: 'マイキャラクター',
       dashboard: {
-        title: 'クリエイターダッシュボード',
+        title: 'クリエイタースタジオ',
         kpi: {
           revenue: '総収益',
           fans: 'アクティブファン',
@@ -355,9 +356,10 @@ const translations = {
       },
     },
     creator: {
+      studioTitle: 'Creator Studio',
       myCharacters: 'My Characters',
       dashboard: {
-        title: 'Creator Dashboard',
+        title: 'Creator Studio',
         kpi: {
           revenue: 'Total Revenue',
           fans: 'Active Fans',
