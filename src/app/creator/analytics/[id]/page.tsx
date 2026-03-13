@@ -138,6 +138,78 @@ function TrendChart({
 }
 
 /* ------------------------------------------------------------------ */
+/* Revenue Bar Chart (inline SVG stacked bar chart)                    */
+/* ------------------------------------------------------------------ */
+function RevenueBarChart({
+  data,
+  labels,
+}: {
+  data: { subscriptions: number; perChat: number; tips: number }[];
+  labels: string[];
+}) {
+  const width = 600;
+  const height = 250;
+  const padX = 50;
+  const padTop = 10;
+  const padBottom = 30;
+  const chartW = width - padX - 10;
+  const chartH = height - padTop - padBottom;
+
+  // Find max daily total for Y-axis scaling
+  const maxTotal = Math.max(
+    ...data.map(d => d.subscriptions + d.perChat + d.tips),
+    1
+  );
+
+  const barWidth = (chartW / data.length) * 0.7;
+  const barGap = (chartW / data.length) * 0.3;
+
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className="w-full" preserveAspectRatio="xMidYMid meet">
+      {/* Grid lines */}
+      <line x1={padX} y1={padTop} x2={padX + chartW} y2={padTop} stroke="#e5e7eb" strokeWidth={1} />
+      <line x1={padX} y1={padTop + chartH / 2} x2={padX + chartW} y2={padTop + chartH / 2} stroke="#e5e7eb" strokeWidth={1} strokeDasharray="4" />
+      <line x1={padX} y1={padTop + chartH} x2={padX + chartW} y2={padTop + chartH} stroke="#e5e7eb" strokeWidth={1} />
+
+      {/* Y-axis labels */}
+      <text x={padX - 6} y={padTop + 4} textAnchor="end" fontSize={9} fill="#9ca3af">{'\u00a5'}{maxTotal.toLocaleString()}</text>
+      <text x={padX - 6} y={padTop + chartH / 2 + 4} textAnchor="end" fontSize={9} fill="#9ca3af">{'\u00a5'}{Math.round(maxTotal / 2).toLocaleString()}</text>
+      <text x={padX - 6} y={padTop + chartH + 4} textAnchor="end" fontSize={9} fill="#9ca3af">0</text>
+
+      {/* Stacked bars */}
+      {data.map((day, i) => {
+        const x = padX + i * (barWidth + barGap) + barGap / 2;
+
+        const subH = (day.subscriptions / maxTotal) * chartH;
+        const chatH = (day.perChat / maxTotal) * chartH;
+        const tipH = (day.tips / maxTotal) * chartH;
+
+        const subY = padTop + chartH - subH - chatH - tipH;
+        const chatY = subY + subH;
+        const tipY = chatY + chatH;
+
+        return (
+          <g key={i}>
+            <rect x={x} y={subY} width={barWidth} height={subH} fill="#14b8a6" rx={1} />
+            <rect x={x} y={chatY} width={barWidth} height={chatH} fill="#f472b6" rx={1} />
+            <rect x={x} y={tipY} width={barWidth} height={tipH} fill="#f59e0b" rx={1} />
+          </g>
+        );
+      })}
+
+      {/* X-axis labels: every 5th day */}
+      {labels.map((label, i) => {
+        if (i % 5 !== 0 && i !== labels.length - 1) return null;
+        const x = padX + i * (barWidth + barGap) + barGap / 2 + barWidth / 2;
+        return (
+          <text key={i} x={x} y={height - 6} textAnchor="middle" fontSize={9} fill="#9ca3af">{label}</text>
+        );
+      })}
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Format number with commas                                           */
 /* ------------------------------------------------------------------ */
 function formatNumber(n: number): string {
@@ -188,7 +260,7 @@ export default function CharacterAnalyticsPage() {
     );
   }
 
-  const { impressions30d, conversations30d, earnings, labels30d } = analyticsData;
+  const { impressions30d, conversations30d, earnings, labels30d, dailyEarnings } = analyticsData;
   const totalImpressions = impressions30d.reduce((s, v) => s + v, 0);
   const totalConversations = conversations30d.reduce((s, v) => s + v, 0);
   const avgDailyImp = Math.round(totalImpressions / 30);
@@ -297,9 +369,12 @@ export default function CharacterAnalyticsPage() {
           </div>
         </section>
 
-        {/* Earnings Breakdown */}
+        {/* Earnings Breakdown - Daily Stacked Bar Chart */}
         <section className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">{t('creator.analytics.earnings')}</h3>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-semibold text-gray-900">{t('creator.analytics.earnings')}</h3>
+            <span className="text-xs text-gray-500">{t('creator.analytics.period')}</span>
+          </div>
 
           {isFreeCharacter ? (
             <div className="py-8 text-center">
@@ -314,61 +389,30 @@ export default function CharacterAnalyticsPage() {
             </div>
           ) : (
             <>
-              {/* Stacked bar */}
-              <div className="w-full h-6 rounded-full overflow-hidden flex bg-gray-100 mb-6">
-                {earnings.total > 0 && (
-                  <>
-                    <div
-                      className="h-full"
-                      style={{
-                        width: `${(earnings.subscriptions / earnings.total) * 100}%`,
-                        backgroundColor: '#14b8a6',
-                      }}
-                    />
-                    <div
-                      className="h-full"
-                      style={{
-                        width: `${(earnings.perChat / earnings.total) * 100}%`,
-                        backgroundColor: '#f472b6',
-                      }}
-                    />
-                    <div
-                      className="h-full"
-                      style={{
-                        width: `${(earnings.tips / earnings.total) * 100}%`,
-                        backgroundColor: '#f59e0b',
-                      }}
-                    />
-                  </>
-                )}
+              {/* Daily stacked bar chart */}
+              <RevenueBarChart data={dailyEarnings} labels={labels30d} />
+
+              {/* Legend */}
+              <div className="mt-4 flex flex-wrap gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#14b8a6' }} />
+                  <span className="text-xs text-gray-600">{t('creator.analytics.earningsSubscriptions')}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#f472b6' }} />
+                  <span className="text-xs text-gray-600">{t('creator.analytics.earningsPerChat')}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#f59e0b' }} />
+                  <span className="text-xs text-gray-600">{t('creator.analytics.earningsTips')}</span>
+                </div>
               </div>
 
-              {/* Breakdown rows */}
-              <div className="space-y-3">
+              {/* Total summary below chart */}
+              <div className="mt-4 pt-4 border-t border-gray-100">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#14b8a6' }} />
-                    <span className="text-sm text-gray-700">{t('creator.analytics.earningsSubscriptions')}</span>
-                  </div>
-                  <span className="text-sm font-semibold text-gray-900">{'\u00a5'}{formatNumber(earnings.subscriptions)}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#f472b6' }} />
-                    <span className="text-sm text-gray-700">{t('creator.analytics.earningsPerChat')}</span>
-                  </div>
-                  <span className="text-sm font-semibold text-gray-900">{'\u00a5'}{formatNumber(earnings.perChat)}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#f59e0b' }} />
-                    <span className="text-sm text-gray-700">{t('creator.analytics.earningsTips')}</span>
-                  </div>
-                  <span className="text-sm font-semibold text-gray-900">{'\u00a5'}{formatNumber(earnings.tips)}</span>
-                </div>
-                <div className="border-t border-gray-200 pt-3 flex items-center justify-between">
                   <span className="text-sm font-bold text-gray-900">{t('creator.analytics.earningsTotal')}</span>
-                  <span className="text-sm font-bold text-gray-900">{'\u00a5'}{formatNumber(earnings.total)}</span>
+                  <span className="text-lg font-bold text-gray-900">{'\u00a5'}{formatNumber(earnings.total)}</span>
                 </div>
               </div>
             </>

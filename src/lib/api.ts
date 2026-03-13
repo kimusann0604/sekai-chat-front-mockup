@@ -325,6 +325,7 @@ export const api = {
       total: number;
     };
     labels30d: string[];
+    dailyEarnings: { subscriptions: number; perChat: number; tips: number }[];
   } {
     const character = characters.find(c => c.id === characterId);
     const base7Imp = character?.impressionHistory ?? [100, 120, 110, 130, 115, 140, 125];
@@ -358,7 +359,20 @@ export const api = {
       total: totalRevenue,
     };
 
-    return { impressions30d, conversations30d, earnings, labels30d };
+    // Daily earnings breakdown for stacked bar chart
+    const dailyEarnings: { subscriptions: number; perChat: number; tips: number }[] = [];
+    const avgDaily = totalRevenue / 30;
+    for (let i = 0; i < 30; i++) {
+      const dayVariance = 0.3 + Math.random() * 1.4; // 0.3x to 1.7x for realistic daily variance
+      const dayTotal = Math.round(avgDaily * dayVariance);
+      dailyEarnings.push({
+        subscriptions: Math.round(dayTotal * 0.6),
+        perChat: Math.round(dayTotal * 0.3),
+        tips: Math.round(dayTotal * 0.1),
+      });
+    }
+
+    return { impressions30d, conversations30d, earnings, labels30d, dailyEarnings };
   },
 
   getCreatorStats(chars: Character[]): { totalRevenue: number; activeFans: number; totalConversations: number } {
