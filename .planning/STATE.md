@@ -195,9 +195,10 @@ None currently.
 | 7 | Featured Character Carousel on top page with scroll-snap, dots, arrows | 2026-03-13 | 068a78e | [7-featured-character-carousel](./quick/7-featured-character-carousel/) |
 | 8 | Browse Characters avatar row with circular thumbnails and horizontal scroll | 2026-03-13 | 054c800 | [8-top](./quick/8-top/) |
 | 10 | TOP page UX: search radio toggle, expanded genre tabs (5->11), collapsible tag filter | 2026-03-13 | 335ec7b | [10-top-ux](./quick/10-top-ux/) |
+| 12-3 | Broaden 3-message paywall to all characters for non-subscribed users | 2026-03-13 | 9acdd52 | [12-3](./quick/12-3/) |
 
 ## Session Continuity
 
-Last session: 2026-03-13T12:56:36Z
-Stopped at: Completed quick-10 (TOP page UX improvements)
+Last session: 2026-03-13T14:02:36Z
+Stopped at: Completed quick-12-3 (Broaden paywall to all characters)
 Resume file: None
