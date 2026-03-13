@@ -130,8 +130,8 @@ Requirements for the Hashimoto v2 feedback milestone.
 
 ### Navigation & Flow
 
-- [ ] **HASH-04**: 即チャット導線 — カードサムネイルクリックで即チャットに遷移、有料の場合はチャット内でアンロック
-- [ ] **HASH-05**: 課金ポップアップ — 有料コンテンツ到達時にページ遷移ではなくポップアップで課金要求。複数アンロックティア対応
+- [x] **HASH-04**: 即チャット導線 — カードサムネイルクリックで即チャットに遷移、有料の場合はチャット内でアンロック
+- [x] **HASH-05**: 課金ポップアップ — 有料コンテンツ到達時にページ遷移ではなくポップアップで課金要求。複数アンロックティア対応
 - [x] **HASH-06**: キャラクター情報画面 — サムネイル下部情報エリアクリックでキャラ情報画面へ遷移。YouTube概要欄的な自由テキスト、外部リンク、他キャラリンク、事前アンロック
 - [x] **HASH-07**: お気に入り強調 — お気に入り登録キャラを強調表示。お気に入り一覧からキャラ選択可能
 - [x] **HASH-08**: ショップ導線 — トップページからショップに遷移できる導線を追加（サブスク登録含む、内容は別途検討）
@@ -253,8 +253,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HASH-01 | Phase 11 | Complete |
 | HASH-02 | Phase 11 | Complete |
 | HASH-03 | Phase 11 | Complete |
-| HASH-04 | Phase 11 | Pending |
-| HASH-05 | Phase 11 | Pending |
+| HASH-04 | Phase 11 | Complete |
+| HASH-05 | Phase 11 | Complete |
 | HASH-06 | Phase 11 | Complete |
 | HASH-07 | Phase 11 | Complete |
 | HASH-08 | Phase 11 | Complete |

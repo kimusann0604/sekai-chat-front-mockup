@@ -22,7 +22,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 8: UX Refactoring** - User-first top page, MyPage creator integration, image fixes, UI quality polish (completed 2026-03-12)
 - [x] **Phase 9: Iguchi Feedback v2** - LP削除、常時CTA、オートフィルログイン、キャラ詳細→チャット統合、収益棒グラフ化
 - [x] **Phase 10: Komine Feedback v2** - クリエイタースタジオ独立化・認証ポップアップ (completed 2026-03-13)
-- [ ] **Phase 11: Hashimoto Feedback v2** - テキスト検索、プレイ済み/更新タグ、カード価格バッジ移動、即チャット導線、課金ポップアップ、キャラ情報画面、お気に入り強調、ショップ導線
+- [x] **Phase 11: Hashimoto Feedback v2** - テキスト検索、プレイ済み/更新タグ、カード価格バッジ移動、即チャット導線、課金ポップアップ、キャラ情報画面、お気に入り強調、ショップ導線 (completed 2026-03-13)
 
 ## Phase Details
 
@@ -187,7 +187,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 8. UX Refactoring | 3/3 | Complete | 2026-03-12 |
 | 9. Iguchi Feedback v2 | 5/5 | Complete | 2026-03-13 |
 | 10. Komine Feedback v2 | 2/2 | Complete    | 2026-03-13 |
-| 11. Hashimoto Feedback v2 | 2/3 | In Progress|  |
+| 11. Hashimoto Feedback v2 | 3/3 | Complete   | 2026-03-13 |
 
 ### Phase 10: Komine Feedback v2 - クリエイタースタジオ独立化・認証ポップアップ
 
@@ -221,7 +221,7 @@ Plans:
   6. /user/character/[id]にキャラ情報画面が存在し、YouTube概要欄的な自由テキスト、外部リンク、クリエイターの他キャラ、事前アンロックセクションがある
   7. お気に入り登録キャラにリングハイライトが表示される
   8. GlobalNav・MobileTabBarにショップ導線がある
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] 11-01-PLAN.md -- テキスト検索追加、カードバッジ位置変更（価格→左上、IP→情報エリア）、プレイ済み/更新タグ、お気に入りハイライト
