@@ -173,7 +173,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -188,6 +188,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 9. Iguchi Feedback v2 | 5/5 | Complete | 2026-03-13 |
 | 10. Komine Feedback v2 | 2/2 | Complete    | 2026-03-13 |
 | 11. Hashimoto Feedback v2 | 3/3 | Complete    | 2026-03-13 |
+| 12. UX Review v2 (Saitou) | 0/2 | Planning Complete | |
 
 ### Phase 10: Komine Feedback v2 - クリエイタースタジオ独立化・認証ポップアップ
 
@@ -227,3 +228,20 @@ Plans:
 - [ ] 11-01-PLAN.md -- テキスト検索追加、カードバッジ位置変更（価格→左上、IP→情報エリア）、プレイ済み/更新タグ、お気に入りハイライト
 - [ ] 11-02-PLAN.md -- キャラクター情報画面作成（YouTube概要欄的UI）、ショップ導線追加
 - [ ] 11-03-PLAN.md -- カード分割クリック導線（サムネ→チャット、情報→情報画面）、チャット内課金ポップアップ
+
+### Phase 12: UXレビューv2（齋藤フィードバック）反映 — TOPページにジャンル分けタブ、最近のチャットセクション追加、マイページ名称変更
+
+**Goal:** 齋藤v2フィードバック3項目を実装 — TOPページにLATCH式ジャンル分けタブでキャラをカテゴリ別表示、最近のチャットセクションで再訪UX向上、マイページ名称を「プロフィール」に変更
+**Depends on:** Phase 11
+**Requirements**: SAITOU-01, SAITOU-02, SAITOU-03
+**Success Criteria** (what must be TRUE):
+  1. TOPページにジャンルタブ(おすすめ/学園/恋愛/クール/ファンタジー)が表示され、タブ切り替えでキャラがジャンル別に絞り込まれる
+  2. 各ジャンルの表示数がPC最大10件・SP最大4件に制限される
+  3. TOPページに「最近のチャット」セクションが表示され、キャラアイコン・名前・最終メッセージ・更新時間が表示される
+  4. 最近のチャットデータがlocalStorageに保持され、ページリロード後も維持される
+  5. ナビゲーション・マイページヘッダーの「マイページ」が「プロフィール」に変更されている
+**Plans:** 2 plans
+
+Plans:
+- [ ] 12-01-PLAN.md -- TOPページにジャンル分けタブ(LATCH式カテゴリ)と最近のチャットセクション追加
+- [ ] 12-02-PLAN.md -- マイページ名称を「プロフィール」に変更（i18n・ナビ・ヘッダー更新）
