@@ -115,8 +115,8 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
           </div>
         </Link>
 
-        {/* Info area -> click goes to character info page */}
-        <Link href={`/user/character/${character.id}`} className="block hover:bg-gray-50 transition-colors">
+        {/* Info area -> click goes to chat */}
+        <Link href={`/user/chat/${character.id}`} className="block hover:bg-gray-50 transition-colors">
           <div className="p-2.5 sm:p-4">
             {/* Creator name + IP certification inline */}
             {character.creatorName && (
@@ -137,6 +137,22 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
             {/* Tagline */}
             {character.tagline && (
               <p className="text-sm text-gray-600 line-clamp-1 mt-0.5">{character.tagline}</p>
+            )}
+
+            {/* Description with show more link */}
+            {character.description && (
+              <div className="mt-1">
+                <p className="text-xs text-gray-600 whitespace-pre-wrap line-clamp-2">
+                  {character.description}
+                </p>
+                <Link
+                  href={`/user/character/${character.id}#description`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-xs text-teal-600 font-medium mt-0.5 hover:text-teal-700 inline-block"
+                >
+                  {t('characterInfo.showMore')}
+                </Link>
+              </div>
             )}
 
             {/* Tags row */}

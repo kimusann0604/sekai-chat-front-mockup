@@ -72,7 +72,7 @@ const initialCharacters: Character[] = [
     isPlayed: true,
     isUpdated: true,
     isFavorited: true,
-    description: 'セイラの詳しいプロフィールや設定資料はこちら。\n\n学園アイドルとして活動する蒼井セイラの世界観をお楽しみください。',
+    description: 'セイラの詳しいプロフィールや設定資料はこちら。\n\nクリエイターTwitter: https://twitter.com/example\n\nSmileバージョンもチェックしてね！ /user/character/2\n\n学園アイドルとして活動する蒼井セイラの世界観をお楽しみください。',
     externalLinks: [
       { label: 'クリエイターTwitter', url: 'https://twitter.com/example' },
       { label: '関連キャラ: セイラ - Smile', url: '/user/character/2' },
@@ -110,6 +110,7 @@ const initialCharacters: Character[] = [
     commentCount: 45,
     commentPreview: 'ギャップがたまらない...',
     isPlayed: true,
+    description: 'セイラのSmileバージョンです。普段はクールだけど、優しい一面も。\n\nオリジナル版はこちら→ /user/character/1\n\n最新情報は https://twitter.com/example をフォローしてね。',
     unlockTiers: [
       { id: 'basic', name: 'ベーシック会話', price: 300, isUnlocked: false },
       { id: 'premium', name: 'プレミアム会話', price: 500, isUnlocked: false },

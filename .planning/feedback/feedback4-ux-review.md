@@ -1,3 +1,4 @@
+<!-- STATUS: DONE -->
 # Feedback 4: UX/UI Review - 2026-03-12
 
 ## Source

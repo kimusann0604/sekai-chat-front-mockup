@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import AuthModal from '@/components/AuthModal';
+import AuthForm from '@/components/AuthForm';
 
 /* ------------------------------------------------------------------ */
 /* Mini bar chart component (inline SVG, no charting library needed)   */
@@ -153,20 +154,13 @@ function KpiCard({
 /* ------------------------------------------------------------------ */
 export default function CreatorDashboard() {
   const { locale, toggleLocale, t } = useI18n();
-  const { isLoggedIn } = useAuth();
+  const router = useRouter();
+  const { isLoggedIn, login } = useAuth();
   const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'public' | 'limited-public' | 'draft'>('all');
   const [sortBy, setSortBy] = useState<'name' | 'revenue' | 'impressions' | 'conversations'>('revenue');
-  const [showAuthModal, setShowAuthModal] = useState(false);
-
-  // Show auth modal when user is not logged in
-  useEffect(() => {
-    if (!isLoggedIn) {
-      setShowAuthModal(true);
-    }
-  }, [isLoggedIn]);
 
   useEffect(() => {
     const load = async () => {
@@ -223,7 +217,29 @@ export default function CreatorDashboard() {
   }, [characters, search, statusFilter, sortBy]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 relative">
+      {/* Login/signup overlay for unauthenticated users */}
+      {!isLoggedIn && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 backdrop-blur-sm overflow-y-auto py-8">
+          <div className="relative bg-white rounded-2xl shadow-xl p-8 mx-4 max-w-md w-full">
+            <button
+              onClick={() => router.push('/')}
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors rounded-full hover:bg-gray-100"
+              aria-label="Close"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <h2 className="text-xl font-bold text-center mb-2">
+              <span className="gradient-text">Sekai Chat</span>
+            </h2>
+            <p className="text-sm text-gray-500 text-center mb-6">{t('creator.loginDescription')}</p>
+            <AuthForm t={t} onLogin={login} redirectTo="" />
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
@@ -245,7 +261,7 @@ export default function CreatorDashboard() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 py-8">
+      <main className={`max-w-7xl mx-auto px-4 py-8 ${!isLoggedIn ? 'blur-md pointer-events-none select-none' : ''}`}>
         {loading ? (
           /* Loading spinner */
           <div className="flex justify-center py-16">
@@ -436,12 +452,6 @@ export default function CreatorDashboard() {
         )}
       </main>
 
-      {/* Auth modal for unauthenticated users */}
-      <AuthModal
-        isOpen={showAuthModal && !isLoggedIn}
-        onClose={() => setShowAuthModal(false)}
-        onLoginSuccess={() => setShowAuthModal(false)}
-      />
     </div>
   );
 }

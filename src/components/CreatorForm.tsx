@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from 'react';
 import { Character } from '@/lib/api';
 import { Locale } from '@/lib/i18n';
+import ThumbnailEditor from './ThumbnailEditor';
 
 interface CreatorFormProps {
   initialData?: Character;
@@ -59,6 +60,9 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
   // Pricing state
   const [priceType, setPriceType] = useState<'free' | 'paid'>(initialData?.priceType || 'free');
   const [price, setPrice] = useState<number>(initialData?.price || 0);
+
+  // Thumbnail editor state
+  const [showThumbnailEditor, setShowThumbnailEditor] = useState(false);
 
   // Validation state
   const [tagsError, setTagsError] = useState(false);
@@ -595,6 +599,18 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
           >
             {t('creator.upload.thumbnailUpload')}
           </button>
+
+          {/* Edit thumbnail button */}
+          <button
+            type="button"
+            onClick={() => setShowThumbnailEditor(true)}
+            className="flex items-center gap-1.5 text-sm text-purple-600 hover:text-purple-700 font-medium transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            {t('creator.upload.thumbnailEdit')}
+          </button>
         </div>
 
         {/* Hidden file input for thumbnail */}
@@ -611,6 +627,18 @@ export default function CreatorForm({ initialData, onSubmit, t, submitLabel, loc
       <button type="submit" className="w-full btn-gradient py-4 text-lg">
         {submitLabel || t('creator.upload.submit')}
       </button>
+
+      {/* Thumbnail Editor Modal */}
+      {showThumbnailEditor && (
+        <ThumbnailEditor
+          availableImages={images}
+          characterName={formData.name}
+          characterTagline={formData.tagline}
+          onSave={(dataUrl) => { setThumbnail(dataUrl); setShowThumbnailEditor(false); }}
+          onClose={() => setShowThumbnailEditor(false)}
+          t={t}
+        />
+      )}
     </form>
   );
 }

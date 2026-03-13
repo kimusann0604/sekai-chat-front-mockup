@@ -136,6 +136,16 @@ Requirements for the Hashimoto v2 feedback milestone.
 - [x] **HASH-07**: お気に入り強調 — お気に入り登録キャラを強調表示。お気に入り一覧からキャラ選択可能
 - [x] **HASH-08**: ショップ導線 — トップページからショップに遷移できる導線を追加（サブスク登録含む、内容は別途検討）
 
+## v1.4 Requirements (Saitou Feedback v2)
+
+Requirements for the Saitou v2 UX review feedback milestone.
+
+### TOP Page UX Enhancements
+
+- [x] **SAITOU-01**: ジャンル分けタブ — TOPページにLATCH式ジャンルタブ(おすすめ/学園/恋愛/クール/ファンタジー)を追加。PC最大10件・SP最大4件表示
+- [x] **SAITOU-02**: 最近のチャットセクション — TOPページに再訪UX向上のための「最近のチャット」セクション追加。キャラアイコン・名前・最終メッセージ・更新時間表示。localStorage永続化
+- [x] **SAITOU-03**: マイページ名称変更 — ナビゲーション・マイページヘッダーの「マイページ」を「プロフィール」に変更（日英対応）
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -258,15 +268,19 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HASH-06 | Phase 11 | Complete |
 | HASH-07 | Phase 11 | Complete |
 | HASH-08 | Phase 11 | Complete |
+| SAITOU-01 | Phase 12 | Complete |
+| SAITOU-02 | Phase 12 | Complete |
+| SAITOU-03 | Phase 12 | Complete |
 
 **Coverage:**
 - v1 requirements: 55 total (all complete)
 - v1.1 requirements: 5 total (all complete)
 - v1.2 requirements: 3 total (all complete)
-- v1.3 requirements: 8 total (4 complete, 4 pending)
-- Mapped to phases: 71
+- v1.3 requirements: 8 total (all complete)
+- v1.4 requirements: 3 total (all complete)
+- Mapped to phases: 74
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-10*
-*Last updated: 2026-03-13 -- v1.3 Hashimoto Feedback v2 requirements added*
+*Last updated: 2026-03-13 -- v1.4 Saitou Feedback v2 requirements added*
