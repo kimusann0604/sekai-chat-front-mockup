@@ -194,9 +194,10 @@ None currently.
 | 6 | Subscription & Payment Flow (SubscriptionContext, shop subscribe, paywall popup) | 2026-03-13 | c0842a6 | [6-subscription-and-payment-flow](./quick/6-subscription-and-payment-flow/) |
 | 7 | Featured Character Carousel on top page with scroll-snap, dots, arrows | 2026-03-13 | 068a78e | [7-featured-character-carousel](./quick/7-featured-character-carousel/) |
 | 8 | Browse Characters avatar row with circular thumbnails and horizontal scroll | 2026-03-13 | 054c800 | [8-top](./quick/8-top/) |
+| 10 | TOP page UX: search radio toggle, expanded genre tabs (5->11), collapsible tag filter | 2026-03-13 | 335ec7b | [10-top-ux](./quick/10-top-ux/) |
 
 ## Session Continuity
 
-Last session: 2026-03-13T12:29:34Z
-Stopped at: Completed quick-8 (Browse Characters avatar row)
+Last session: 2026-03-13T12:56:36Z
+Stopped at: Completed quick-10 (TOP page UX improvements)
 Resume file: None
