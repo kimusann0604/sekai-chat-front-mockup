@@ -541,10 +541,11 @@ const translations = {
     subscription: {
       paywall: {
         title: '会話回数の上限に達しました',
-        description: 'プレミアム以上のプランに登録すると、無制限で会話できます',
-        upgradeButton: 'プランをアップグレード',
-        characterPurchase: 'このキャラを購入',
+        description: 'もっと会話を楽しむにはプランのアップグレードが必要です',
+        upgradeButton: 'プランをアップグレードして続ける',
+        characterPurchase: 'このキャラを購入して続ける',
         orSeparator: 'または',
+        socialProof: 'すでに多くのユーザーが利用中',
       },
     },
     genre: {
@@ -1123,9 +1124,10 @@ const translations = {
       paywall: {
         title: 'Message limit reached',
         description: 'Subscribe to Premium or higher for unlimited conversations',
-        upgradeButton: 'Upgrade Plan',
-        characterPurchase: 'Purchase this character',
+        upgradeButton: 'Upgrade to Premium and continue',
+        characterPurchase: 'Purchase this character and continue',
         orSeparator: 'or',
+        socialProof: 'Already enjoyed by many users',
       },
     },
     genre: {
