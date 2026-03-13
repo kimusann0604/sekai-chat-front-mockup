@@ -103,7 +103,7 @@ Requirements for the Iguchi v2 feedback milestone.
 ### UX Restructuring
 
 - [x] **IGU-01**: LP的なページの削除 — 外部CMS管理のためアプリ内のLP的要素（ヒーロー、マーケティングバナー）を削除
-- [ ] **IGU-02**: 常時表示「キャラを作成」CTAボタン — IG/Twitterの「+」のように全ページで常にアクセス可能なFABボタン
+- [x] **IGU-02**: 常時表示「キャラを作成」CTAボタン — IG/Twitterの「+」のように全ページで常にアクセス可能なFABボタン
 - [ ] **IGU-03**: ダミーアカウントオートフィルログイン — ログインフォームにデモアカウント情報をワンクリックで入力可能にする
 - [ ] **IGU-04**: キャラ詳細ページ廃止 → チャットページ下部に情報統合 — /user/character/[id]を削除し、チャットページ内で全情報を閲覧可能に
 - [ ] **IGU-05**: 収益内訳棒グラフ化 — 分析ページの収益をトータル表示から日別カテゴリ別棒グラフに変更
@@ -215,7 +215,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UX-03 | Phase 8 | Complete |
 | UX-04 | Phase 8 | Complete |
 | IGU-01 | Phase 9 | Complete |
-| IGU-02 | Phase 9 | Pending |
+| IGU-02 | Phase 9 | Complete |
 | IGU-03 | Phase 9 | Pending |
 | IGU-04 | Phase 9 | Pending |
 | IGU-05 | Phase 9 | Pending |

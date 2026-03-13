@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Iguchi Feedback v2
 status: active
-stopped_at: Completed 09-01-PLAN.md
-last_updated: "2026-03-13T04:07:46Z"
-last_activity: 2026-03-13 — Completed 09-01 (Remove LP banner)
+stopped_at: Completed 09-02-PLAN.md
+last_updated: "2026-03-13T04:10:51Z"
+last_activity: 2026-03-13 — Completed 09-02 (Create Character FAB)
 progress:
   total_phases: 9
   completed_phases: 8
   total_plans: 21
-  completed_plans: 17
+  completed_plans: 18
   percent: 0
 ---
 
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 
 ## Current Position
 
-Phase: 09-iguchi-feedback-v2 (Plan 1 of 5)
-Plan: 09-01 complete, next: 09-02
+Phase: 09-iguchi-feedback-v2 (Plan 2 of 5)
+Plan: 09-02 complete, next: 09-03
 Status: Active
-Last activity: 2026-03-13 — Completed 09-01 (Remove LP banner)
+Last activity: 2026-03-13 — Completed 09-02 (Create Character FAB)
 
-Progress: [████████░░] 81%
+Progress: [████████░░] 86%
 
 ## Performance Metrics
 
@@ -51,10 +51,10 @@ Progress: [████████░░] 81%
 | 6. Creator Dashboard | 2 | 5 min | 2.5 min |
 | 7. Creator Upload & Analytics | 2 | 5 min | 2.5 min |
 | 8. UX/UI Refinement | 3 | 10 min | 3.3 min |
-| 9. Iguchi Feedback v2 | 1/5 | 1 min | 1 min |
+| 9. Iguchi Feedback v2 | 2/5 | 2 min | 1 min |
 
 **Recent Trend:**
-- Last 5 plans: 07-02 (2 min), 08-01 (3 min), 08-02 (3 min), 08-03 (4 min), 09-01 (1 min)
+- Last 5 plans: 08-01 (3 min), 08-02 (3 min), 08-03 (4 min), 09-01 (1 min), 09-02 (1 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -128,6 +128,8 @@ Recent decisions affecting current work:
 - [Quick-3]: Preview header hides character name on mobile to save horizontal space
 - [09-01]: Removed LP banner and gradient from top page; browse grid is now first content below GlobalNav
 - [09-01]: Kept landing.banner.title i18n key in i18n.ts -- may be referenced elsewhere, removal is separate cleanup
+- [09-02]: FAB hidden on /user/chat/* pages to avoid blocking chat input; bottom-24 on mobile clears MobileTabBar
+- [09-02]: FAB links to /mypage?tab=characters where creator form is embedded inline in My Characters tab
 
 ### Pending Todos
 
@@ -147,6 +149,6 @@ None currently.
 
 ## Session Continuity
 
-Last session: 2026-03-13T04:07:46Z
-Stopped at: Completed 09-01-PLAN.md (Remove LP banner from top page)
-Resume file: .planning/phases/09-iguchi-feedback-v2/09-01-SUMMARY.md
+Last session: 2026-03-13T04:10:51Z
+Stopped at: Completed 09-02-PLAN.md (Create Character FAB)
+Resume file: .planning/phases/09-iguchi-feedback-v2/09-02-SUMMARY.md
