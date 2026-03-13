@@ -8,31 +8,35 @@ A frontend mockup/prototype for a C2C NSFW webapp where illustrators upload cert
 
 A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform — covering both creator and user experiences end-to-end.
 
+## Current Milestone: v1.1 Iguchi Feedback v2
+
+**Goal:** 井口v2フィードバックに基づくUXリファクタリング — LP削除、常時CTA追加、デモ用オートフィルログイン、キャラ詳細ページ廃止とチャットページ統合
+
+**Target features:**
+- LP的なページの削除（外部CMS管理のためアプリ内不要）
+- 常時表示の「キャラを作成」CTAボタン（IG/Twitterの「+」相当）
+- ダミーアカウント情報によるオートフィルログイン（デモ閲覧用）
+- キャラ詳細ページ廃止 → チャットページ下部に情報統合
+
 ## Requirements
 
 ### Validated
 
-(None yet — ship to validate)
+**v1.0 (shipped):**
+- [x] Responsive layouts, real character images, age gate
+- [x] Character browse grid with social signals, tags, filtering
+- [x] Center-aligned novel game chat layout with voice-style text
+- [x] Creator dashboard with KPI, publish status, upload flow
+- [x] MyPage integration with creator tools
+- [x] Mock auth with login guard
 
 ### Active
 
-**Landing Page (Feedback 2 & 3):**
-- [ ] User→Creator nav order, C2C marketplace hero messaging, shop nav, social proof numbers
-- [ ] Login/account creation screen, user-focused entry (creators via MyPage)
-
-**User Flow:**
-- [ ] Character browse grid with creator name, attribute tags, play/view counts, likes, comments, custom thumbnails
-- [ ] Character profile detail, pricing tiers, payment gate mock
-- [ ] Center-aligned chat layout (novel game style): character centerpiece, input below, voice-style text, toggleable log
-- [ ] Chat social features: profile modal, favorites, shop link, like/comment
-
-**Creator Flow:**
-- [ ] Dashboard: KPI summary at top, per-character graphs, publish status (draft/public/limited), sort/filter, test→edit order
-- [ ] Upload: image-first layout, multi-image grid, guideline consent, required tags, pricing
-- [ ] Per-character analytics with graphs and earnings breakdown
-
-**Foundation:**
-- [ ] Dark theme, responsive layouts, real character images/video, age gate
+**v1.1 Iguchi Feedback v2:**
+- [ ] LP削除 — 外部CMS管理のためアプリ内のLP的要素を削除
+- [ ] 常時表示「キャラを作成」CTAボタン — 全ページで常にアクセス可能
+- [ ] ダミーアカウントオートフィルログイン — デモで誰でもログイン後を確認可能
+- [ ] キャラ詳細ページ廃止 → チャットページ下部に情報統合
 
 ### Out of Scope
 
@@ -72,4 +76,4 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 | Click-through payment mock | Shows payment UI, user clicks pay and proceeds to chat | — Pending |
 
 ---
-*Last updated: 2026-03-10 after v1 revision (3 stakeholder feedbacks integrated)*
+*Last updated: 2026-03-13 after v1.1 milestone start (Iguchi v2 feedback)*
