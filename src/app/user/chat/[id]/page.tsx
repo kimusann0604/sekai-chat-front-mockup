@@ -107,15 +107,13 @@ export default function ChatPage() {
   }, [character, id, subscription.isPremiumOrAbove, isCharacterPurchased, hasAnyTierUnlocked]);
 
   const handleMessageLimitReached = () => {
-    const currentCount = parseInt(localStorage.getItem(`chatCount_${id}`) || '0', 10);
-    const newCount = currentCount + 1;
-    localStorage.setItem(`chatCount_${id}`, String(newCount));
-    if (newCount >= 3) {
-      if (character?.priceType === 'paid' && character?.unlockTiers && character.unlockTiers.length > 0) {
-        setShowUnlockPopup(true);
-      } else {
-        setShowPaywall(true);
-      }
+    // ChatInterface calls this once when AI reply count reaches 3
+    // Mark as reached in localStorage for returning-user check
+    localStorage.setItem(`chatCount_${id}`, '3');
+    if (character?.priceType === 'paid' && character?.unlockTiers && character.unlockTiers.length > 0) {
+      setShowUnlockPopup(true);
+    } else {
+      setShowPaywall(true);
     }
   };
 
@@ -492,58 +490,68 @@ export default function ChatPage() {
         </div>
       </div>
 
-      {/* Paywall popup for message limit */}
+      {/* Paywall overlay - blurred background with character avatar */}
       {showPaywall && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
-          <div className="bg-white rounded-2xl max-w-sm w-full mx-4 overflow-hidden shadow-2xl">
-            {/* Character image banner */}
-            <div className="relative aspect-[16/9] overflow-hidden">
+        <div className="fixed inset-0 z-50 flex flex-col">
+          {/* Blurred backdrop over entire screen */}
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-md" />
+
+          {/* Centered content */}
+          <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6">
+            {/* Character avatar */}
+            <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl mb-5">
               <img
                 src={character.imageUrl}
                 alt={character.name}
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             </div>
 
-            {/* Content */}
-            <div className="p-6">
-              <p className="font-bold text-gray-900 mb-1">{character.name}</p>
-              <h2 className="text-lg font-bold text-gray-900 mb-2">{t('subscription.paywall.title')}</h2>
-              <p className="text-sm text-gray-500 mb-5">{t('subscription.paywall.description')}</p>
+            {/* Character name */}
+            <p className="text-white/90 text-sm font-medium mb-2">{character.name}</p>
 
-              {/* Primary CTA: Upgrade Plan */}
-              <button
-                onClick={() => router.push('/shop')}
-                className="w-full py-3 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold rounded-xl transition-all mb-4"
-              >
-                {t('subscription.paywall.upgradeButton')}
-              </button>
-
-              {/* Secondary CTA: Purchase character (only for paid characters) */}
-              {character.priceType === 'paid' && character.price != null && (
-                <>
-                  {/* Separator */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex-1 h-px bg-gray-200" />
-                    <span className="text-xs text-gray-400">{t('subscription.paywall.orSeparator')}</span>
-                    <div className="flex-1 h-px bg-gray-200" />
-                  </div>
-
-                  <button
-                    onClick={() => {
-                      if (character) addCharacterPurchaseRecord(character);
-                      handleSimpleUnlock();
-                      setShowPaywall(false);
-                    }}
-                    className="w-full py-3 border-2 border-gray-200 hover:border-teal-300 text-gray-700 font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
-                  >
-                    {t('subscription.paywall.characterPurchase')}
-                    <span className="text-teal-600">&yen;{character.price.toLocaleString()}</span>
-                  </button>
-                </>
-              )}
+            {/* Message box */}
+            <div className="bg-white/10 border border-white/20 rounded-2xl px-6 py-4 max-w-xs text-center mb-6">
+              <p className="text-white text-sm leading-relaxed">
+                {t('subscription.paywall.description')}
+              </p>
             </div>
+
+            {/* Primary CTA */}
+            <button
+              onClick={() => router.push('/shop')}
+              className="w-full max-w-xs py-4 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-500 hover:to-yellow-500 text-gray-900 font-bold rounded-2xl transition-all shadow-lg text-base"
+            >
+              {t('subscription.paywall.upgradeButton')}
+            </button>
+
+            {/* Secondary CTA: Purchase character (only for paid characters) */}
+            {character.priceType === 'paid' && character.price != null && (
+              <>
+                <div className="flex items-center gap-3 my-4 w-full max-w-xs">
+                  <div className="flex-1 h-px bg-white/20" />
+                  <span className="text-xs text-white/50">{t('subscription.paywall.orSeparator')}</span>
+                  <div className="flex-1 h-px bg-white/20" />
+                </div>
+
+                <button
+                  onClick={() => {
+                    if (character) addCharacterPurchaseRecord(character);
+                    handleSimpleUnlock();
+                    setShowPaywall(false);
+                  }}
+                  className="w-full max-w-xs py-3 border-2 border-white/30 hover:border-white/50 text-white font-semibold rounded-2xl transition-all flex items-center justify-center gap-2"
+                >
+                  {t('subscription.paywall.characterPurchase')}
+                  <span className="text-amber-300">&yen;{character.price.toLocaleString()}</span>
+                </button>
+              </>
+            )}
+
+            {/* Social proof */}
+            <p className="text-white/40 text-xs mt-6">
+              {t('subscription.paywall.socialProof')}
+            </p>
           </div>
         </div>
       )}
