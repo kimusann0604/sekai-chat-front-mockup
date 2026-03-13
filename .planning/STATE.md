@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 Phase: 11-hashimoto-feedback-v2 (Plan 3 of 3)
 Plan: 11-03 complete — Card Dual-Link & In-Chat Payment Popup
 Status: Complete
-Last activity: 2026-03-13 — Completed 11-03 (Card Dual-Link & In-Chat Payment Popup)
+Last activity: 2026-03-13 - Completed quick task 5: Shop Page — サブスク登録 & キャラ愛課金
 
 Progress: [██████████] 100%
 
@@ -177,7 +177,7 @@ None currently.
 | 1 | Hashimoto feedback fixes: thumbnail upload UI, functional comments, delete button moved to edit page | 2026-03-12 | 3a3cac8 | [1-implement-3-remaining-hashimoto-feedback](./quick/1-implement-3-remaining-hashimoto-feedback/) |
 | 2 | PDF upload UI in CreatorForm with file picker, validation, and bilingual i18n | 2026-03-12 | 9082563 | [2-mypage-pdf](./quick/2-mypage-pdf/) |
 | 3 | Responsive MyPage tabs, home/browse spacing, character detail, preview header, LanguageSwitcher, CreatorForm | 2026-03-12 | 1bbb058 | [3-responsive-remaining-mypage-tabs-visual-](./quick/3-responsive-remaining-mypage-tabs-visual-/) |
-| 5 | Verified shop page: subscriptions (3 tiers), gifts (4 items), fan ranks (5 levels), i18n (ja+en), navigation, build | 2026-03-13 | (verify-only) | [5-shop-page](./quick/5-shop-page/) |
+| 5 | Shop Page — サブスク登録 & キャラ愛課金 | 2026-03-13 | c556704 | [5-shop-page](./quick/5-shop-page/) |
 
 ## Session Continuity
 
