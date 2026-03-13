@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
+import Link from 'next/link';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
 import CharacterCard from '@/components/CharacterCard';
@@ -8,6 +9,25 @@ import FeaturedCarousel from '@/components/FeaturedCarousel';
 
 type SortBy = 'popular' | 'likes' | 'newest';
 type PriceFilter = 'all' | 'free' | 'paid';
+
+interface RecentChat {
+  characterId: number;
+  characterName: string;
+  characterImage: string;
+  lastMessage: string;
+  timestamp: number;
+}
+
+function formatTimeAgo(timestamp: number, locale: string): string {
+  const diff = Date.now() - timestamp;
+  const minutes = Math.floor(diff / 60000);
+  if (minutes < 1) return locale === 'ja' ? 'たった今' : 'Just now';
+  if (minutes < 60) return locale === 'ja' ? `${minutes}分前` : `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return locale === 'ja' ? `${hours}時間前` : `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  return locale === 'ja' ? `${days}日前` : `${days}d ago`;
+}
 
 const GENRE_TABS = [
   { key: 'all', labelKey: 'genre.all', tags: [] as string[] },
@@ -34,6 +54,9 @@ export default function HomePage() {
   // Responsive detection for display limit
   const [isMobile, setIsMobile] = useState(false);
 
+  // Recent chats state
+  const [recentChats, setRecentChats] = useState<RecentChat[]>([]);
+
   useEffect(() => {
     const load = async () => {
       const data = await api.getCharacters();
@@ -50,6 +73,29 @@ export default function HomePage() {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  // Load recent chats from localStorage (or seed mock data)
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('sekai_recent_chats');
+      if (stored) {
+        const parsed: RecentChat[] = JSON.parse(stored);
+        setRecentChats(parsed.sort((a, b) => b.timestamp - a.timestamp).slice(0, 5));
+      } else if (characters.length > 0) {
+        const mockRecent: RecentChat[] = characters.slice(0, 3).map((c, i) => ({
+          characterId: c.id,
+          characterName: c.name,
+          characterImage: c.thumbnailUrl || c.imageUrl,
+          lastMessage: c.tagline || 'こんにちは！',
+          timestamp: Date.now() - (i * 3600000),
+        }));
+        localStorage.setItem('sekai_recent_chats', JSON.stringify(mockRecent));
+        setRecentChats(mockRecent);
+      }
+    } catch {
+      // ignore parse errors
+    }
+  }, [characters]);
 
   const displayLimit = isMobile ? 4 : 10;
 
@@ -159,6 +205,35 @@ export default function HomePage() {
             t={t}
             locale={locale}
           />
+        </div>
+      )}
+
+      {/* Recent Chats Section */}
+      {recentChats.length > 0 && (
+        <div className="max-w-7xl mx-auto px-4 mb-6">
+          <h2 className="text-sm font-semibold text-gray-700 mb-3">{t('recentChats.title')}</h2>
+          <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-1">
+            {recentChats.map((chat) => (
+              <Link
+                key={chat.characterId}
+                href={`/user/chat/${chat.characterId}`}
+                className="flex-shrink-0 w-64 bg-white rounded-xl border border-gray-100 p-3 hover:shadow-md transition-shadow flex items-center gap-3"
+              >
+                <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                  <img
+                    src={chat.characterImage}
+                    alt={chat.characterName}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-gray-900 truncate">{chat.characterName}</p>
+                  <p className="text-xs text-gray-500 truncate">{chat.lastMessage}</p>
+                  <p className="text-xs text-gray-400 mt-0.5">{formatTimeAgo(chat.timestamp, locale)}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       )}
 
