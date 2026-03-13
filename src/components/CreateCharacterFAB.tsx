@@ -15,7 +15,7 @@ export default function CreateCharacterFAB() {
 
   return (
     <Link
-      href="/mypage?tab=characters"
+      href="/creator/upload"
       aria-label={t('fab.createCharacter')}
       title={t('fab.createCharacter')}
       className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50 flex items-center justify-center w-14 h-14 bg-gradient-to-r from-teal-500 to-pink-500 text-white rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"

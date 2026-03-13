@@ -16,6 +16,16 @@ const tabs = [
     ),
   },
   {
+    key: 'creator',
+    href: '/creator',
+    labelKey: 'nav.creatorStudio',
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+      </svg>
+    ),
+  },
+  {
     key: 'mypage',
     href: '/mypage',
     labelKey: 'nav.mypage',
@@ -33,7 +43,8 @@ export default function MobileTabBar() {
 
   const isActive = (href: string, key: string) => {
     if (href === '/') return pathname === '/';
-    if (key === 'mypage') return pathname.startsWith('/mypage') || pathname.startsWith('/creator');
+    if (key === 'creator') return pathname.startsWith('/creator');
+    if (key === 'mypage') return pathname.startsWith('/mypage');
     return pathname.startsWith(href);
   };
 
