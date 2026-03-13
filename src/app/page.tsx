@@ -9,6 +9,7 @@ import FeaturedCarousel from '@/components/FeaturedCarousel';
 
 type SortBy = 'popular' | 'likes' | 'newest';
 type PriceFilter = 'all' | 'free' | 'paid';
+type SearchMode = 'name' | 'tag';
 
 interface RecentChat {
   characterId: number;
@@ -35,6 +36,12 @@ const GENRE_TABS = [
   { key: 'romance', labelKey: 'genre.romance', tags: ['恋愛', '照れ屋', '甘え', '純情', '健気'] },
   { key: 'cool', labelKey: 'genre.cool', tags: ['クール', '知的', 'お姉さん', 'ツンデレ'] },
   { key: 'fantasy', labelKey: 'genre.fantasy', tags: ['ファンタジー', '小悪魔', 'メランコリー', '文学', '癒し'] },
+  { key: 'idol', labelKey: 'genre.idol', tags: ['アイドル', '学園'] },
+  { key: 'tsundere', labelKey: 'genre.tsundere', tags: ['ツンデレ', '熱血', '格闘'] },
+  { key: 'healing', labelKey: 'genre.healing', tags: ['癒し', '健気', '純情', '照れ屋'] },
+  { key: 'devilish', labelKey: 'genre.devilish', tags: ['小悪魔', 'いたずら', 'ギャップ'] },
+  { key: 'action', labelKey: 'genre.action', tags: ['格闘', '熱血'] },
+  { key: 'mature', labelKey: 'genre.mature', tags: ['お姉さん', '知的', 'クール'] },
 ];
 
 export default function HomePage() {
@@ -48,8 +55,15 @@ export default function HomePage() {
   const [priceFilter, setPriceFilter] = useState<PriceFilter>('all');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
+  // Search mode state
+  const [searchMode, setSearchMode] = useState<SearchMode>('name');
+
   // Genre tab state
   const [activeGenre, setActiveGenre] = useState<string>('all');
+  const [genreExpanded, setGenreExpanded] = useState(false);
+
+  // Tag section visibility
+  const [tagsVisible, setTagsVisible] = useState(false);
 
   // Responsive detection for display limit
   const [isMobile, setIsMobile] = useState(false);
@@ -118,12 +132,18 @@ export default function HomePage() {
     // Text search filter (before other filters for FANZA-style "search then narrow down")
     if (searchQuery.trim()) {
       const q = searchQuery.trim().toLowerCase();
-      result = result.filter((c) =>
-        c.name.toLowerCase().includes(q) ||
-        (c.tagline?.toLowerCase().includes(q)) ||
-        (c.creatorName?.toLowerCase().includes(q)) ||
-        (c.tags?.some(tag => tag.toLowerCase().includes(q)))
-      );
+      if (searchMode === 'name') {
+        result = result.filter((c) =>
+          c.name.toLowerCase().includes(q) ||
+          (c.tagline?.toLowerCase().includes(q)) ||
+          (c.creatorName?.toLowerCase().includes(q))
+        );
+      } else {
+        // tag mode: match against tags only
+        result = result.filter((c) =>
+          c.tags?.some(tag => tag.toLowerCase().includes(q))
+        );
+      }
     }
 
     // Price filter
@@ -153,7 +173,7 @@ export default function HomePage() {
     }
 
     return result;
-  }, [characters, searchQuery, priceFilter, selectedTags, sortBy]);
+  }, [characters, searchQuery, searchMode, priceFilter, selectedTags, sortBy]);
 
   // Genre-filtered characters (OR logic -- any matching tag counts)
   const genreFilteredCharacters = useMemo(() => {
@@ -174,36 +194,6 @@ export default function HomePage() {
   const featuredCharacters = useMemo(() => {
     return [...characters]
       .sort((a, b) => (b.viewCount ?? 0) - (a.viewCount ?? 0))
-      .slice(0, 5);
-  }, [characters]);
-
-  // Creator ranking: aggregate stats per creator
-  const rankedCreators = useMemo(() => {
-    const creatorMap = new Map<string, { name: string; verified: boolean; totalViews: number; totalLikes: number; characterCount: number; topCharImage: string }>();
-    characters.forEach((c) => {
-      const name = c.creatorName || '';
-      if (!name) return;
-      const existing = creatorMap.get(name);
-      if (existing) {
-        existing.totalViews += c.viewCount ?? 0;
-        existing.totalLikes += c.likeCount ?? 0;
-        existing.characterCount += 1;
-        if ((c.viewCount ?? 0) > existing.totalViews - (c.viewCount ?? 0)) {
-          existing.topCharImage = c.thumbnailUrl || c.imageUrl;
-        }
-      } else {
-        creatorMap.set(name, {
-          name,
-          verified: c.isVerifiedCreator ?? false,
-          totalViews: c.viewCount ?? 0,
-          totalLikes: c.likeCount ?? 0,
-          characterCount: 1,
-          topCharImage: c.thumbnailUrl || c.imageUrl,
-        });
-      }
-    });
-    return Array.from(creatorMap.values())
-      .sort((a, b) => b.totalViews - a.totalViews)
       .slice(0, 5);
   }, [characters]);
 
@@ -239,49 +229,6 @@ export default function HomePage() {
             locale={locale}
             showRanking
           />
-        </div>
-      )}
-
-      {/* Browse Characters Section */}
-      {!loading && characters.length > 0 && (
-        <div className="max-w-7xl mx-auto px-4 mb-6">
-          <div className="bg-gray-900 rounded-xl py-5 px-4">
-            <h2 className="text-white font-bold text-base">{t('browseCharacters.title')}</h2>
-            <p className="text-gray-400 text-sm mb-3">{t('browseCharacters.subtitle')}</p>
-            <div className="relative">
-              <div
-                ref={browseScrollRef}
-                className="flex gap-4 overflow-x-auto scrollbar-hide pb-2"
-              >
-                {characters.map((character) => (
-                  <Link
-                    key={character.id}
-                    href={`/user/chat/${character.id}`}
-                    className="flex-shrink-0 flex flex-col items-center gap-1.5 w-16"
-                  >
-                    <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-gray-700">
-                      <img
-                        src={character.thumbnailUrl || character.imageUrl}
-                        alt={character.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <span className="text-white text-xs text-center truncate w-full">{character.name}</span>
-                  </Link>
-                ))}
-              </div>
-              <button
-                onClick={() => {
-                  browseScrollRef.current?.scrollBy({ left: 200, behavior: 'smooth' });
-                }}
-                className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 shadow-lg flex items-center justify-center"
-              >
-                <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
         </div>
       )}
 
@@ -322,67 +269,43 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Featured Creators Ranking */}
-      {!loading && rankedCreators.length > 0 && (
+      {/* Browse Characters Section (white) */}
+      {!loading && characters.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 mb-6">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-gray-700">{t('creators.rankingTitle')}</h2>
-            <Link href="/creator" className="text-xs text-teal-600 hover:text-teal-700 font-medium flex items-center gap-1">
-              {t('creators.seeMore')}
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <h2 className="text-sm font-semibold text-gray-700">{t('browseCharacters.title')}</h2>
+          <p className="text-xs text-gray-500 mb-3">{t('browseCharacters.subtitle')}</p>
+          <div className="relative">
+            <div
+              ref={browseScrollRef}
+              className="flex gap-4 overflow-x-auto scrollbar-hide pb-2"
+            >
+              {characters.map((character) => (
+                <Link
+                  key={character.id}
+                  href={`/user/chat/${character.id}`}
+                  className="flex-shrink-0 flex flex-col items-center gap-1.5 w-24"
+                >
+                  <div className="relative w-[88px] h-[88px] rounded-full overflow-hidden border-2 border-gray-200">
+                    <img
+                      src={character.thumbnailUrl || character.imageUrl}
+                      alt={character.name}
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  </div>
+                  <span className="text-gray-900 text-xs text-center truncate w-full">{character.name}</span>
+                </Link>
+              ))}
+            </div>
+            <button
+              onClick={() => {
+                browseScrollRef.current?.scrollBy({ left: 200, behavior: 'smooth' });
+              }}
+              className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 shadow-lg flex items-center justify-center"
+            >
+              <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
-            </Link>
-          </div>
-          <div className="space-y-2">
-            {rankedCreators.map((creator, idx) => (
-              <div
-                key={creator.name}
-                className="flex items-center gap-3 bg-white rounded-xl border border-gray-100 p-3 hover:shadow-md transition-shadow"
-              >
-                {/* Rank number */}
-                <span className={`w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-full text-sm font-black ${
-                  idx === 0 ? 'bg-gradient-to-br from-yellow-400 to-amber-500 text-white' :
-                  idx === 1 ? 'bg-gradient-to-br from-gray-300 to-gray-400 text-white' :
-                  idx === 2 ? 'bg-gradient-to-br from-amber-600 to-amber-700 text-white' :
-                  'bg-gray-100 text-gray-500'
-                }`}>
-                  {idx + 1}
-                </span>
-
-                {/* Creator avatar (top character image) */}
-                <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
-                  <img
-                    src={creator.topCharImage}
-                    alt={creator.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Creator info */}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1">
-                    <p className="text-sm font-semibold text-gray-900 truncate">{creator.name}</p>
-                    {creator.verified && (
-                      <svg className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 15l-4-4 1.41-1.41L11 13.17l5.59-5.59L18 9l-7 7z" />
-                      </svg>
-                    )}
-                  </div>
-                  <p className="text-xs text-gray-500">
-                    {creator.characterCount}{t('creators.characterUnit')} · {locale === 'ja' ? `${(creator.totalViews / 10000).toFixed(1)}万再生` : `${(creator.totalViews / 1000).toFixed(1)}K views`}
-                  </p>
-                </div>
-
-                {/* Like count */}
-                <div className="flex items-center gap-1 text-xs text-gray-400 flex-shrink-0">
-                  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                  </svg>
-                  <span>{locale === 'ja' ? (creator.totalLikes >= 10000 ? `${(creator.totalLikes / 10000).toFixed(1)}万` : creator.totalLikes.toLocaleString()) : (creator.totalLikes >= 1000 ? `${(creator.totalLikes / 1000).toFixed(1)}K` : String(creator.totalLikes))}</span>
-                </div>
-              </div>
-            ))}
+            </button>
           </div>
         </div>
       )}
@@ -391,8 +314,8 @@ export default function HomePage() {
       {!loading && (
         <div className="max-w-7xl mx-auto px-4 mb-4">
           <h2 className="text-sm font-semibold text-gray-700 mb-2">{t('genre.sectionTitle')}</h2>
-          <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
-            {GENRE_TABS.map((tab) => (
+          <div className="flex flex-wrap gap-2 pb-1">
+            {(genreExpanded ? GENRE_TABS : GENRE_TABS.slice(0, 5)).map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveGenre(tab.key)}
@@ -405,6 +328,21 @@ export default function HomePage() {
                 {t(tab.labelKey)}
               </button>
             ))}
+            {/* Expand/collapse toggle */}
+            <button
+              onClick={() => setGenreExpanded(!genreExpanded)}
+              className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium border border-gray-200 text-gray-500 hover:bg-gray-100 transition-colors flex items-center gap-1"
+            >
+              {genreExpanded ? t('genre.showLess') : t('genre.showMore')}
+              <svg
+                className={`w-3 h-3 transition-transform ${genreExpanded ? 'rotate-180' : ''}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
           </div>
         </div>
       )}
@@ -444,7 +382,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t('browse.searchPlaceholder')}
+              placeholder={searchMode === 'name' ? t('browse.searchPlaceholder') : t('browse.searchTagPlaceholder')}
               className="w-full rounded-lg border border-gray-200 py-2.5 px-4 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent"
             />
             {/* Clear button */}
@@ -458,6 +396,29 @@ export default function HomePage() {
                 </svg>
               </button>
             )}
+          </div>
+          {/* Search mode radio */}
+          <div className="flex items-center gap-4 mt-2">
+            <label className="flex items-center gap-1.5 cursor-pointer">
+              <input
+                type="radio"
+                name="searchMode"
+                checked={searchMode === 'name'}
+                onChange={() => setSearchMode('name')}
+                className="w-3.5 h-3.5 text-teal-500 accent-teal-500"
+              />
+              <span className="text-xs text-gray-600">{t('browse.searchByName')}</span>
+            </label>
+            <label className="flex items-center gap-1.5 cursor-pointer">
+              <input
+                type="radio"
+                name="searchMode"
+                checked={searchMode === 'tag'}
+                onChange={() => setSearchMode('tag')}
+                className="w-3.5 h-3.5 text-teal-500 accent-teal-500"
+              />
+              <span className="text-xs text-gray-600">{t('browse.searchByTag')}</span>
+            </label>
           </div>
         </div>
 
@@ -508,23 +469,50 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* Tag filter chips */}
+            {/* Tag filter toggle + collapsible chips */}
             {allTags.length > 0 && (
-              <div className="flex gap-2 overflow-x-auto md:flex-wrap w-full md:w-auto scrollbar-hide">
-                {allTags.map((tag) => (
-                  <button
-                    key={tag}
-                    onClick={() => handleTagToggle(tag)}
-                    className={`rounded-full px-3 py-1 text-xs border cursor-pointer whitespace-nowrap transition-colors ${
-                      selectedTags.includes(tag)
-                        ? 'border-teal-500 bg-teal-50 text-teal-700'
-                        : 'border-gray-200 text-gray-500 hover:border-teal-400'
-                    }`}
+              <>
+                <button
+                  onClick={() => setTagsVisible(!tagsVisible)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors flex items-center gap-1 ${
+                    tagsVisible || selectedTags.length > 0
+                      ? 'bg-teal-50 text-teal-700 border border-teal-200'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  {tagsVisible ? t('browse.hideTags') : t('browse.showTags')}
+                  {selectedTags.length > 0 && (
+                    <span className="bg-teal-500 text-white rounded-full w-4 h-4 text-[10px] flex items-center justify-center">
+                      {selectedTags.length}
+                    </span>
+                  )}
+                  <svg
+                    className={`w-3 h-3 transition-transform ${tagsVisible ? 'rotate-180' : ''}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
-                    {tag}
-                  </button>
-                ))}
-              </div>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {tagsVisible && (
+                  <div className="flex gap-2 overflow-x-auto md:flex-wrap w-full md:w-auto scrollbar-hide">
+                    {allTags.map((tag) => (
+                      <button
+                        key={tag}
+                        onClick={() => handleTagToggle(tag)}
+                        className={`rounded-full px-3 py-1 text-xs border cursor-pointer whitespace-nowrap transition-colors ${
+                          selectedTags.includes(tag)
+                            ? 'border-teal-500 bg-teal-50 text-teal-700'
+                            : 'border-gray-200 text-gray-500 hover:border-teal-400'
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
 
             {/* Clear filters button */}
