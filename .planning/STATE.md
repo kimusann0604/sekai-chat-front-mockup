@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 Phase: 11-hashimoto-feedback-v2 (Plan 3 of 3)
 Plan: 11-03 complete — Card Dual-Link & In-Chat Payment Popup
 Status: Complete
-Last activity: 2026-03-13 - Completed quick task 6: Subscription & Payment Flow
+Last activity: 2026-03-13 - Completed quick task 7: Featured Character Carousel
 
 Progress: [██████████] 100%
 
@@ -183,9 +183,10 @@ None currently.
 | 3 | Responsive MyPage tabs, home/browse spacing, character detail, preview header, LanguageSwitcher, CreatorForm | 2026-03-12 | 1bbb058 | [3-responsive-remaining-mypage-tabs-visual-](./quick/3-responsive-remaining-mypage-tabs-visual-/) |
 | 5 | Shop Page — サブスク登録 & キャラ愛課金 | 2026-03-13 | c556704 | [5-shop-page](./quick/5-shop-page/) |
 | 6 | Subscription & Payment Flow (SubscriptionContext, shop subscribe, paywall popup) | 2026-03-13 | c0842a6 | [6-subscription-and-payment-flow](./quick/6-subscription-and-payment-flow/) |
+| 7 | Featured Character Carousel on top page with scroll-snap, dots, arrows | 2026-03-13 | 068a78e | [7-featured-character-carousel](./quick/7-featured-character-carousel/) |
 
 ## Session Continuity
 
-Last session: 2026-03-13T08:35:00Z
-Stopped at: Completed quick-6 (Subscription & Payment Flow)
+Last session: 2026-03-13T08:47:00Z
+Stopped at: Completed quick-7 (Featured Character Carousel)
 Resume file: None
