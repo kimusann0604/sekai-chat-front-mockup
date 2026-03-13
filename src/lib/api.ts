@@ -24,6 +24,14 @@ export interface Character {
   commentPreview?: string;
   thumbnailUrl?: string;
   pdfUrls?: string[];
+  // User status fields
+  isPlayed?: boolean;
+  isUpdated?: boolean;
+  isFavorited?: boolean;
+  // Character info page fields
+  description?: string;
+  externalLinks?: { label: string; url: string }[];
+  unlockTiers?: { id: string; name: string; price: number; isUnlocked: boolean }[];
   // Creator dashboard fields
   publishStatus?: 'draft' | 'public' | 'limited-public';
   impressionHistory?: number[];   // Last 7 days of impressions
@@ -61,6 +69,18 @@ const initialCharacters: Character[] = [
     likeCount: 3200,
     commentCount: 89,
     commentPreview: 'セイラちゃん最高♡ 毎日会いに来てる',
+    isPlayed: true,
+    isUpdated: true,
+    isFavorited: true,
+    description: 'セイラの詳しいプロフィールや設定資料はこちら。\n\n学園アイドルとして活動する蒼井セイラの世界観をお楽しみください。',
+    externalLinks: [
+      { label: 'クリエイターTwitter', url: 'https://twitter.com/example' },
+      { label: '関連キャラ: セイラ - Smile', url: '/user/character/2' },
+    ],
+    unlockTiers: [
+      { id: 'basic', name: 'ベーシック会話', price: 300, isUnlocked: false },
+      { id: 'premium', name: 'プレミアム会話', price: 500, isUnlocked: false },
+    ],
     publishStatus: 'public',
     impressionHistory: [320, 280, 410, 350, 490, 380, 420],
     conversationHistory: [45, 52, 38, 67, 55, 72, 61],
@@ -89,6 +109,11 @@ const initialCharacters: Character[] = [
     likeCount: 2100,
     commentCount: 45,
     commentPreview: 'ギャップがたまらない...',
+    isPlayed: true,
+    unlockTiers: [
+      { id: 'basic', name: 'ベーシック会話', price: 300, isUnlocked: false },
+      { id: 'premium', name: 'プレミアム会話', price: 500, isUnlocked: false },
+    ],
     publishStatus: 'public',
     impressionHistory: [180, 220, 190, 250, 210, 270, 230],
     conversationHistory: [22, 31, 18, 35, 28, 42, 33],
@@ -144,6 +169,10 @@ const initialCharacters: Character[] = [
     likeCount: 980,
     commentCount: 18,
     commentPreview: '雰囲気が最高に好き',
+    unlockTiers: [
+      { id: 'basic', name: 'ベーシック会話', price: 300, isUnlocked: false },
+      { id: 'premium', name: 'プレミアム会話', price: 500, isUnlocked: false },
+    ],
     publishStatus: 'limited-public',
     impressionHistory: [60, 85, 70, 95, 80, 110, 90],
     conversationHistory: [8, 14, 10, 18, 12, 20, 15],
@@ -171,6 +200,7 @@ const initialCharacters: Character[] = [
     likeCount: 4100,
     commentCount: 67,
     commentPreview: '守りたくなる可愛さ！',
+    isFavorited: true,
     publishStatus: 'public',
     impressionHistory: [200, 250, 230, 310, 280, 350, 300],
     conversationHistory: [30, 38, 25, 45, 35, 52, 40],
@@ -199,6 +229,10 @@ const initialCharacters: Character[] = [
     likeCount: 2800,
     commentCount: 53,
     commentPreview: '小悪魔感がたまらん...',
+    unlockTiers: [
+      { id: 'basic', name: 'ベーシック会話', price: 300, isUnlocked: false },
+      { id: 'premium', name: 'プレミアム会話', price: 500, isUnlocked: false },
+    ],
     publishStatus: 'public',
     impressionHistory: [150, 190, 170, 230, 200, 260, 220],
     conversationHistory: [20, 28, 22, 35, 30, 40, 32],

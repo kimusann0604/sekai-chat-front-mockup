@@ -80,7 +80,7 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
     const thumbnailSrc = character.thumbnailUrl || character.imageUrl;
 
     return (
-      <div className="card group relative min-w-0 overflow-hidden transition-shadow duration-200">
+      <div className={`card group relative min-w-0 overflow-hidden transition-shadow duration-200${character.isFavorited ? ' ring-2 ring-teal-400 ring-offset-1' : ''}`}>
         <Link href={`/user/chat/${character.id}`} className="block overflow-hidden">
           {/* Thumbnail area */}
           <div className="relative aspect-[3/4] sm:h-52 sm:aspect-auto bg-white overflow-hidden">
@@ -93,31 +93,40 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-            {/* Price badge - top right */}
+            {/* Price badge - top LEFT (most visible position per Hashimoto) */}
             {character.priceType === 'paid' && character.price != null ? (
-              <span className="absolute top-2 right-2 bg-teal-500 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
+              <span className="absolute top-2 left-2 bg-teal-500 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
                 &yen;{character.price.toLocaleString()}
               </span>
             ) : character.priceType === 'free' ? (
-              <span className="absolute top-2 right-2 bg-gradient-to-r from-teal-400 to-pink-400 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
+              <span className="absolute top-2 left-2 bg-gradient-to-r from-teal-400 to-pink-400 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
                 {t('browse.free')}
               </span>
             ) : null}
 
-            {/* IP Certification badge - top left */}
-            {character.isVerifiedCreator && (
-              <span className="absolute top-2 left-2 bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                <ShieldIcon />
-                {t('browse.verified')}
+            {/* Favorite heart icon - top right (always visible when favorited) */}
+            {character.isFavorited && (
+              <span className="absolute top-2 right-2 text-teal-500">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
               </span>
             )}
           </div>
 
           {/* Content area */}
           <div className="p-2.5 sm:p-4">
-            {/* Creator name */}
+            {/* Creator name + IP certification inline */}
             {character.creatorName && (
-              <p className="text-xs text-gray-500 mb-0.5">by {character.creatorName}</p>
+              <p className="text-xs text-gray-500 mb-0.5 flex items-center gap-1">
+                <span>by {character.creatorName}</span>
+                {character.isVerifiedCreator && (
+                  <span className="inline-flex items-center gap-0.5 text-amber-600 font-medium">
+                    <ShieldIcon />
+                    <span>{t('browse.verified')}</span>
+                  </span>
+                )}
+              </p>
             )}
 
             {/* Character name */}
@@ -142,6 +151,22 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
                 {character.tags.length > 3 && (
                   <span className="bg-gray-100 text-gray-400 px-2 py-0.5 rounded-full text-xs whitespace-nowrap">
                     +{character.tags.length - 3}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {/* Played / Updated status badges */}
+            {(character.isPlayed || character.isUpdated) && (
+              <div className="flex gap-1.5 mt-2">
+                {character.isPlayed && (
+                  <span className="bg-teal-100 text-teal-700 text-xs font-medium px-2 py-0.5 rounded-full">
+                    {t('browse.played')}
+                  </span>
+                )}
+                {character.isUpdated && (
+                  <span className="bg-pink-100 text-pink-700 text-xs font-medium px-2 py-0.5 rounded-full">
+                    {t('browse.updated')}
                   </span>
                 )}
               </div>

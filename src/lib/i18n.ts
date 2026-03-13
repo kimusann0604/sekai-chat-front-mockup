@@ -269,6 +269,11 @@ const translations = {
       priceUnit: '円',
       verified: 'IP公認',
       commentPreview: '最新コメント',
+      searchPlaceholder: 'キャラ名・タグで検索...',
+      played: 'プレイ済み',
+      updated: '更新あり',
+      favorited: 'お気に入り',
+      shopLink: 'ショップ',
     },
     profile: {
       title: 'キャラクタープロフィール',
@@ -583,6 +588,11 @@ const translations = {
       priceUnit: 'JPY',
       verified: 'IP Certified',
       commentPreview: 'Latest Comment',
+      searchPlaceholder: 'Search by name, tag...',
+      played: 'Played',
+      updated: 'Updated',
+      favorited: 'Favorited',
+      shopLink: 'Shop',
     },
     profile: {
       title: 'Character Profile',
