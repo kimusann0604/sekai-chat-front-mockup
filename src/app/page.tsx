@@ -14,6 +14,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
 
   // Filter/sort state
+  const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortBy>('popular');
   const [priceFilter, setPriceFilter] = useState<PriceFilter>('all');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -39,6 +40,17 @@ export default function HomePage() {
   // Filter and sort characters
   const filteredCharacters = useMemo(() => {
     let result = [...characters];
+
+    // Text search filter (before other filters for FANZA-style "search then narrow down")
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase();
+      result = result.filter((c) =>
+        c.name.toLowerCase().includes(q) ||
+        (c.tagline?.toLowerCase().includes(q)) ||
+        (c.creatorName?.toLowerCase().includes(q)) ||
+        (c.tags?.some(tag => tag.toLowerCase().includes(q)))
+      );
+    }
 
     // Price filter
     if (priceFilter === 'free') {
@@ -67,9 +79,9 @@ export default function HomePage() {
     }
 
     return result;
-  }, [characters, priceFilter, selectedTags, sortBy]);
+  }, [characters, searchQuery, priceFilter, selectedTags, sortBy]);
 
-  const hasActiveFilters = priceFilter !== 'all' || selectedTags.length > 0;
+  const hasActiveFilters = searchQuery.trim() !== '' || priceFilter !== 'all' || selectedTags.length > 0;
 
   const handleTagToggle = (tag: string) => {
     setSelectedTags((prev) =>
@@ -78,6 +90,7 @@ export default function HomePage() {
   };
 
   const handleClearFilters = () => {
+    setSearchQuery('');
     setPriceFilter('all');
     setSelectedTags([]);
     setSortBy('popular');
@@ -100,6 +113,44 @@ export default function HomePage() {
             </p>
           </div>
         )}
+
+        {/* Text search input */}
+        <div className="mb-3">
+          <div className="relative">
+            {/* Search icon */}
+            <svg
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t('browse.searchPlaceholder')}
+              className="w-full rounded-lg border border-gray-200 py-2.5 px-4 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent"
+            />
+            {/* Clear button */}
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            )}
+          </div>
+        </div>
 
         {/* Sticky filter/sort controls bar */}
         <div className="sticky top-16 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 py-2 sm:py-3 -mx-4 px-4 mb-4 sm:mb-6">
