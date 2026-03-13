@@ -122,7 +122,7 @@ export default function ChatPage() {
 
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center">
+      <div className="h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--chat-bg-main)' }}>
         <div className="w-8 h-8 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -130,33 +130,34 @@ export default function ChatPage() {
 
   if (!character) {
     return (
-      <div className="h-screen flex items-center justify-center">
+      <div className="h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--chat-bg-main)' }}>
         <p className="text-gray-500">Character not found</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header with social action buttons */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div className="px-4 h-16 flex items-center justify-between">
+    <div className="min-h-screen chat-font flex flex-col" style={{ backgroundColor: 'var(--chat-bg-main)' }}>
+      {/* Warm-styled header */}
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div className="px-4 h-14 flex items-center justify-between">
           {/* Left: back arrow + character name */}
           <div className="flex items-center gap-3 min-w-0">
-            <Link href="/" className="text-gray-500 hover:text-gray-700 transition-colors flex-shrink-0">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <Link href="/" className="flex-shrink-0" style={{ color: 'var(--chat-text-secondary)' }}>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
             </Link>
-            <h1 className="text-lg font-bold gradient-text truncate">{character.name}</h1>
+            <h1 className="text-base font-bold truncate" style={{ color: 'var(--chat-text-primary)' }}>{character.name}</h1>
           </div>
 
-          {/* Right: social action buttons */}
+          {/* Right: profile, favorite, overflow */}
           <div className="flex items-center gap-1">
-            {/* Profile button - always visible */}
+            {/* Profile button */}
             <button
               onClick={() => setShowProfileModal(true)}
-              className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700"
+              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+              style={{ color: 'var(--chat-text-secondary)' }}
               title={t('user.chat.profile')}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -164,12 +165,13 @@ export default function ChatPage() {
               </svg>
             </button>
 
-            {/* Favorite/bookmark button - always visible */}
+            {/* Favorite button */}
             <button
               onClick={() => { if (!isLoggedIn) { setShowAuthModal(true); return; } setIsFavorited(!isFavorited); }}
               className={`p-2 rounded-full hover:bg-gray-100 transition-colors ${
-                isFavorited ? 'text-teal-500' : 'text-gray-500 hover:text-gray-700'
+                isFavorited ? 'text-pink-400' : ''
               }`}
+              style={!isFavorited ? { color: 'var(--chat-text-secondary)' } : undefined}
               title={isFavorited ? t('user.chat.favorited') : t('user.chat.favorite')}
             >
               <svg className="w-5 h-5" fill={isFavorited ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
@@ -177,54 +179,12 @@ export default function ChatPage() {
               </svg>
             </button>
 
-            {/* Shop link - hidden on mobile */}
-            <Link
-              href="/shop"
-              className="hidden sm:flex p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700"
-              title={t('user.chat.shop')}
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z" />
-              </svg>
-            </Link>
-
-            {/* Like button - hidden on mobile */}
-            <button
-              onClick={() => { if (!isLoggedIn) { setShowAuthModal(true); return; } setIsLiked(!isLiked); }}
-              className={`hidden sm:flex p-2 rounded-full hover:bg-gray-100 transition-colors items-center gap-1 ${
-                isLiked ? 'text-teal-500' : 'text-gray-500 hover:text-gray-700'
-              }`}
-              title={isLiked ? t('user.chat.liked') : t('user.chat.like')}
-            >
-              <svg className="w-5 h-5" fill={isLiked ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
-              </svg>
-              {character.likeCount != null && (
-                <span className="text-xs">{character.likeCount}</span>
-              )}
-            </button>
-
-            {/* Comment button - hidden on mobile */}
-            <button
-              onClick={() => setShowCommentSection(!showCommentSection)}
-              className={`hidden sm:flex p-2 rounded-full hover:bg-gray-100 transition-colors items-center gap-1 ${
-                showCommentSection ? 'text-teal-500' : 'text-gray-500 hover:text-gray-700'
-              }`}
-              title={t('user.chat.comment')}
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-              </svg>
-              {character.commentCount != null && (
-                <span className="text-xs">{character.commentCount}</span>
-              )}
-            </button>
-
-            {/* Overflow menu button - visible only on mobile */}
-            <div className="relative sm:hidden">
+            {/* Overflow menu */}
+            <div className="relative">
               <button
                 onClick={() => setShowOverflowMenu(!showOverflowMenu)}
-                className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700"
+                className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+                style={{ color: 'var(--chat-text-secondary)' }}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
@@ -234,16 +194,6 @@ export default function ChatPage() {
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setShowOverflowMenu(false)} />
                   <div className="absolute right-0 top-full mt-1 z-20 bg-white border border-gray-200 rounded-lg shadow-xl py-1 min-w-[160px]">
-                    <Link
-                      href="/"
-                      className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
-                      onClick={() => setShowOverflowMenu(false)}
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z" />
-                      </svg>
-                      {t('user.chat.shop')}
-                    </Link>
                     <button
                       onClick={() => { if (!isLoggedIn) { setShowAuthModal(true); setShowOverflowMenu(false); return; } setIsLiked(!isLiked); setShowOverflowMenu(false); }}
                       className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 transition-colors ${
@@ -266,6 +216,16 @@ export default function ChatPage() {
                       </svg>
                       {t('user.chat.comment')}
                     </button>
+                    <Link
+                      href="/shop"
+                      className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                      onClick={() => setShowOverflowMenu(false)}
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z" />
+                      </svg>
+                      {t('user.chat.shop')}
+                    </Link>
                   </div>
                 </>
               )}
@@ -333,35 +293,74 @@ export default function ChatPage() {
         </div>
       )}
 
-      <div className="relative">
-        <ChatInterface
-          character={character}
-          locale={locale}
-          onToggleLocale={toggleLocale}
-          t={t}
-          onMessageLimitReached={hasMessageLimit ? handleMessageLimitReached : undefined}
-        />
-        {/* Auth-gate: looks like real chat input, triggers login on focus */}
-        {!isLoggedIn && (
-          <div className="absolute bottom-0 left-0 right-0 z-10 p-3 pt-2">
-            <div className="max-w-4xl mx-auto flex gap-3 bg-white rounded-xl shadow-sm p-2">
-              <input
-                type="text"
-                readOnly
-                onFocus={() => setShowAuthModal(true)}
-                onClick={() => setShowAuthModal(true)}
-                placeholder={t('user.chat.placeholder')}
-                className="flex-1 px-3 py-2 text-sm focus:outline-none bg-transparent cursor-pointer"
-              />
-              <button
-                onClick={() => setShowAuthModal(true)}
-                className="btn-gradient px-6 py-2 rounded-lg transition-colors"
-              >
-                {t('user.chat.send')}
-              </button>
+      {/* Side-by-side container */}
+      <div className="flex-1 flex flex-col md:flex-row min-h-0" style={{ height: 'calc(100dvh - 3.5rem)' }}>
+        {/* Left panel - character image */}
+        {/* Mobile: compact strip */}
+        <div className="h-40 md:hidden relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #c8e6f8 0%, #e8d4f0 40%, #f2d8e8 70%, #f0e0d8 100%)' }}>
+          <Image
+            src={character.imageUrl}
+            alt={character.name}
+            fill
+            className="object-contain object-bottom"
+            style={{ filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.15))' }}
+            unoptimized
+            priority
+          />
+        </div>
+        {/* Desktop: full height left panel */}
+        <div
+          className="hidden md:block relative overflow-hidden"
+          style={{
+            flex: '0 0 45%',
+            background: 'linear-gradient(180deg, #c8e6f8 0%, #e8d4f0 40%, #f2d8e8 70%, #f0e0d8 100%)',
+          }}
+        >
+          <Image
+            src={character.imageUrl}
+            alt={character.name}
+            fill
+            className="object-contain object-bottom"
+            style={{ filter: 'drop-shadow(0 4px 16px rgba(0,0,0,0.15))' }}
+            unoptimized
+            priority
+          />
+        </div>
+
+        {/* Right panel - chat */}
+        <div className="flex-1 min-h-0 relative flex flex-col">
+          <ChatInterface
+            character={character}
+            locale={locale}
+            onToggleLocale={toggleLocale}
+            t={t}
+            onMessageLimitReached={hasMessageLimit ? handleMessageLimitReached : undefined}
+          />
+          {/* Auth-gate: looks like real chat input, triggers login on focus */}
+          {!isLoggedIn && (
+            <div className="absolute bottom-8 left-0 right-0 z-10 p-3">
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  readOnly
+                  onFocus={() => setShowAuthModal(true)}
+                  onClick={() => setShowAuthModal(true)}
+                  placeholder={t('user.chat.placeholder')}
+                  className="flex-1 bg-gray-100 rounded-full px-4 py-2.5 text-sm focus:outline-none cursor-pointer"
+                />
+                <button
+                  onClick={() => setShowAuthModal(true)}
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-white transition-opacity"
+                  style={{ backgroundColor: 'var(--chat-cyan)' }}
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                  </svg>
+                </button>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Character Info - scroll down to see */}
