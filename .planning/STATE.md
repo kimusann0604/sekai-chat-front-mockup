@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 Phase: 11-hashimoto-feedback-v2 (Plan 3 of 3)
 Plan: 11-03 complete — Card Dual-Link & In-Chat Payment Popup
 Status: Complete
-Last activity: 2026-03-13 - Completed quick task 5: Shop Page — サブスク登録 & キャラ愛課金
+Last activity: 2026-03-13 - Completed quick task 6: Subscription & Payment Flow
 
 Progress: [██████████] 100%
 
@@ -156,6 +156,10 @@ Recent decisions affecting current work:
 - [11-03]: Thumbnail area links to /user/chat/{id} for instant chat; info area links to /user/character/{id} for details
 - [11-03]: UnlockPopup is inline in chat page file for self-containment (consistent with existing profile modal pattern)
 - [11-03]: Premium banner placed between header and ChatInterface as non-blocking gradient strip with lock icon
+- [Quick-6]: SubscriptionContext follows exact same pattern as AuthContext (localStorage + hydration guard)
+- [Quick-6]: Message count tracked per-character in localStorage (chatCount_{id}) for persistence across sessions
+- [Quick-6]: Paywall popup has no close/dismiss button -- user must upgrade plan or purchase character
+- [Quick-6]: limitReachedRef used in ChatInterface to prevent re-render from re-enabling input
 
 ### Roadmap Evolution
 
@@ -178,9 +182,10 @@ None currently.
 | 2 | PDF upload UI in CreatorForm with file picker, validation, and bilingual i18n | 2026-03-12 | 9082563 | [2-mypage-pdf](./quick/2-mypage-pdf/) |
 | 3 | Responsive MyPage tabs, home/browse spacing, character detail, preview header, LanguageSwitcher, CreatorForm | 2026-03-12 | 1bbb058 | [3-responsive-remaining-mypage-tabs-visual-](./quick/3-responsive-remaining-mypage-tabs-visual-/) |
 | 5 | Shop Page — サブスク登録 & キャラ愛課金 | 2026-03-13 | c556704 | [5-shop-page](./quick/5-shop-page/) |
+| 6 | Subscription & Payment Flow (SubscriptionContext, shop subscribe, paywall popup) | 2026-03-13 | c0842a6 | [6-subscription-and-payment-flow](./quick/6-subscription-and-payment-flow/) |
 
 ## Session Continuity
 
-Last session: 2026-03-13T07:16:38Z
-Stopped at: Completed quick-5 (Shop Page Verification)
+Last session: 2026-03-13T08:35:00Z
+Stopped at: Completed quick-6 (Subscription & Payment Flow)
 Resume file: None
