@@ -76,6 +76,7 @@ export default function ChatPage() {
   };
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     const load = async () => {
       const data = await api.getCharacter(id);
       setCharacter(data || null);

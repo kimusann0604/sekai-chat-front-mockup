@@ -27,6 +27,7 @@ export default function CharacterInfoPage() {
   const [showPurchaseConfirm, setShowPurchaseConfirm] = useState(false);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     const load = async () => {
       const [charData, allChars] = await Promise.all([
         api.getCharacter(id),
