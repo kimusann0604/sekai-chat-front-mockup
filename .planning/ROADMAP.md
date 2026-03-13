@@ -185,7 +185,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 7. Creator Upload and Analytics | 2/2 | Complete | 2026-03-12 |
 | 8. UX Refactoring | 3/3 | Complete | 2026-03-12 |
 | 9. Iguchi Feedback v2 | 5/5 | Complete | 2026-03-13 |
-| 10. Komine Feedback v2 | 0/2 | Not started | - |
+| 10. Komine Feedback v2 | 1/2 | In Progress|  |
 
 ### Phase 10: Komine Feedback v2 - クリエイタースタジオ独立化・認証ポップアップ
 
@@ -199,7 +199,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
   4. TOPページ・ブラウズ・チャット初回体験はログイン不要で閲覧可能
   5. 会話継続・お気に入り追加・購入アクション時にログインポップアップが表示される
   6. GlobalNav・MobileTabBarに「クリエイタースタジオ」への導線がある
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
 - [ ] 10-01-PLAN.md -- クリエイタースタジオ独立化: AuthModal作成、MyPage簡素化、ナビ更新、FAB更新
