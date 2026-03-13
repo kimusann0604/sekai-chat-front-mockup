@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
 import ChatInterface from '@/components/ChatInterface';
@@ -21,6 +22,7 @@ export default function ChatPage() {
   const [showCommentSection, setShowCommentSection] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [postedComments, setPostedComments] = useState<string[]>([]);
+  const [showOverflowMenu, setShowOverflowMenu] = useState(false);
 
   const handleSendComment = () => {
     const trimmed = commentText.trim();
@@ -55,7 +57,7 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="h-screen bg-gray-50 flex flex-col overflow-hidden">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* Header with social action buttons */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
         <div className="px-4 h-16 flex items-center justify-between">
@@ -71,7 +73,7 @@ export default function ChatPage() {
 
           {/* Right: social action buttons */}
           <div className="flex items-center gap-1">
-            {/* Profile button */}
+            {/* Profile button - always visible */}
             <button
               onClick={() => setShowProfileModal(true)}
               className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700"
@@ -82,7 +84,7 @@ export default function ChatPage() {
               </svg>
             </button>
 
-            {/* Favorite/bookmark button */}
+            {/* Favorite/bookmark button - always visible */}
             <button
               onClick={() => setIsFavorited(!isFavorited)}
               className={`p-2 rounded-full hover:bg-gray-100 transition-colors ${
@@ -95,10 +97,10 @@ export default function ChatPage() {
               </svg>
             </button>
 
-            {/* Shop link */}
+            {/* Shop link - hidden on mobile */}
             <Link
               href="/user"
-              className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700"
+              className="hidden sm:flex p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700"
               title={t('user.chat.shop')}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -106,10 +108,10 @@ export default function ChatPage() {
               </svg>
             </Link>
 
-            {/* Like button */}
+            {/* Like button - hidden on mobile */}
             <button
               onClick={() => setIsLiked(!isLiked)}
-              className={`p-2 rounded-full hover:bg-gray-100 transition-colors flex items-center gap-1 ${
+              className={`hidden sm:flex p-2 rounded-full hover:bg-gray-100 transition-colors items-center gap-1 ${
                 isLiked ? 'text-teal-500' : 'text-gray-500 hover:text-gray-700'
               }`}
               title={isLiked ? t('user.chat.liked') : t('user.chat.like')}
@@ -122,10 +124,10 @@ export default function ChatPage() {
               )}
             </button>
 
-            {/* Comment button */}
+            {/* Comment button - hidden on mobile */}
             <button
               onClick={() => setShowCommentSection(!showCommentSection)}
-              className={`p-2 rounded-full hover:bg-gray-100 transition-colors flex items-center gap-1 ${
+              className={`hidden sm:flex p-2 rounded-full hover:bg-gray-100 transition-colors items-center gap-1 ${
                 showCommentSection ? 'text-teal-500' : 'text-gray-500 hover:text-gray-700'
               }`}
               title={t('user.chat.comment')}
@@ -137,6 +139,57 @@ export default function ChatPage() {
                 <span className="text-xs">{character.commentCount}</span>
               )}
             </button>
+
+            {/* Overflow menu button - visible only on mobile */}
+            <div className="relative sm:hidden">
+              <button
+                onClick={() => setShowOverflowMenu(!showOverflowMenu)}
+                className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                </svg>
+              </button>
+              {showOverflowMenu && (
+                <>
+                  <div className="fixed inset-0 z-10" onClick={() => setShowOverflowMenu(false)} />
+                  <div className="absolute right-0 top-full mt-1 z-20 bg-white border border-gray-200 rounded-lg shadow-xl py-1 min-w-[160px]">
+                    <Link
+                      href="/user"
+                      className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                      onClick={() => setShowOverflowMenu(false)}
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z" />
+                      </svg>
+                      {t('user.chat.shop')}
+                    </Link>
+                    <button
+                      onClick={() => { setIsLiked(!isLiked); setShowOverflowMenu(false); }}
+                      className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 transition-colors ${
+                        isLiked ? 'text-teal-500' : 'text-gray-700'
+                      }`}
+                    >
+                      <svg className="w-4 h-4" fill={isLiked ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                      </svg>
+                      {isLiked ? t('user.chat.liked') : t('user.chat.like')}
+                    </button>
+                    <button
+                      onClick={() => { setShowCommentSection(!showCommentSection); setShowOverflowMenu(false); }}
+                      className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 transition-colors ${
+                        showCommentSection ? 'text-teal-500' : 'text-gray-700'
+                      }`}
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                      </svg>
+                      {t('user.chat.comment')}
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
@@ -184,6 +237,116 @@ export default function ChatPage() {
         onToggleLocale={toggleLocale}
         t={t}
       />
+
+      {/* Character Info - scroll down to see */}
+      <div className="bg-white border-t border-gray-200">
+        <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
+
+          {/* Section header */}
+          <div className="text-center">
+            <h2 className="text-xl font-bold text-gray-900">{t('chat.characterInfo.title')}</h2>
+            <p className="text-sm text-gray-500 mt-1">{t('chat.characterInfo.subtitle')}</p>
+          </div>
+
+          {/* Hero - character image + basic info */}
+          <div className="flex flex-col md:flex-row gap-6">
+            <div className="w-full md:w-1/2">
+              <div className="relative aspect-[3/4] max-h-[400px] md:max-h-none rounded-2xl overflow-hidden bg-white shadow-sm">
+                <Image src={character.imageUrl} alt={character.name} fill className="object-cover object-top" unoptimized />
+              </div>
+            </div>
+            <div className="w-full md:w-1/2 flex flex-col justify-center">
+              {/* Creator name + verified badge */}
+              {character.creatorName && (
+                <div className="flex items-center gap-1.5 mb-2">
+                  <p className="text-xs text-gray-500">by {character.creatorName}</p>
+                  {character.isVerifiedCreator && (
+                    <span className="inline-flex items-center gap-0.5 text-amber-600">
+                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 15l-4-4 1.41-1.41L11 13.17l5.59-5.59L18 9l-7 7z" />
+                      </svg>
+                      <span className="text-xs font-medium">{t('profile.verified')}</span>
+                    </span>
+                  )}
+                </div>
+              )}
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">{character.name}</h3>
+              {character.tagline && <p className="text-base text-gray-600 mb-4">{character.tagline}</p>}
+
+              {/* Tags */}
+              {character.tags && character.tags.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {character.tags.map(tag => (
+                    <span key={tag} className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">{tag}</span>
+                  ))}
+                </div>
+              )}
+
+              {/* Social stats */}
+              <div className="flex items-center gap-4 text-sm text-gray-500">
+                <div className="flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                  <span>{(character.viewCount ?? 0).toLocaleString()}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+                  <span>{(character.likeCount ?? 0).toLocaleString()}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+                  <span>{(character.commentCount ?? 0).toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Personality & Backstory cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-gray-50 rounded-2xl p-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.personality')}</h3>
+              <p className="text-gray-600 leading-relaxed">{character.personality}</p>
+            </div>
+            <div className="bg-gray-50 rounded-2xl p-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.backstory')}</h3>
+              <p className="text-gray-600 leading-relaxed">{character.profile}</p>
+            </div>
+            {character.extendedSettings && (
+              <div className="bg-gray-50 rounded-2xl p-6 md:col-span-2">
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.extendedSettings')}</h3>
+                <p className="text-gray-600 leading-relaxed">{character.extendedSettings}</p>
+              </div>
+            )}
+          </div>
+
+          {/* Pricing section */}
+          <div>
+            <h3 className="text-xl font-bold text-gray-900 mb-4">{t('profile.pricingTitle')}</h3>
+            {character.priceType === 'paid' ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="border border-gray-200 rounded-2xl p-6">
+                  <h4 className="text-lg font-bold text-gray-900 mb-2">{t('profile.freePreview')}</h4>
+                  <p className="text-sm text-gray-500">{t('profile.freePreviewDesc')}</p>
+                </div>
+                <div className="relative border-2 border-teal-500 rounded-2xl p-6">
+                  <span className="absolute -top-3 right-4 bg-teal-500 text-white text-xs px-2 py-0.5 rounded-full">Most Popular</span>
+                  <h4 className="text-lg font-bold text-gray-900 mb-2">{t('profile.paidAccess')}</h4>
+                  {character.price != null && (
+                    <p className="text-3xl font-bold text-gray-900 mb-2">&yen;{character.price.toLocaleString()}</p>
+                  )}
+                  <p className="text-sm text-gray-500">{t('profile.paidAccessDesc')}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="max-w-md">
+                <div className="border border-gray-200 rounded-2xl p-6">
+                  <h4 className="text-lg font-bold text-gray-900 mb-2">{t('profile.freePreview')}</h4>
+                  <p className="text-sm text-gray-500">{t('profile.freePreviewDesc')}</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
 
       {/* Profile modal */}
       {showProfileModal && (

@@ -297,6 +297,12 @@ const translations = {
       feature2: '音声再生機能',
       feature3: 'すべての表情バリエーション',
     },
+    chat: {
+      characterInfo: {
+        title: 'キャラクター情報',
+        subtitle: 'スクロールして詳細を確認',
+      },
+    },
     fab: {
       createCharacter: 'キャラを作成',
     },
@@ -596,6 +602,12 @@ const translations = {
       feature1: 'Unlimited messages',
       feature2: 'Voice playback',
       feature3: 'All expression variants',
+    },
+    chat: {
+      characterInfo: {
+        title: 'Character Info',
+        subtitle: 'Scroll down for details',
+      },
     },
     fab: {
       createCharacter: 'Create Character',

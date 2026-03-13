@@ -92,13 +92,13 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
   };
 
   return (
-    <div className="relative flex flex-col h-[calc(100vh-128px)]">
+    <div className="relative flex flex-col h-[calc(100dvh-16rem)] md:h-[calc(100dvh-8rem)] min-h-[400px]">
       {/* Center-aligned novel game layout */}
       <div className="flex-1 flex flex-col w-full relative">
         {/* Chat log toggle button */}
         <button
           onClick={() => setShowLog(!showLog)}
-          className="absolute top-3 right-3 z-30 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full p-2 shadow-sm hover:bg-gray-50 transition-colors"
+          className="absolute top-3 right-3 z-30 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full p-3 shadow-sm hover:bg-gray-50 transition-colors"
           aria-label={showLog ? t('user.chat.hideLog') : t('user.chat.showLog')}
           title={showLog ? t('user.chat.hideLog') : t('user.chat.showLog')}
         >
