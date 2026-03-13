@@ -1,17 +1,17 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
-status: completed
-stopped_at: Completed 10-02-PLAN.md
-last_updated: "2026-03-13T05:22:57.214Z"
-last_activity: 2026-03-13 — Completed 10-02 (Auth Modal Wiring)
+milestone: v1.3
+milestone_name: Hashimoto Feedback v2
+status: in-progress
+stopped_at: Completed 11-01-PLAN.md
+last_updated: "2026-03-13T06:33:00Z"
+last_activity: 2026-03-13 — Completed 11-01 (Text Search & Card Badge Rework)
 progress:
-  total_phases: 10
+  total_phases: 11
   completed_phases: 10
-  total_plans: 23
-  completed_plans: 23
-  percent: 100
+  total_plans: 26
+  completed_plans: 24
+  percent: 92
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** v1.2 Komine Feedback v2 — クリエイタースタジオ独立化・認証ポップアップ
+**Current focus:** v1.3 Hashimoto Feedback v2 — テキスト検索、プレイ済み/更新タグ、カード価格バッジ移動、即チャット導線、課金ポップアップ、キャラ情報画面、お気に入り強調、ショップ導線
 
 ## Current Position
 
-Phase: 10-komine-feedback-v2 (Plan 2 of 2)
-Plan: 10-02 complete — Auth Modal Wiring
-Status: Complete
-Last activity: 2026-03-13 — Completed 10-02 (Auth Modal Wiring)
+Phase: 11-hashimoto-feedback-v2 (Plan 1 of 3)
+Plan: 11-01 complete — Text Search & Card Badge Rework
+Status: In Progress
+Last activity: 2026-03-13 — Completed 11-01 (Text Search & Card Badge Rework)
 
-Progress: [██████████] 100%
+Progress: [█████████░] 92%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 23
+- Total plans completed: 24
 - Average duration: 4 min
-- Total execution time: 1.2 hours
+- Total execution time: 1.3 hours
 
 **By Phase:**
 
@@ -53,13 +53,14 @@ Progress: [██████████] 100%
 | 8. UX/UI Refinement | 3 | 10 min | 3.3 min |
 | 9. Iguchi Feedback v2 | 5/5 | 7 min | 1.4 min |
 | 10. Komine Feedback v2 | 2/2 | 5 min | 2.5 min |
+| 11. Hashimoto Feedback v2 | 1/3 | 6 min | 6 min |
 
 **Recent Trend:**
-- Last 5 plans: 09-03 (1 min), 09-04 (2 min), 09-05 (2 min), 10-01 (2 min), 10-02 (3 min)
+- Last 5 plans: 09-04 (2 min), 09-05 (2 min), 10-01 (2 min), 10-02 (3 min), 11-01 (6 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
-| Phase 10 P02 | 3min | 2 tasks | 3 files |
+| Phase 11 P01 | 6min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -143,10 +144,15 @@ Recent decisions affecting current work:
 - [10-02]: Chat page actions gated individually rather than blocking the entire page
 - [10-02]: Chat input overlay uses absolute positioning over ChatInterface bottom area
 - [Phase 10]: Creator Studio shows dashboard behind semi-transparent modal -- soft gate allows browsing after dismiss
+- [11-01]: Price badge moved to top-left as most visible position per Hashimoto feedback
+- [11-01]: IP certification badge moved from image overlay to inline with creator name in info area
+- [11-01]: Search filter placed before price/tag filters in useMemo chain for FANZA-style search-then-narrow UX
+- [11-01]: Favorite highlight uses ring-2 ring-teal-400 ring-offset-1 for visible but non-intrusive glow
 
 ### Roadmap Evolution
 
 - Phase 10 added: Komine Feedback v2 - クリエイタースタジオ独立化・認証ポップアップ
+- Phase 11 added: Hashimoto Feedback v2 - テキスト検索、プレイ済み/更新タグ、カード価格バッジ移動、即チャット導線、課金ポップアップ、キャラ情報画面、お気に入り強調、ショップ導線
 
 ### Pending Todos
 
@@ -166,6 +172,6 @@ None currently.
 
 ## Session Continuity
 
-Last session: 2026-03-13T05:19:45.232Z
-Stopped at: Completed 10-02-PLAN.md
+Last session: 2026-03-13T06:33:00Z
+Stopped at: Completed 11-01-PLAN.md
 Resume file: None
