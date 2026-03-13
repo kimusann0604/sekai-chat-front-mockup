@@ -6,12 +6,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
+import AuthModal from '@/components/AuthModal';
 import ChatInterface from '@/components/ChatInterface';
 
 export default function ChatPage() {
   const params = useParams();
   const id = Number(params.id);
   const { locale, toggleLocale, t } = useI18n();
+  const { isLoggedIn } = useAuth();
   const [character, setCharacter] = useState<Character | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -23,8 +26,10 @@ export default function ChatPage() {
   const [commentText, setCommentText] = useState('');
   const [postedComments, setPostedComments] = useState<string[]>([]);
   const [showOverflowMenu, setShowOverflowMenu] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const handleSendComment = () => {
+    if (!isLoggedIn) { setShowAuthModal(true); return; }
     const trimmed = commentText.trim();
     if (!trimmed) return;
     setPostedComments(prev => [...prev, trimmed]);
@@ -86,7 +91,7 @@ export default function ChatPage() {
 
             {/* Favorite/bookmark button - always visible */}
             <button
-              onClick={() => setIsFavorited(!isFavorited)}
+              onClick={() => { if (!isLoggedIn) { setShowAuthModal(true); return; } setIsFavorited(!isFavorited); }}
               className={`p-2 rounded-full hover:bg-gray-100 transition-colors ${
                 isFavorited ? 'text-teal-500' : 'text-gray-500 hover:text-gray-700'
               }`}
@@ -110,7 +115,7 @@ export default function ChatPage() {
 
             {/* Like button - hidden on mobile */}
             <button
-              onClick={() => setIsLiked(!isLiked)}
+              onClick={() => { if (!isLoggedIn) { setShowAuthModal(true); return; } setIsLiked(!isLiked); }}
               className={`hidden sm:flex p-2 rounded-full hover:bg-gray-100 transition-colors items-center gap-1 ${
                 isLiked ? 'text-teal-500' : 'text-gray-500 hover:text-gray-700'
               }`}
@@ -165,7 +170,7 @@ export default function ChatPage() {
                       {t('user.chat.shop')}
                     </Link>
                     <button
-                      onClick={() => { setIsLiked(!isLiked); setShowOverflowMenu(false); }}
+                      onClick={() => { if (!isLoggedIn) { setShowAuthModal(true); setShowOverflowMenu(false); return; } setIsLiked(!isLiked); setShowOverflowMenu(false); }}
                       className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 transition-colors ${
                         isLiked ? 'text-teal-500' : 'text-gray-700'
                       }`}
@@ -231,12 +236,28 @@ export default function ChatPage() {
         )}
       </header>
 
-      <ChatInterface
-        character={character}
-        locale={locale}
-        onToggleLocale={toggleLocale}
-        t={t}
-      />
+      <div className="relative">
+        <ChatInterface
+          character={character}
+          locale={locale}
+          onToggleLocale={toggleLocale}
+          t={t}
+        />
+        {/* Auth-gate overlay on chat input area when not logged in */}
+        {!isLoggedIn && (
+          <div className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-center p-3 pt-2">
+            <button
+              onClick={() => setShowAuthModal(true)}
+              className="w-full max-w-4xl mx-auto flex items-center justify-center gap-2 bg-white/95 backdrop-blur-sm rounded-xl shadow-sm p-4 border border-gray-200 hover:border-teal-300 transition-colors cursor-pointer"
+            >
+              <svg className="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span className="text-sm font-medium text-gray-700">{t('auth.actionGuard')}</span>
+            </button>
+          </div>
+        )}
+      </div>
 
       {/* Character Info - scroll down to see */}
       <div className="bg-white border-t border-gray-200">
@@ -347,6 +368,13 @@ export default function ChatPage() {
           </div>
         </div>
       </div>
+
+      {/* Auth modal for protected actions */}
+      <AuthModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        onLoginSuccess={() => setShowAuthModal(false)}
+      />
 
       {/* Profile modal */}
       {showProfileModal && (
