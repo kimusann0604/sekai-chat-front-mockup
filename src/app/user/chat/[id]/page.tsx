@@ -90,14 +90,14 @@ export default function ChatPage() {
     ? character.unlockTiers.some(t => isTierUnlocked(character.id, t.id) || t.isUnlocked)
     : character ? isTierUnlocked(character.id, 'simple') : false;
 
-  // Check if returning user already hit message limit (skip if character is purchased or any tier unlocked)
+  // Check if returning user already hit message limit (non-subscribed users on all characters, except purchased/unlocked paid ones)
   useEffect(() => {
     if (!character) return;
-    const hasLimit = character.priceType === 'paid' && !subscription.isPremiumOrAbove && !isCharacterPurchased(character.id) && !hasAnyTierUnlocked;
+    const hasLimit = !subscription.isPremiumOrAbove && !(character.priceType === 'paid' && (isCharacterPurchased(character.id) || hasAnyTierUnlocked));
     if (hasLimit) {
       const count = parseInt(localStorage.getItem(`chatCount_${id}`) || '0', 10);
       if (count >= 3) {
-        if (character.unlockTiers && character.unlockTiers.length > 0) {
+        if (character.priceType === 'paid' && character.unlockTiers && character.unlockTiers.length > 0) {
           setShowUnlockPopup(true);
         } else {
           setShowPaywall(true);
@@ -111,7 +111,7 @@ export default function ChatPage() {
     const newCount = currentCount + 1;
     localStorage.setItem(`chatCount_${id}`, String(newCount));
     if (newCount >= 3) {
-      if (character?.unlockTiers && character.unlockTiers.length > 0) {
+      if (character?.priceType === 'paid' && character?.unlockTiers && character.unlockTiers.length > 0) {
         setShowUnlockPopup(true);
       } else {
         setShowPaywall(true);
@@ -119,8 +119,8 @@ export default function ChatPage() {
     }
   };
 
-  // Determine if this character has message limits (skip for purchased characters or tier-unlocked)
-  const hasMessageLimit = character?.priceType === 'paid' && !subscription.isPremiumOrAbove && !isCharacterPurchased(character?.id ?? 0) && !hasAnyTierUnlocked;
+  // Determine if this character has message limits (non-subscribed users on all characters, except purchased/unlocked paid ones)
+  const hasMessageLimit = !subscription.isPremiumOrAbove && !(character?.priceType === 'paid' && (isCharacterPurchased(character?.id ?? 0) || hasAnyTierUnlocked));
 
   if (loading) {
     return (
@@ -520,27 +520,29 @@ export default function ChatPage() {
                 {t('subscription.paywall.upgradeButton')}
               </button>
 
-              {/* Separator */}
-              <div className="flex items-center gap-3 mb-4">
-                <div className="flex-1 h-px bg-gray-200" />
-                <span className="text-xs text-gray-400">{t('subscription.paywall.orSeparator')}</span>
-                <div className="flex-1 h-px bg-gray-200" />
-              </div>
+              {/* Secondary CTA: Purchase character (only for paid characters) */}
+              {character.priceType === 'paid' && character.price != null && (
+                <>
+                  {/* Separator */}
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="flex-1 h-px bg-gray-200" />
+                    <span className="text-xs text-gray-400">{t('subscription.paywall.orSeparator')}</span>
+                    <div className="flex-1 h-px bg-gray-200" />
+                  </div>
 
-              {/* Secondary CTA: Purchase character */}
-              <button
-                onClick={() => {
-                  if (character) addCharacterPurchaseRecord(character);
-                  handleSimpleUnlock();
-                  setShowPaywall(false);
-                }}
-                className="w-full py-3 border-2 border-gray-200 hover:border-teal-300 text-gray-700 font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
-              >
-                {t('subscription.paywall.characterPurchase')}
-                {character.price != null && (
-                  <span className="text-teal-600">&yen;{character.price.toLocaleString()}</span>
-                )}
-              </button>
+                  <button
+                    onClick={() => {
+                      if (character) addCharacterPurchaseRecord(character);
+                      handleSimpleUnlock();
+                      setShowPaywall(false);
+                    }}
+                    className="w-full py-3 border-2 border-gray-200 hover:border-teal-300 text-gray-700 font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
+                  >
+                    {t('subscription.paywall.characterPurchase')}
+                    <span className="text-teal-600">&yen;{character.price.toLocaleString()}</span>
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
