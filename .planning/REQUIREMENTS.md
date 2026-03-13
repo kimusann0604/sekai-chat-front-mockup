@@ -115,8 +115,8 @@ Requirements for the Komine v2 feedback milestone.
 ### Creator Studio Independence & Auth Popups
 
 - [x] **KOM-01**: クリエイタースタジオ独立化 — マイページ内のクリエイター機能を独立した「クリエイタースタジオ」ページとして分離し、マイページはプロフィール・お気に入りのみ。GlobalNav・MobileTabBarにクリエイタースタジオ導線を追加
-- [ ] **KOM-02**: 認証ポップアップ（クリエイタースタジオ） — 未ログイン時にクリエイタースタジオ進入でログイン/登録モーダルを表示（ページリダイレクトではない）
-- [ ] **KOM-03**: 認証ポップアップ（重要アクション） — 会話継続・お気に入り追加・購入アクション時にログインポップアップを表示。TOPページ・ブラウズ・チャット初回体験はログイン不要
+- [x] **KOM-02**: 認証ポップアップ（クリエイタースタジオ） — 未ログイン時にクリエイタースタジオ進入でログイン/登録モーダルを表示（ページリダイレクトではない）
+- [x] **KOM-03**: 認証ポップアップ（重要アクション） — 会話継続・お気に入り追加・購入アクション時にログインポップアップを表示。TOPページ・ブラウズ・チャット初回体験はログイン不要
 
 ## v2 Requirements
 
@@ -230,8 +230,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | IGU-04 | Phase 9 | Complete |
 | IGU-05 | Phase 9 | Complete |
 | KOM-01 | Phase 10 | Complete |
-| KOM-02 | Phase 10 | Pending |
-| KOM-03 | Phase 10 | Pending |
+| KOM-02 | Phase 10 | Complete |
+| KOM-03 | Phase 10 | Complete |
 
 **Coverage:**
 - v1 requirements: 55 total (all complete)
