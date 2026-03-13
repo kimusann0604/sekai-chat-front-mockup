@@ -188,7 +188,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 9. Iguchi Feedback v2 | 5/5 | Complete | 2026-03-13 |
 | 10. Komine Feedback v2 | 2/2 | Complete    | 2026-03-13 |
 | 11. Hashimoto Feedback v2 | 3/3 | Complete    | 2026-03-13 |
-| 12. UX Review v2 (Saitou) | 0/2 | Planning Complete | |
+| 12. UX Review v2 (Saitou) | 1/2 | In Progress | |
 
 ### Phase 10: Komine Feedback v2 - クリエイタースタジオ独立化・認証ポップアップ
 
@@ -243,5 +243,5 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 12-01-PLAN.md -- TOPページにジャンル分けタブ(LATCH式カテゴリ)と最近のチャットセクション追加
+- [x] 12-01-PLAN.md -- TOPページにジャンル分けタブ(LATCH式カテゴリ)と最近のチャットセクション追加
 - [ ] 12-02-PLAN.md -- マイページ名称を「プロフィール」に変更（i18n・ナビ・ヘッダー更新）
