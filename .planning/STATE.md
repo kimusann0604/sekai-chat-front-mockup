@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.3
 milestone_name: Hashimoto Feedback v2
 status: in-progress
-stopped_at: Completed 11-01-PLAN.md
-last_updated: "2026-03-13T06:33:00Z"
-last_activity: 2026-03-13 — Completed 11-01 (Text Search & Card Badge Rework)
+stopped_at: Completed 11-02-PLAN.md
+last_updated: "2026-03-13T06:41:22Z"
+last_activity: 2026-03-13 — Completed 11-02 (Character Info Page & Shop Navigation)
 progress:
   total_phases: 11
   completed_phases: 10
   total_plans: 26
-  completed_plans: 24
-  percent: 92
+  completed_plans: 25
+  percent: 96
 ---
 
 # Project State
@@ -25,19 +25,19 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 
 ## Current Position
 
-Phase: 11-hashimoto-feedback-v2 (Plan 1 of 3)
-Plan: 11-01 complete — Text Search & Card Badge Rework
+Phase: 11-hashimoto-feedback-v2 (Plan 2 of 3)
+Plan: 11-02 complete — Character Info Page & Shop Navigation
 Status: In Progress
-Last activity: 2026-03-13 — Completed 11-01 (Text Search & Card Badge Rework)
+Last activity: 2026-03-13 — Completed 11-02 (Character Info Page & Shop Navigation)
 
-Progress: [█████████░] 92%
+Progress: [██████████] 96%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 24
+- Total plans completed: 25
 - Average duration: 4 min
-- Total execution time: 1.3 hours
+- Total execution time: 1.4 hours
 
 **By Phase:**
 
@@ -53,14 +53,15 @@ Progress: [█████████░] 92%
 | 8. UX/UI Refinement | 3 | 10 min | 3.3 min |
 | 9. Iguchi Feedback v2 | 5/5 | 7 min | 1.4 min |
 | 10. Komine Feedback v2 | 2/2 | 5 min | 2.5 min |
-| 11. Hashimoto Feedback v2 | 1/3 | 6 min | 6 min |
+| 11. Hashimoto Feedback v2 | 2/3 | 10 min | 5 min |
 
 **Recent Trend:**
-- Last 5 plans: 09-04 (2 min), 09-05 (2 min), 10-01 (2 min), 10-02 (3 min), 11-01 (6 min)
+- Last 5 plans: 09-05 (2 min), 10-01 (2 min), 10-02 (3 min), 11-01 (6 min), 11-02 (4 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
 | Phase 11 P01 | 6min | 2 tasks | 4 files |
+| Phase 11 P02 | 4min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -148,6 +149,9 @@ Recent decisions affecting current work:
 - [11-01]: IP certification badge moved from image overlay to inline with creator name in info area
 - [11-01]: Search filter placed before price/tag filters in useMemo chain for FANZA-style search-then-narrow UX
 - [11-01]: Favorite highlight uses ring-2 ring-teal-400 ring-offset-1 for visible but non-intrusive glow
+- [11-02]: Character info page uses sticky header with back arrow and Start Chat CTA for persistent navigation
+- [11-02]: Shop links point to /shop placeholder route (404 expected, content TBD per Hashimoto)
+- [11-02]: characterInfo i18n namespace at top level to avoid conflict with existing chat.characterInfo
 
 ### Roadmap Evolution
 
@@ -172,6 +176,6 @@ None currently.
 
 ## Session Continuity
 
-Last session: 2026-03-13T06:33:00Z
-Stopped at: Completed 11-01-PLAN.md
+Last session: 2026-03-13T06:41:22Z
+Stopped at: Completed 11-02-PLAN.md
 Resume file: None
