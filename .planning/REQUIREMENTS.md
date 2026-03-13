@@ -106,7 +106,7 @@ Requirements for the Iguchi v2 feedback milestone.
 - [x] **IGU-02**: 常時表示「キャラを作成」CTAボタン — IG/Twitterの「+」のように全ページで常にアクセス可能なFABボタン
 - [x] **IGU-03**: ダミーアカウントオートフィルログイン — ログインフォームにデモアカウント情報をワンクリックで入力可能にする
 - [x] **IGU-04**: キャラ詳細ページ廃止 → チャットページ下部に情報統合 — /user/character/[id]を削除し、チャットページ内で全情報を閲覧可能に
-- [ ] **IGU-05**: 収益内訳棒グラフ化 — 分析ページの収益をトータル表示から日別カテゴリ別棒グラフに変更
+- [x] **IGU-05**: 収益内訳棒グラフ化 — 分析ページの収益をトータル表示から日別カテゴリ別棒グラフに変更
 
 ## v2 Requirements
 
@@ -218,7 +218,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | IGU-02 | Phase 9 | Complete |
 | IGU-03 | Phase 9 | Complete |
 | IGU-04 | Phase 9 | Complete |
-| IGU-05 | Phase 9 | Pending |
+| IGU-05 | Phase 9 | Complete |
 
 **Coverage:**
 - v1 requirements: 55 total (all complete)
