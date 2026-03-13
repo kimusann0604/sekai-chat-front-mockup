@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
 import CharacterCard from '@/components/CharacterCard';
+import FeaturedCarousel from '@/components/FeaturedCarousel';
 
 type SortBy = 'popular' | 'likes' | 'newest';
 type PriceFilter = 'all' | 'free' | 'paid';
@@ -81,6 +82,13 @@ export default function HomePage() {
     return result;
   }, [characters, searchQuery, priceFilter, selectedTags, sortBy]);
 
+  // Top 5 characters by viewCount for featured carousel
+  const featuredCharacters = useMemo(() => {
+    return [...characters]
+      .sort((a, b) => (b.viewCount ?? 0) - (a.viewCount ?? 0))
+      .slice(0, 5);
+  }, [characters]);
+
   const hasActiveFilters = searchQuery.trim() !== '' || priceFilter !== 'all' || selectedTags.length > 0;
 
   const handleTagToggle = (tag: string) => {
@@ -105,6 +113,15 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-gray-50 pt-16 pb-20 md:pb-8">
       <div className="max-w-7xl mx-auto px-4">
+        {/* Featured carousel */}
+        {!loading && featuredCharacters.length > 0 && (
+          <FeaturedCarousel
+            characters={featuredCharacters}
+            t={t}
+            locale={locale}
+          />
+        )}
+
         {/* Result count */}
         {!loading && (
           <div className="py-3">
