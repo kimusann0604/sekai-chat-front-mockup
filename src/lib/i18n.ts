@@ -315,6 +315,15 @@ const translations = {
         title: 'キャラクター情報',
         subtitle: 'スクロールして詳細を確認',
       },
+      unlockPopup: {
+        title: 'プレミアム機能をアンロック',
+        later: 'あとで',
+        unlocking: 'アンロック中...',
+        unlocked: 'アンロック済み',
+        unlockAll: 'すべてアンロック',
+        premiumBanner: 'プレミアム機能を解放',
+        price: '料金',
+      },
     },
     characterInfo: {
       pageTitle: 'キャラクター情報',
@@ -644,6 +653,15 @@ const translations = {
       characterInfo: {
         title: 'Character Info',
         subtitle: 'Scroll down for details',
+      },
+      unlockPopup: {
+        title: 'Unlock Premium Features',
+        later: 'Later',
+        unlocking: 'Unlocking...',
+        unlocked: 'Unlocked',
+        unlockAll: 'Unlock All',
+        premiumBanner: 'Unlock Premium Features',
+        price: 'Price',
       },
     },
     characterInfo: {

@@ -28,12 +28,44 @@ export default function ChatPage() {
   const [showOverflowMenu, setShowOverflowMenu] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
 
+  // Unlock popup states
+  const [showUnlockPopup, setShowUnlockPopup] = useState(false);
+  const [unlockedTiers, setUnlockedTiers] = useState<string[]>([]);
+  const [unlockingTierId, setUnlockingTierId] = useState<string | null>(null);
+
   const handleSendComment = () => {
     if (!isLoggedIn) { setShowAuthModal(true); return; }
     const trimmed = commentText.trim();
     if (!trimmed) return;
     setPostedComments(prev => [...prev, trimmed]);
     setCommentText('');
+  };
+
+  const handleUnlockTier = (tierId: string) => {
+    setUnlockingTierId(tierId);
+    setTimeout(() => {
+      setUnlockedTiers(prev => [...prev, tierId]);
+      setUnlockingTierId(null);
+    }, 500);
+  };
+
+  const handleUnlockAll = () => {
+    if (!character?.unlockTiers) return;
+    const remaining = character.unlockTiers.filter(t => !unlockedTiers.includes(t.id));
+    setUnlockingTierId('all');
+    setTimeout(() => {
+      setUnlockedTiers(prev => [...prev, ...remaining.map(t => t.id)]);
+      setUnlockingTierId(null);
+    }, 500);
+  };
+
+  const handleSimpleUnlock = () => {
+    setUnlockingTierId('simple');
+    setTimeout(() => {
+      setUnlockedTiers(['simple']);
+      setUnlockingTierId(null);
+      setShowUnlockPopup(false);
+    }, 500);
   };
 
   useEffect(() => {
@@ -236,6 +268,24 @@ export default function ChatPage() {
         )}
       </header>
 
+      {/* Premium content banner - visible only for paid characters */}
+      {character.priceType === 'paid' && (
+        <div className="bg-gradient-to-r from-teal-50 to-purple-50 border-b border-teal-100">
+          <button
+            onClick={() => setShowUnlockPopup(true)}
+            className="w-full px-4 py-2.5 flex items-center justify-center gap-2 hover:from-teal-100 hover:to-purple-100 transition-colors"
+          >
+            <svg className="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span className="text-sm font-medium text-teal-700">{t('chat.unlockPopup.premiumBanner')}</span>
+            <svg className="w-4 h-4 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      )}
+
       <div className="relative">
         <ChatInterface
           character={character}
@@ -368,6 +418,144 @@ export default function ChatPage() {
           </div>
         </div>
       </div>
+
+      {/* Unlock popup for paid content */}
+      {showUnlockPopup && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowUnlockPopup(false);
+          }}
+        >
+          <div className="bg-white rounded-2xl max-w-sm w-full mx-4 p-6 shadow-2xl">
+            {/* Header: character thumbnail + name + title */}
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                <img
+                  src={character.imageUrl}
+                  alt={character.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold text-gray-900 truncate">{character.name}</h2>
+                <p className="text-sm text-gray-500">{t('chat.unlockPopup.title')}</p>
+              </div>
+            </div>
+
+            {/* Tier-based unlock (when unlockTiers exist) */}
+            {character.unlockTiers && character.unlockTiers.length > 0 ? (
+              <div className="space-y-3">
+                {character.unlockTiers.map((tier) => {
+                  const isUnlocked = unlockedTiers.includes(tier.id) || tier.isUnlocked;
+                  const isUnlocking = unlockingTierId === tier.id || unlockingTierId === 'all';
+                  return (
+                    <div
+                      key={tier.id}
+                      className={`border rounded-xl p-4 flex items-center justify-between gap-3 ${
+                        isUnlocked ? 'border-teal-200 bg-teal-50' : 'border-gray-200'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="font-medium text-gray-900 text-sm">{tier.name}</p>
+                        <p className="text-xs text-gray-500">&yen;{tier.price.toLocaleString()}</p>
+                      </div>
+                      {isUnlocked ? (
+                        <span className="flex items-center gap-1 text-teal-600 text-sm font-medium flex-shrink-0">
+                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                          </svg>
+                          {t('chat.unlockPopup.unlocked')}
+                        </span>
+                      ) : isUnlocking ? (
+                        <span className="text-sm text-teal-500 font-medium flex-shrink-0 flex items-center gap-1">
+                          <div className="w-3.5 h-3.5 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+                          {t('chat.unlockPopup.unlocking')}
+                        </span>
+                      ) : (
+                        <button
+                          onClick={() => handleUnlockTier(tier.id)}
+                          className="px-4 py-1.5 bg-teal-500 hover:bg-teal-600 text-white text-sm font-medium rounded-lg transition-colors flex-shrink-0"
+                        >
+                          &yen;{tier.price.toLocaleString()}
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+
+                {/* Unlock All button */}
+                {(() => {
+                  const remaining = character.unlockTiers!.filter(
+                    (t) => !unlockedTiers.includes(t.id) && !t.isUnlocked
+                  );
+                  if (remaining.length <= 1) return null;
+                  const totalPrice = remaining.reduce((sum, t) => sum + t.price, 0);
+                  return (
+                    <button
+                      onClick={handleUnlockAll}
+                      disabled={unlockingTierId === 'all'}
+                      className="w-full py-3 bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-medium rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                    >
+                      {unlockingTierId === 'all' ? (
+                        <>
+                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                          {t('chat.unlockPopup.unlocking')}
+                        </>
+                      ) : (
+                        <>
+                          {t('chat.unlockPopup.unlockAll')} - &yen;{totalPrice.toLocaleString()}
+                        </>
+                      )}
+                    </button>
+                  );
+                })()}
+              </div>
+            ) : character.priceType === 'paid' ? (
+              /* Simple single-tier unlock for paid characters without tiers */
+              <div className="space-y-3">
+                <div className="border border-gray-200 rounded-xl p-4 text-center">
+                  <p className="text-xs text-gray-500 mb-1">{t('chat.unlockPopup.price')}</p>
+                  <p className="text-2xl font-bold text-gray-900">&yen;{(character.price ?? 0).toLocaleString()}</p>
+                </div>
+                {unlockedTiers.includes('simple') ? (
+                  <div className="flex items-center justify-center gap-2 py-3 text-teal-600 font-medium">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
+                    {t('chat.unlockPopup.unlocked')}
+                  </div>
+                ) : (
+                  <button
+                    onClick={handleSimpleUnlock}
+                    disabled={unlockingTierId === 'simple'}
+                    className="w-full py-3 bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-medium rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                  >
+                    {unlockingTierId === 'simple' ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        {t('chat.unlockPopup.unlocking')}
+                      </>
+                    ) : (
+                      <>
+                        &yen;{(character.price ?? 0).toLocaleString()} - {t('chat.unlockPopup.title')}
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+            ) : null}
+
+            {/* Later / dismiss button */}
+            <button
+              onClick={() => setShowUnlockPopup(false)}
+              className="w-full mt-4 py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors"
+            >
+              {t('chat.unlockPopup.later')}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Auth modal for protected actions */}
       <AuthModal
