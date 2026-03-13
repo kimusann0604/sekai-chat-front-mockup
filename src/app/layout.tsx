@@ -3,6 +3,7 @@ import '@/styles/globals.css';
 import AgeGate from '@/components/AgeGate';
 import GlobalNav from '@/components/GlobalNav';
 import MobileTabBar from '@/components/MobileTabBar';
+import CreateCharacterFAB from '@/components/CreateCharacterFAB';
 import Providers from '@/components/Providers';
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function RootLayout({
             <GlobalNav />
             {children}
             <MobileTabBar />
+            <CreateCharacterFAB />
           </AgeGate>
         </Providers>
       </body>
