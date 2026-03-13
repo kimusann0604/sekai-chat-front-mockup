@@ -8,7 +8,8 @@ import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useSubscription } from '@/lib/subscription';
-import AuthModal from '@/components/AuthModal';
+import { usePurchaseHistory } from '@/lib/purchase';
+import AuthForm from '@/components/AuthForm';
 import ChatInterface from '@/components/ChatInterface';
 
 export default function ChatPage() {
@@ -16,8 +17,9 @@ export default function ChatPage() {
   const router = useRouter();
   const id = Number(params.id);
   const { locale, toggleLocale, t } = useI18n();
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, login } = useAuth();
   const subscription = useSubscription();
+  const { isCharacterPurchased, addCharacterPurchaseRecord, isTierUnlocked, addTierUnlockRecord, addAllTiersUnlockRecord } = usePurchaseHistory();
   const [character, setCharacter] = useState<Character | null>(null);
   const [loading, setLoading] = useState(true);
   const [showPaywall, setShowPaywall] = useState(false);
@@ -34,7 +36,6 @@ export default function ChatPage() {
 
   // Unlock popup states
   const [showUnlockPopup, setShowUnlockPopup] = useState(false);
-  const [unlockedTiers, setUnlockedTiers] = useState<string[]>([]);
   const [unlockingTierId, setUnlockingTierId] = useState<string | null>(null);
 
   const handleSendComment = () => {
@@ -45,28 +46,30 @@ export default function ChatPage() {
     setCommentText('');
   };
 
-  const handleUnlockTier = (tierId: string) => {
+  const handleUnlockTier = (tierId: string, tierName: string, price: number) => {
+    if (!character) return;
     setUnlockingTierId(tierId);
     setTimeout(() => {
-      setUnlockedTiers(prev => [...prev, tierId]);
+      addTierUnlockRecord(character.id, tierId, tierName, price);
       setUnlockingTierId(null);
     }, 500);
   };
 
   const handleUnlockAll = () => {
     if (!character?.unlockTiers) return;
-    const remaining = character.unlockTiers.filter(t => !unlockedTiers.includes(t.id));
+    const remaining = character.unlockTiers.filter(t => !isTierUnlocked(character.id, t.id) && !t.isUnlocked);
     setUnlockingTierId('all');
     setTimeout(() => {
-      setUnlockedTiers(prev => [...prev, ...remaining.map(t => t.id)]);
+      addAllTiersUnlockRecord(character.id, remaining);
       setUnlockingTierId(null);
     }, 500);
   };
 
   const handleSimpleUnlock = () => {
+    if (!character) return;
     setUnlockingTierId('simple');
     setTimeout(() => {
-      setUnlockedTiers(['simple']);
+      addTierUnlockRecord(character.id, 'simple', character.name, character.price ?? 0);
       setUnlockingTierId(null);
       setShowUnlockPopup(false);
     }, 500);
@@ -81,29 +84,42 @@ export default function ChatPage() {
     load();
   }, [id]);
 
-  // Check if returning user already hit message limit
+  // Check if any tier is unlocked for this character
+  const hasAnyTierUnlocked = character?.unlockTiers
+    ? character.unlockTiers.some(t => isTierUnlocked(character.id, t.id) || t.isUnlocked)
+    : character ? isTierUnlocked(character.id, 'simple') : false;
+
+  // Check if returning user already hit message limit (skip if character is purchased or any tier unlocked)
   useEffect(() => {
     if (!character) return;
-    const hasMessageLimit = character.priceType === 'paid' && !subscription.isPremiumOrAbove;
-    if (hasMessageLimit) {
+    const hasLimit = character.priceType === 'paid' && !subscription.isPremiumOrAbove && !isCharacterPurchased(character.id) && !hasAnyTierUnlocked;
+    if (hasLimit) {
       const count = parseInt(localStorage.getItem(`chatCount_${id}`) || '0', 10);
       if (count >= 3) {
-        setShowPaywall(true);
+        if (character.unlockTiers && character.unlockTiers.length > 0) {
+          setShowUnlockPopup(true);
+        } else {
+          setShowPaywall(true);
+        }
       }
     }
-  }, [character, id, subscription.isPremiumOrAbove]);
+  }, [character, id, subscription.isPremiumOrAbove, isCharacterPurchased, hasAnyTierUnlocked]);
 
   const handleMessageLimitReached = () => {
     const currentCount = parseInt(localStorage.getItem(`chatCount_${id}`) || '0', 10);
     const newCount = currentCount + 1;
     localStorage.setItem(`chatCount_${id}`, String(newCount));
     if (newCount >= 3) {
-      setShowPaywall(true);
+      if (character?.unlockTiers && character.unlockTiers.length > 0) {
+        setShowUnlockPopup(true);
+      } else {
+        setShowPaywall(true);
+      }
     }
   };
 
-  // Determine if this character has message limits
-  const hasMessageLimit = character?.priceType === 'paid' && !subscription.isPremiumOrAbove;
+  // Determine if this character has message limits (skip for purchased characters or tier-unlocked)
+  const hasMessageLimit = character?.priceType === 'paid' && !subscription.isPremiumOrAbove && !isCharacterPurchased(character?.id ?? 0) && !hasAnyTierUnlocked;
 
   if (loading) {
     return (
@@ -128,7 +144,7 @@ export default function ChatPage() {
         <div className="px-4 h-16 flex items-center justify-between">
           {/* Left: back arrow + character name */}
           <div className="flex items-center gap-3 min-w-0">
-            <Link href="/user" className="text-gray-500 hover:text-gray-700 transition-colors flex-shrink-0">
+            <Link href="/" className="text-gray-500 hover:text-gray-700 transition-colors flex-shrink-0">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
@@ -164,7 +180,7 @@ export default function ChatPage() {
 
             {/* Shop link - hidden on mobile */}
             <Link
-              href="/user"
+              href="/shop"
               className="hidden sm:flex p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700"
               title={t('user.chat.shop')}
             >
@@ -220,7 +236,7 @@ export default function ChatPage() {
                   <div className="fixed inset-0 z-10" onClick={() => setShowOverflowMenu(false)} />
                   <div className="absolute right-0 top-full mt-1 z-20 bg-white border border-gray-200 rounded-lg shadow-xl py-1 min-w-[160px]">
                     <Link
-                      href="/user"
+                      href="/"
                       className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
                       onClick={() => setShowOverflowMenu(false)}
                     >
@@ -296,8 +312,12 @@ export default function ChatPage() {
         )}
       </header>
 
-      {/* Premium content banner - visible only for paid characters */}
-      {character.priceType === 'paid' && (
+      {/* Premium content banner - visible only for paid characters with unlockable tiers remaining */}
+      {character.priceType === 'paid' && !(
+        character.unlockTiers
+          ? character.unlockTiers.every(t => isTierUnlocked(character.id, t.id) || t.isUnlocked)
+          : isTierUnlocked(character.id, 'simple')
+      ) && (
         <div className="bg-gradient-to-r from-teal-50 to-purple-50 border-b border-teal-100">
           <button
             onClick={() => setShowUnlockPopup(true)}
@@ -322,18 +342,25 @@ export default function ChatPage() {
           t={t}
           onMessageLimitReached={hasMessageLimit ? handleMessageLimitReached : undefined}
         />
-        {/* Auth-gate overlay on chat input area when not logged in */}
+        {/* Auth-gate: looks like real chat input, triggers login on focus */}
         {!isLoggedIn && (
-          <div className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-center p-3 pt-2">
-            <button
-              onClick={() => setShowAuthModal(true)}
-              className="w-full max-w-4xl mx-auto flex items-center justify-center gap-2 bg-white/95 backdrop-blur-sm rounded-xl shadow-sm p-4 border border-gray-200 hover:border-teal-300 transition-colors cursor-pointer"
-            >
-              <svg className="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-              <span className="text-sm font-medium text-gray-700">{t('auth.actionGuard')}</span>
-            </button>
+          <div className="absolute bottom-0 left-0 right-0 z-10 p-3 pt-2">
+            <div className="max-w-4xl mx-auto flex gap-3 bg-white rounded-xl shadow-sm p-2">
+              <input
+                type="text"
+                readOnly
+                onFocus={() => setShowAuthModal(true)}
+                onClick={() => setShowAuthModal(true)}
+                placeholder={t('user.chat.placeholder')}
+                className="flex-1 px-3 py-2 text-sm focus:outline-none bg-transparent cursor-pointer"
+              />
+              <button
+                onClick={() => setShowAuthModal(true)}
+                className="btn-gradient px-6 py-2 rounded-lg transition-colors"
+              >
+                {t('user.chat.send')}
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -422,24 +449,40 @@ export default function ChatPage() {
           <div>
             <h3 className="text-xl font-bold text-gray-900 mb-4">{t('profile.pricingTitle')}</h3>
             {character.priceType === 'paid' ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="border border-gray-200 rounded-2xl p-6">
-                  <h4 className="text-lg font-bold text-gray-900 mb-2">{t('profile.freePreview')}</h4>
-                  <p className="text-sm text-gray-500">{t('profile.freePreviewDesc')}</p>
-                </div>
-                <div className="relative border-2 border-teal-500 rounded-2xl p-6">
-                  <span className="absolute -top-3 right-4 bg-teal-500 text-white text-xs px-2 py-0.5 rounded-full">Most Popular</span>
-                  <h4 className="text-lg font-bold text-gray-900 mb-2">{t('profile.paidAccess')}</h4>
-                  {character.price != null && (
-                    <p className="text-3xl font-bold text-gray-900 mb-2">&yen;{character.price.toLocaleString()}</p>
-                  )}
-                  <p className="text-sm text-gray-500">{t('profile.paidAccessDesc')}</p>
-                </div>
+              <div className="max-w-md">
+                {isCharacterPurchased(character.id) || (character.unlockTiers
+                  ? character.unlockTiers.every(t => isTierUnlocked(character.id, t.id) || t.isUnlocked)
+                  : isTierUnlocked(character.id, 'simple')
+                ) ? (
+                  <div className="border-2 border-teal-200 bg-teal-50 rounded-2xl p-6 flex items-center gap-3">
+                    <svg className="w-6 h-6 text-teal-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
+                    <div>
+                      <h4 className="text-lg font-bold text-gray-900">{t('characterInfo.purchased')}</h4>
+                      <p className="text-sm text-gray-500">{t('profile.paidAccessDesc')}</p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="border-2 border-teal-500 rounded-2xl p-6">
+                    <h4 className="text-lg font-bold text-gray-900 mb-2">{t('profile.paidAccess')}</h4>
+                    {character.price != null && (
+                      <p className="text-3xl font-bold text-gray-900 mb-2">&yen;{character.price.toLocaleString()}</p>
+                    )}
+                    <p className="text-sm text-gray-500 mb-4">{t('profile.paidAccessDesc')}</p>
+                    <button
+                      onClick={() => setShowUnlockPopup(true)}
+                      className="w-full py-3 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold rounded-xl transition-all"
+                    >
+                      {t('profile.unlockAccess')}
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="max-w-md">
                 <div className="border border-gray-200 rounded-2xl p-6">
-                  <h4 className="text-lg font-bold text-gray-900 mb-2">{t('profile.freePreview')}</h4>
+                  <h4 className="text-lg font-bold text-gray-900 mb-2">{t('browse.free')}</h4>
                   <p className="text-sm text-gray-500">{t('profile.freePreviewDesc')}</p>
                 </div>
               </div>
@@ -486,6 +529,7 @@ export default function ChatPage() {
               {/* Secondary CTA: Purchase character */}
               <button
                 onClick={() => {
+                  if (character) addCharacterPurchaseRecord(character);
                   handleSimpleUnlock();
                   setShowPaywall(false);
                 }}
@@ -529,7 +573,7 @@ export default function ChatPage() {
             {character.unlockTiers && character.unlockTiers.length > 0 ? (
               <div className="space-y-3">
                 {character.unlockTiers.map((tier) => {
-                  const isUnlocked = unlockedTiers.includes(tier.id) || tier.isUnlocked;
+                  const isUnlocked = isTierUnlocked(character.id, tier.id) || tier.isUnlocked;
                   const isUnlocking = unlockingTierId === tier.id || unlockingTierId === 'all';
                   return (
                     <div
@@ -556,7 +600,7 @@ export default function ChatPage() {
                         </span>
                       ) : (
                         <button
-                          onClick={() => handleUnlockTier(tier.id)}
+                          onClick={() => handleUnlockTier(tier.id, tier.name, tier.price)}
                           className="px-4 py-1.5 bg-teal-500 hover:bg-teal-600 text-white text-sm font-medium rounded-lg transition-colors flex-shrink-0"
                         >
                           &yen;{tier.price.toLocaleString()}
@@ -569,7 +613,7 @@ export default function ChatPage() {
                 {/* Unlock All button */}
                 {(() => {
                   const remaining = character.unlockTiers!.filter(
-                    (t) => !unlockedTiers.includes(t.id) && !t.isUnlocked
+                    (t) => !isTierUnlocked(character.id, t.id) && !t.isUnlocked
                   );
                   if (remaining.length <= 1) return null;
                   const totalPrice = remaining.reduce((sum, t) => sum + t.price, 0);
@@ -600,7 +644,7 @@ export default function ChatPage() {
                   <p className="text-xs text-gray-500 mb-1">{t('chat.unlockPopup.price')}</p>
                   <p className="text-2xl font-bold text-gray-900">&yen;{(character.price ?? 0).toLocaleString()}</p>
                 </div>
-                {unlockedTiers.includes('simple') ? (
+                {isTierUnlocked(character.id, 'simple') ? (
                   <div className="flex items-center justify-center gap-2 py-3 text-teal-600 font-medium">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
@@ -628,10 +672,23 @@ export default function ChatPage() {
               </div>
             ) : null}
 
+            {/* Separator + Upgrade plan */}
+            <div className="flex items-center gap-3 mt-4 mb-3">
+              <div className="flex-1 h-px bg-gray-200" />
+              <span className="text-xs text-gray-400">{t('subscription.paywall.orSeparator')}</span>
+              <div className="flex-1 h-px bg-gray-200" />
+            </div>
+            <button
+              onClick={() => router.push('/shop')}
+              className="w-full py-2.5 border-2 border-gray-200 hover:border-teal-300 text-gray-700 font-medium rounded-xl transition-all text-sm"
+            >
+              {t('subscription.paywall.upgradeButton')}
+            </button>
+
             {/* Later / dismiss button */}
             <button
               onClick={() => setShowUnlockPopup(false)}
-              className="w-full mt-4 py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors"
+              className="w-full mt-3 py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors"
             >
               {t('chat.unlockPopup.later')}
             </button>
@@ -639,12 +696,30 @@ export default function ChatPage() {
         </div>
       )}
 
-      {/* Auth modal for protected actions */}
-      <AuthModal
-        isOpen={showAuthModal}
-        onClose={() => setShowAuthModal(false)}
-        onLoginSuccess={() => setShowAuthModal(false)}
-      />
+      {/* Auth overlay for protected actions */}
+      {showAuthModal && !isLoggedIn && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 backdrop-blur-sm overflow-y-auto py-8"
+          onClick={(e) => { if (e.target === e.currentTarget) setShowAuthModal(false); }}
+        >
+          <div className="bg-white rounded-2xl shadow-xl p-8 mx-4 max-w-md w-full relative" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setShowAuthModal(false)}
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors rounded-full hover:bg-gray-100"
+              aria-label="Close"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <h2 className="text-xl font-bold text-center mb-2">
+              <span className="gradient-text">Sekai Chat</span>
+            </h2>
+            <p className="text-sm text-gray-500 text-center mb-6">{t('auth.actionGuard')}</p>
+            <AuthForm t={t} onLogin={() => { login(); setShowAuthModal(false); }} redirectTo="" />
+          </div>
+        </div>
+      )}
 
       {/* Profile modal */}
       {showProfileModal && (

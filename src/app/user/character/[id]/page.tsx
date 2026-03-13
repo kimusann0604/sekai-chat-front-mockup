@@ -1,19 +1,30 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
+import { usePurchaseHistory } from '@/lib/purchase';
+import LinkifiedText from '@/components/LinkifiedText';
 
 export default function CharacterInfoPage() {
   const params = useParams();
+  const router = useRouter();
   const id = Number(params.id);
   const { locale, t } = useI18n();
   const [character, setCharacter] = useState<Character | null>(null);
   const [otherCharacters, setOtherCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
+  const [descExpanded, setDescExpanded] = useState(false);
+  const descRef = useRef<HTMLDivElement>(null);
+  const [isClamped, setIsClamped] = useState(false);
+  const { isTierUnlocked, addTierUnlockRecord, addAllTiersUnlockRecord, isCharacterPurchased, addCharacterPurchaseRecord } = usePurchaseHistory();
+  const [unlockingTierId, setUnlockingTierId] = useState<string | null>(null);
+  const [showUnlockConfirm, setShowUnlockConfirm] = useState<{ tierId: string; tierName: string; price: number } | null>(null);
+  const [showUnlockAllConfirm, setShowUnlockAllConfirm] = useState(false);
+  const [showPurchaseConfirm, setShowPurchaseConfirm] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -33,6 +44,12 @@ export default function CharacterInfoPage() {
     };
     load();
   }, [id]);
+
+  useEffect(() => {
+    if (descRef.current && !descExpanded) {
+      setIsClamped(descRef.current.scrollHeight > descRef.current.clientHeight);
+    }
+  }, [character?.description, descExpanded]);
 
   if (loading) {
     return (
@@ -153,14 +170,27 @@ export default function CharacterInfoPage() {
         </div>
 
         {/* Description section - YouTube-style free text */}
-        <div className="bg-white rounded-2xl p-6">
+        <div id="description" className="bg-white rounded-2xl p-6 scroll-mt-20">
           <h3 className="text-lg font-semibold text-gray-900 mb-3">
             {t('characterInfo.description')}
           </h3>
           {character.description ? (
-            <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
-              {character.description}
-            </p>
+            <>
+              <div
+                ref={descRef}
+                className={`text-gray-700 leading-relaxed whitespace-pre-wrap ${!descExpanded ? 'line-clamp-3' : ''}`}
+              >
+                <LinkifiedText text={character.description} />
+              </div>
+              {isClamped && (
+                <button
+                  onClick={() => setDescExpanded(!descExpanded)}
+                  className="text-sm text-teal-600 font-medium mt-1 hover:text-teal-700"
+                >
+                  {descExpanded ? t('characterInfo.showLess') : t('characterInfo.showMore')}
+                </button>
+              )}
+            </>
           ) : (
             <p className="text-gray-400 italic">{t('characterInfo.noDescription')}</p>
           )}
@@ -209,56 +239,98 @@ export default function CharacterInfoPage() {
           </h3>
           {character.unlockTiers && character.unlockTiers.length > 0 ? (
             <div className="space-y-3">
-              {character.unlockTiers.map((tier) => (
-                <div
-                  key={tier.id}
-                  className="flex items-center justify-between border border-gray-200 rounded-xl p-4"
-                >
-                  <div>
-                    <p className="font-medium text-gray-900">{tier.name}</p>
-                    <p className="text-sm text-gray-500">
-                      &yen;{tier.price.toLocaleString()}
-                    </p>
+              {character.unlockTiers.map((tier) => {
+                const isUnlocked = isTierUnlocked(character.id, tier.id) || tier.isUnlocked;
+                const isUnlocking = unlockingTierId === tier.id || unlockingTierId === 'all';
+                return (
+                  <div
+                    key={tier.id}
+                    className={`flex items-center justify-between border rounded-xl p-4 ${
+                      isUnlocked ? 'border-teal-200 bg-teal-50' : 'border-gray-200'
+                    }`}
+                  >
+                    <div>
+                      <p className="font-medium text-gray-900">{tier.name}</p>
+                      <p className="text-sm text-gray-500">
+                        &yen;{tier.price.toLocaleString()}
+                      </p>
+                    </div>
+                    {isUnlocked ? (
+                      <span className="flex items-center gap-1 text-teal-600 text-sm font-medium">
+                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                        </svg>
+                        {t('characterInfo.unlocked')}
+                      </span>
+                    ) : isUnlocking ? (
+                      <span className="text-sm text-teal-500 font-medium flex items-center gap-1">
+                        <div className="w-3.5 h-3.5 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+                      </span>
+                    ) : (
+                      <button
+                        onClick={() => setShowUnlockConfirm({ tierId: tier.id, tierName: tier.name, price: tier.price })}
+                        className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:from-teal-600 hover:to-cyan-600 transition-all"
+                      >
+                        {t('characterInfo.unlock')}
+                      </button>
+                    )}
                   </div>
-                  {tier.isUnlocked ? (
-                    <span className="text-sm text-teal-600 font-medium">
-                      {t('characterInfo.unlocked')}
-                    </span>
-                  ) : (
-                    <button className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:from-teal-600 hover:to-cyan-600 transition-all">
-                      {t('characterInfo.unlock')}
-                    </button>
-                  )}
-                </div>
-              ))}
-              {character.unlockTiers.length > 1 && (
-                <button className="w-full border-2 border-teal-500 text-teal-600 font-semibold py-3 rounded-xl hover:bg-teal-50 transition-colors">
-                  {t('characterInfo.unlockAll')}
-                </button>
-              )}
+                );
+              })}
+              {(() => {
+                const remaining = character.unlockTiers!.filter(
+                  (t) => !isTierUnlocked(character.id, t.id) && !t.isUnlocked
+                );
+                if (remaining.length <= 1) return null;
+                const totalPrice = remaining.reduce((sum, t) => sum + t.price, 0);
+                return (
+                  <button
+                    onClick={() => setShowUnlockAllConfirm(true)}
+                    disabled={unlockingTierId === 'all'}
+                    className="w-full border-2 border-teal-500 text-teal-600 font-semibold py-3 rounded-xl hover:bg-teal-50 transition-colors disabled:opacity-60"
+                  >
+                    {unlockingTierId === 'all' ? (
+                      <span className="flex items-center justify-center gap-2">
+                        <div className="w-4 h-4 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+                      </span>
+                    ) : (
+                      <>{t('characterInfo.unlockAll')} - &yen;{totalPrice.toLocaleString()}</>
+                    )}
+                  </button>
+                );
+              })()}
             </div>
           ) : character.priceType === 'paid' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="border border-gray-200 rounded-xl p-5">
-                <h4 className="text-base font-bold text-gray-900 mb-1">
-                  {t('profile.freePreview')}
-                </h4>
-                <p className="text-sm text-gray-500">{t('profile.freePreviewDesc')}</p>
-              </div>
-              <div className="relative border-2 border-teal-500 rounded-xl p-5">
-                <span className="absolute -top-3 right-4 bg-teal-500 text-white text-xs px-2 py-0.5 rounded-full">
-                  Most Popular
-                </span>
-                <h4 className="text-base font-bold text-gray-900 mb-1">
-                  {t('profile.paidAccess')}
-                </h4>
-                {character.price != null && (
-                  <p className="text-2xl font-bold text-gray-900 mb-1">
-                    &yen;{character.price.toLocaleString()}
-                  </p>
-                )}
-                <p className="text-sm text-gray-500">{t('profile.paidAccessDesc')}</p>
-              </div>
+            <div className="max-w-md">
+              {isCharacterPurchased(character.id) ? (
+                <div className="border-2 border-teal-200 bg-teal-50 rounded-xl p-5 flex items-center gap-3">
+                  <svg className="w-6 h-6 text-teal-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                  </svg>
+                  <div>
+                    <h4 className="text-base font-bold text-gray-900">{t('characterInfo.purchased')}</h4>
+                    <p className="text-sm text-gray-500">{t('profile.paidAccessDesc')}</p>
+                  </div>
+                </div>
+              ) : (
+                <div className="border-2 border-teal-500 rounded-xl p-5">
+                  <h4 className="text-base font-bold text-gray-900 mb-1">
+                    {t('profile.paidAccess')}
+                  </h4>
+                  {character.price != null && (
+                    <p className="text-2xl font-bold text-gray-900 mb-1">
+                      &yen;{character.price.toLocaleString()}
+                    </p>
+                  )}
+                  <p className="text-sm text-gray-500 mb-4">{t('profile.paidAccessDesc')}</p>
+                  <button
+                    onClick={() => setShowPurchaseConfirm(true)}
+                    className="w-full py-3 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold rounded-xl transition-all"
+                  >
+                    {t('profile.unlockAccess')}
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <div className="max-w-md">
@@ -271,6 +343,88 @@ export default function CharacterInfoPage() {
             </div>
           )}
         </div>
+
+        {/* Unlock confirmation popup (tier) */}
+        {showUnlockConfirm && (
+          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setShowUnlockConfirm(null)}>
+            <div className="bg-white rounded-2xl max-w-sm w-full mx-4 p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">{t('characterInfo.confirmUnlock')}</h3>
+              <p className="text-sm text-gray-600 mb-1">{showUnlockConfirm.tierName}</p>
+              <p className="text-2xl font-bold text-gray-900 mb-4">&yen;{showUnlockConfirm.price.toLocaleString()}</p>
+              <button
+                onClick={() => {
+                  setUnlockingTierId(showUnlockConfirm.tierId);
+                  setShowUnlockConfirm(null);
+                  setTimeout(() => {
+                    addTierUnlockRecord(character.id, showUnlockConfirm.tierId, showUnlockConfirm.tierName, showUnlockConfirm.price);
+                    setUnlockingTierId(null);
+                  }, 500);
+                }}
+                className="w-full py-3 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold rounded-xl transition-all mb-3"
+              >
+                {t('characterInfo.confirmUnlock')}
+              </button>
+              <button onClick={() => setShowUnlockConfirm(null)} className="w-full py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                {t('shop.subscriptionConfirm.cancel')}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Unlock All confirmation popup */}
+        {showUnlockAllConfirm && character.unlockTiers && (
+          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setShowUnlockAllConfirm(false)}>
+            <div className="bg-white rounded-2xl max-w-sm w-full mx-4 p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">{t('characterInfo.confirmUnlock')}</h3>
+              <p className="text-sm text-gray-600 mb-1">{t('characterInfo.unlockAll')}</p>
+              {(() => {
+                const remaining = character.unlockTiers!.filter(t => !isTierUnlocked(character.id, t.id) && !t.isUnlocked);
+                const total = remaining.reduce((sum, t) => sum + t.price, 0);
+                return <p className="text-2xl font-bold text-gray-900 mb-4">&yen;{total.toLocaleString()}</p>;
+              })()}
+              <button
+                onClick={() => {
+                  const remaining = character.unlockTiers!.filter(t => !isTierUnlocked(character.id, t.id) && !t.isUnlocked);
+                  setUnlockingTierId('all');
+                  setShowUnlockAllConfirm(false);
+                  setTimeout(() => {
+                    addAllTiersUnlockRecord(character.id, remaining);
+                    setUnlockingTierId(null);
+                  }, 500);
+                }}
+                className="w-full py-3 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold rounded-xl transition-all mb-3"
+              >
+                {t('characterInfo.confirmUnlock')}
+              </button>
+              <button onClick={() => setShowUnlockAllConfirm(false)} className="w-full py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                {t('shop.subscriptionConfirm.cancel')}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Character purchase confirmation popup */}
+        {showPurchaseConfirm && character.priceType === 'paid' && (
+          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setShowPurchaseConfirm(false)}>
+            <div className="bg-white rounded-2xl max-w-sm w-full mx-4 p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">{t('characterInfo.confirmUnlock')}</h3>
+              <p className="text-sm text-gray-600 mb-1">{character.name}</p>
+              <p className="text-2xl font-bold text-gray-900 mb-4">&yen;{(character.price ?? 0).toLocaleString()}</p>
+              <button
+                onClick={() => {
+                  addCharacterPurchaseRecord(character);
+                  setShowPurchaseConfirm(false);
+                }}
+                className="w-full py-3 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold rounded-xl transition-all mb-3"
+              >
+                {t('characterInfo.confirmUnlock')}
+              </button>
+              <button onClick={() => setShowPurchaseConfirm(false)} className="w-full py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                {t('shop.subscriptionConfirm.cancel')}
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Other characters by same creator */}
         {otherCharacters.length > 0 && (
