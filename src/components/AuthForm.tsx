@@ -25,6 +25,13 @@ export default function AuthForm({ t, onLogin }: AuthFormProps) {
     router.push('/mypage');
   };
 
+  const handleDemoLogin = () => {
+    setEmail('demo@sekaichat.com');
+    setPassword('demo1234');
+    if (onLogin) onLogin();
+    router.push('/mypage');
+  };
+
   return (
     <div>
       {/* Login/Signup Toggle Tabs */}
@@ -57,6 +64,20 @@ export default function AuthForm({ t, onLogin }: AuthFormProps) {
       <h2 className="text-lg font-semibold text-gray-800 mb-6 text-center">
         {mode === 'login' ? t('login.title') : t('login.signupTitle')}
       </h2>
+
+      {/* Demo Account Button (login mode only) */}
+      {mode === 'login' && (
+        <button
+          type="button"
+          onClick={handleDemoLogin}
+          className="w-full mb-4 py-3 px-4 bg-amber-50 border-2 border-amber-300 rounded-xl text-amber-700 font-semibold text-sm hover:bg-amber-100 transition-colors flex items-center justify-center gap-2"
+        >
+          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          {t('login.demoButton')}
+        </button>
+      )}
 
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-4">

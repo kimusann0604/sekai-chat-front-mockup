@@ -228,6 +228,7 @@ const translations = {
       hasAccount: 'すでにアカウントをお持ちですか？',
       switchToSignup: '新規登録',
       switchToLogin: 'ログイン',
+      demoButton: 'デモアカウントでログイン',
     },
     nav: {
       home: 'ホーム',
@@ -527,6 +528,7 @@ const translations = {
       hasAccount: 'Already have an account?',
       switchToSignup: 'Sign Up',
       switchToLogin: 'Login',
+      demoButton: 'Log in with Demo Account',
     },
     nav: {
       home: 'Home',
