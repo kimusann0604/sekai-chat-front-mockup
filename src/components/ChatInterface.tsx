@@ -17,14 +17,16 @@ interface ChatInterfaceProps {
   locale: Locale;
   onToggleLocale: () => void;
   t: (key: string) => string;
+  onMessageLimitReached?: () => void;
 }
 
-export default function ChatInterface({ character, locale, onToggleLocale, t }: ChatInterfaceProps) {
+export default function ChatInterface({ character, locale, onToggleLocale, t, onMessageLimitReached }: ChatInterfaceProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isTalking, setIsTalking] = useState(false);
   const [showLog, setShowLog] = useState(false);
   const logEndRef = useRef<HTMLDivElement>(null);
+  const limitReachedRef = useRef(false);
 
   // Derive the latest character message for voice text overlay
   const latestCharacterMessage = [...messages].reverse().find(m => m.role === 'character');
@@ -69,7 +71,17 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
         role: 'character',
         content: response,
       };
-      setMessages(prev => [...prev, characterMessage]);
+      setMessages(prev => {
+        const updated = [...prev, characterMessage];
+        // Count AI replies excluding greeting (id '0')
+        const aiReplyCount = updated.filter(m => m.role === 'character' && m.id !== '0').length;
+        if (onMessageLimitReached && aiReplyCount >= 3 && !limitReachedRef.current) {
+          limitReachedRef.current = true;
+          // Call on next tick to avoid state update during render
+          setTimeout(() => onMessageLimitReached(), 0);
+        }
+        return updated;
+      });
 
       // Speak if voice is enabled
       if ('speechSynthesis' in window) {
@@ -125,19 +137,20 @@ export default function ChatInterface({ character, locale, onToggleLocale, t }: 
 
         {/* Text input area */}
         <div className="p-3 pt-2">
-          <div className="max-w-4xl mx-auto flex gap-3 bg-white rounded-xl shadow-sm p-2">
+          <div className="max-w-4xl mx-auto flex gap-3 bg-white rounded-xl shadow-sm p-2 relative">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder={t('user.chat.placeholder')}
+              placeholder={limitReachedRef.current ? t('subscription.paywall.title') : t('user.chat.placeholder')}
               aria-label={t('user.chat.inputLabel')}
-              className="flex-1 px-3 py-2 text-sm focus:outline-none bg-transparent"
+              disabled={limitReachedRef.current}
+              className={`flex-1 px-3 py-2 text-sm focus:outline-none bg-transparent ${limitReachedRef.current ? 'text-gray-400 cursor-not-allowed' : ''}`}
             />
             <button
               onClick={handleSend}
-              disabled={!input.trim()}
+              disabled={!input.trim() || limitReachedRef.current}
               className="btn-gradient px-6 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {t('user.chat.send')}

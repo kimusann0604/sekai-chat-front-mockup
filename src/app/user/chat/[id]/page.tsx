@@ -1,22 +1,26 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { useSubscription } from '@/lib/subscription';
 import AuthModal from '@/components/AuthModal';
 import ChatInterface from '@/components/ChatInterface';
 
 export default function ChatPage() {
   const params = useParams();
+  const router = useRouter();
   const id = Number(params.id);
   const { locale, toggleLocale, t } = useI18n();
   const { isLoggedIn } = useAuth();
+  const subscription = useSubscription();
   const [character, setCharacter] = useState<Character | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showPaywall, setShowPaywall] = useState(false);
 
   // Social feature states
   const [showProfileModal, setShowProfileModal] = useState(false);
@@ -76,6 +80,30 @@ export default function ChatPage() {
     };
     load();
   }, [id]);
+
+  // Check if returning user already hit message limit
+  useEffect(() => {
+    if (!character) return;
+    const hasMessageLimit = character.priceType === 'paid' && !subscription.isPremiumOrAbove;
+    if (hasMessageLimit) {
+      const count = parseInt(localStorage.getItem(`chatCount_${id}`) || '0', 10);
+      if (count >= 3) {
+        setShowPaywall(true);
+      }
+    }
+  }, [character, id, subscription.isPremiumOrAbove]);
+
+  const handleMessageLimitReached = () => {
+    const currentCount = parseInt(localStorage.getItem(`chatCount_${id}`) || '0', 10);
+    const newCount = currentCount + 1;
+    localStorage.setItem(`chatCount_${id}`, String(newCount));
+    if (newCount >= 3) {
+      setShowPaywall(true);
+    }
+  };
+
+  // Determine if this character has message limits
+  const hasMessageLimit = character?.priceType === 'paid' && !subscription.isPremiumOrAbove;
 
   if (loading) {
     return (
@@ -292,6 +320,7 @@ export default function ChatPage() {
           locale={locale}
           onToggleLocale={toggleLocale}
           t={t}
+          onMessageLimitReached={hasMessageLimit ? handleMessageLimitReached : undefined}
         />
         {/* Auth-gate overlay on chat input area when not logged in */}
         {!isLoggedIn && (
@@ -418,6 +447,59 @@ export default function ChatPage() {
           </div>
         </div>
       </div>
+
+      {/* Paywall popup for message limit */}
+      {showPaywall && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
+          <div className="bg-white rounded-2xl max-w-sm w-full mx-4 overflow-hidden shadow-2xl">
+            {/* Character image banner */}
+            <div className="relative aspect-[16/9] overflow-hidden">
+              <img
+                src={character.imageUrl}
+                alt={character.name}
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            </div>
+
+            {/* Content */}
+            <div className="p-6">
+              <p className="font-bold text-gray-900 mb-1">{character.name}</p>
+              <h2 className="text-lg font-bold text-gray-900 mb-2">{t('subscription.paywall.title')}</h2>
+              <p className="text-sm text-gray-500 mb-5">{t('subscription.paywall.description')}</p>
+
+              {/* Primary CTA: Upgrade Plan */}
+              <button
+                onClick={() => router.push('/shop')}
+                className="w-full py-3 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold rounded-xl transition-all mb-4"
+              >
+                {t('subscription.paywall.upgradeButton')}
+              </button>
+
+              {/* Separator */}
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex-1 h-px bg-gray-200" />
+                <span className="text-xs text-gray-400">{t('subscription.paywall.orSeparator')}</span>
+                <div className="flex-1 h-px bg-gray-200" />
+              </div>
+
+              {/* Secondary CTA: Purchase character */}
+              <button
+                onClick={() => {
+                  handleSimpleUnlock();
+                  setShowPaywall(false);
+                }}
+                className="w-full py-3 border-2 border-gray-200 hover:border-teal-300 text-gray-700 font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
+              >
+                {t('subscription.paywall.characterPurchase')}
+                {character.price != null && (
+                  <span className="text-teal-600">&yen;{character.price.toLocaleString()}</span>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Unlock popup for paid content */}
       {showUnlockPopup && (
