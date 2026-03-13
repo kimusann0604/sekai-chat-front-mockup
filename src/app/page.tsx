@@ -9,6 +9,14 @@ import FeaturedCarousel from '@/components/FeaturedCarousel';
 type SortBy = 'popular' | 'likes' | 'newest';
 type PriceFilter = 'all' | 'free' | 'paid';
 
+const GENRE_TABS = [
+  { key: 'all', labelKey: 'genre.all', tags: [] as string[] },
+  { key: 'school', labelKey: 'genre.school', tags: ['学園', 'アイドル'] },
+  { key: 'romance', labelKey: 'genre.romance', tags: ['恋愛', '照れ屋', '甘え', '純情', '健気'] },
+  { key: 'cool', labelKey: 'genre.cool', tags: ['クール', '知的', 'お姉さん', 'ツンデレ'] },
+  { key: 'fantasy', labelKey: 'genre.fantasy', tags: ['ファンタジー', '小悪魔', 'メランコリー', '文学', '癒し'] },
+];
+
 export default function HomePage() {
   const { locale, t } = useI18n();
   const [characters, setCharacters] = useState<Character[]>([]);
@@ -20,6 +28,12 @@ export default function HomePage() {
   const [priceFilter, setPriceFilter] = useState<PriceFilter>('all');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
+  // Genre tab state
+  const [activeGenre, setActiveGenre] = useState<string>('all');
+
+  // Responsive detection for display limit
+  const [isMobile, setIsMobile] = useState(false);
+
   useEffect(() => {
     const load = async () => {
       const data = await api.getCharacters();
@@ -28,6 +42,16 @@ export default function HomePage() {
     };
     load();
   }, []);
+
+  // Detect viewport width for display limit
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const displayLimit = isMobile ? 4 : 10;
 
   // Extract unique tags from all characters
   const allTags = useMemo(() => {
@@ -38,7 +62,7 @@ export default function HomePage() {
     return Array.from(tagSet).sort();
   }, [characters]);
 
-  // Filter and sort characters
+  // Filter and sort characters (existing logic)
   const filteredCharacters = useMemo(() => {
     let result = [...characters];
 
@@ -82,6 +106,21 @@ export default function HomePage() {
     return result;
   }, [characters, searchQuery, priceFilter, selectedTags, sortBy]);
 
+  // Genre-filtered characters (OR logic -- any matching tag counts)
+  const genreFilteredCharacters = useMemo(() => {
+    if (activeGenre === 'all') return filteredCharacters;
+    const activeTab = GENRE_TABS.find((tab) => tab.key === activeGenre);
+    if (!activeTab || activeTab.tags.length === 0) return filteredCharacters;
+    return filteredCharacters.filter((c) =>
+      c.tags?.some((tag) => activeTab.tags.includes(tag))
+    );
+  }, [filteredCharacters, activeGenre]);
+
+  // Display-limited characters
+  const displayedCharacters = useMemo(() => {
+    return genreFilteredCharacters.slice(0, displayLimit);
+  }, [genreFilteredCharacters, displayLimit]);
+
   // Top 5 characters by viewCount for featured carousel
   const featuredCharacters = useMemo(() => {
     return [...characters]
@@ -112,21 +151,49 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gray-50 pt-16 pb-20 md:pb-8">
-      <div className="max-w-7xl mx-auto px-4">
-        {/* Featured carousel */}
-        {!loading && featuredCharacters.length > 0 && (
+      {/* Featured carousel -- full width */}
+      {!loading && featuredCharacters.length > 0 && (
+        <div className="w-full px-4 md:px-6 mb-6">
           <FeaturedCarousel
             characters={featuredCharacters}
             t={t}
             locale={locale}
           />
-        )}
+        </div>
+      )}
 
+      {/* Genre tabs */}
+      {!loading && (
+        <div className="max-w-7xl mx-auto px-4 mb-4">
+          <h2 className="text-sm font-semibold text-gray-700 mb-2">{t('genre.sectionTitle')}</h2>
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
+            {GENRE_TABS.map((tab) => (
+              <button
+                key={tab.key}
+                onClick={() => setActiveGenre(tab.key)}
+                className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  activeGenre === tab.key
+                    ? 'bg-teal-500 text-white'
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                {t(tab.labelKey)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="max-w-7xl mx-auto px-4">
         {/* Result count */}
         {!loading && (
           <div className="py-3">
             <p className="text-sm text-gray-500">
-              {filteredCharacters.length} {t('browse.results')}
+              {displayedCharacters.length}
+              {genreFilteredCharacters.length > displayLimit && (
+                <span> / {genreFilteredCharacters.length}</span>
+              )}
+              {' '}{t('browse.results')}
             </p>
           </div>
         )}
@@ -252,7 +319,7 @@ export default function HomePage() {
           <div className="flex justify-center py-16">
             <div className="w-8 h-8 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
           </div>
-        ) : filteredCharacters.length === 0 ? (
+        ) : displayedCharacters.length === 0 ? (
           <div className="text-center py-16">
             <p className="text-gray-500 mb-4">{t('browse.noResults')}</p>
             {hasActiveFilters && (
@@ -265,17 +332,31 @@ export default function HomePage() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 overflow-hidden">
-            {filteredCharacters.map((character) => (
-              <CharacterCard
-                key={character.id}
-                character={character}
-                mode="user"
-                t={t}
-                locale={locale}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 overflow-hidden">
+              {displayedCharacters.map((character) => (
+                <CharacterCard
+                  key={character.id}
+                  character={character}
+                  mode="user"
+                  t={t}
+                  locale={locale}
+                />
+              ))}
+            </div>
+
+            {/* "View All" link when genre is active and more characters exist */}
+            {activeGenre !== 'all' && genreFilteredCharacters.length > displayLimit && (
+              <div className="text-center mt-4">
+                <button
+                  onClick={() => setActiveGenre('all')}
+                  className="text-sm text-teal-600 hover:text-teal-700 font-medium"
+                >
+                  {t('genre.showAll')} ({genreFilteredCharacters.length})
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
