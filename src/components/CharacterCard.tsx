@@ -81,8 +81,8 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
 
     return (
       <div className={`card group relative min-w-0 overflow-hidden transition-shadow duration-200${character.isFavorited ? ' ring-2 ring-teal-400 ring-offset-1' : ''}`}>
+        {/* Thumbnail area -> click goes to chat (instant chat per Hashimoto) */}
         <Link href={`/user/chat/${character.id}`} className="block overflow-hidden">
-          {/* Thumbnail area */}
           <div className="relative aspect-[3/4] sm:h-52 sm:aspect-auto bg-white overflow-hidden">
             <Image
               src={thumbnailSrc}
@@ -113,8 +113,10 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
               </span>
             )}
           </div>
+        </Link>
 
-          {/* Content area */}
+        {/* Info area -> click goes to character info page */}
+        <Link href={`/user/character/${character.id}`} className="block hover:bg-gray-50 transition-colors">
           <div className="p-2.5 sm:p-4">
             {/* Creator name + IP certification inline */}
             {character.creatorName && (
@@ -172,54 +174,54 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
               </div>
             )}
           </div>
-        </Link>
 
-        {/* Social stats bar */}
-        <div className="px-2.5 sm:px-4 pb-2 sm:pb-3 pt-0">
-          <div className="flex items-center gap-2 sm:gap-3 text-xs text-gray-500 border-t border-gray-100 pt-2">
-            {/* Views */}
-            <div className="flex items-center gap-1">
-              <EyeIcon />
-              <span>{formatCount(character.viewCount ?? 0, locale)}</span>
-            </div>
+          {/* Social stats bar */}
+          <div className="px-2.5 sm:px-4 pb-2 sm:pb-3 pt-0">
+            <div className="flex items-center gap-2 sm:gap-3 text-xs text-gray-500 border-t border-gray-100 pt-2">
+              {/* Views */}
+              <div className="flex items-center gap-1">
+                <EyeIcon />
+                <span>{formatCount(character.viewCount ?? 0, locale)}</span>
+              </div>
 
-            {/* Likes */}
-            <div className="flex items-center gap-1">
-              <HeartIcon />
-              <span>{formatCount(character.likeCount ?? 0, locale)}</span>
-            </div>
+              {/* Likes */}
+              <div className="flex items-center gap-1">
+                <HeartIcon />
+                <span>{formatCount(character.likeCount ?? 0, locale)}</span>
+              </div>
 
-            {/* Comments with preview */}
-            <div
-              className="relative flex items-center gap-1 cursor-pointer"
-              onMouseEnter={() => setShowCommentPreview(true)}
-              onMouseLeave={() => setShowCommentPreview(false)}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setShowCommentPreview((prev) => !prev);
-              }}
-            >
-              <ChatBubbleIcon />
-              <span>{formatCount(character.commentCount ?? 0, locale)}</span>
+              {/* Comments with preview */}
+              <div
+                className="relative flex items-center gap-1 cursor-pointer"
+                onMouseEnter={() => setShowCommentPreview(true)}
+                onMouseLeave={() => setShowCommentPreview(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setShowCommentPreview((prev) => !prev);
+                }}
+              >
+                <ChatBubbleIcon />
+                <span>{formatCount(character.commentCount ?? 0, locale)}</span>
 
-              {/* Comment preview tooltip */}
-              {showCommentPreview && character.commentPreview && (
-                <div
-                  className="absolute left-0 top-full mt-2 bg-gray-800 text-white text-xs rounded-lg px-3 py-2 max-w-[200px] z-50 shadow-lg"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                  }}
-                >
-                  <div className="absolute -top-1 left-3 w-2 h-2 bg-gray-800 rotate-45" />
-                  <p className="font-medium text-gray-300 mb-0.5">{t('browse.commentPreview')}</p>
-                  <p className="line-clamp-2">{character.commentPreview}</p>
-                </div>
-              )}
+                {/* Comment preview tooltip */}
+                {showCommentPreview && character.commentPreview && (
+                  <div
+                    className="absolute left-0 top-full mt-2 bg-gray-800 text-white text-xs rounded-lg px-3 py-2 max-w-[200px] z-50 shadow-lg"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }}
+                  >
+                    <div className="absolute -top-1 left-3 w-2 h-2 bg-gray-800 rotate-45" />
+                    <p className="font-medium text-gray-300 mb-0.5">{t('browse.commentPreview')}</p>
+                    <p className="line-clamp-2">{character.commentPreview}</p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        </Link>
       </div>
     );
   }
