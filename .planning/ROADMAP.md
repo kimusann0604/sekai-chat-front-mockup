@@ -22,6 +22,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 8: UX Refactoring** - User-first top page, MyPage creator integration, image fixes, UI quality polish (completed 2026-03-12)
 - [x] **Phase 9: Iguchi Feedback v2** - LP削除、常時CTA、オートフィルログイン、キャラ詳細→チャット統合、収益棒グラフ化
 - [x] **Phase 10: Komine Feedback v2** - クリエイタースタジオ独立化・認証ポップアップ (completed 2026-03-13)
+- [ ] **Phase 11: Hashimoto Feedback v2** - テキスト検索、プレイ済み/更新タグ、カード価格バッジ移動、即チャット導線、課金ポップアップ、キャラ情報画面、お気に入り強調、ショップ導線
 
 ## Phase Details
 
@@ -172,7 +173,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -186,6 +187,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 8. UX Refactoring | 3/3 | Complete | 2026-03-12 |
 | 9. Iguchi Feedback v2 | 5/5 | Complete | 2026-03-13 |
 | 10. Komine Feedback v2 | 2/2 | Complete    | 2026-03-13 |
+| 11. Hashimoto Feedback v2 | 0/3 | Planning  | - |
 
 ### Phase 10: Komine Feedback v2 - クリエイタースタジオ独立化・認証ポップアップ
 
@@ -204,3 +206,24 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 Plans:
 - [ ] 10-01-PLAN.md -- クリエイタースタジオ独立化: AuthModal作成、MyPage簡素化、ナビ更新、FAB更新
 - [ ] 10-02-PLAN.md -- 認証ポップアップ配線: クリエイタースタジオ進入ガード、チャットページアクションガード
+
+### Phase 11: Hashimoto Feedback v2 - テキスト検索、プレイ済み/更新タグ、カード価格バッジ移動、即チャット導線、課金ポップアップ、キャラ情報画面、お気に入り強調、ショップ導線
+
+**Goal:** 橋本v2フィードバック8項目を実装 — ブラウズにテキスト検索追加、プレイ済み/更新タグ表示、価格バッジ左上移動、即チャット導線、チャット内課金ポップアップ、YouTube概要欄的キャラ情報画面、お気に入り強調表示、ショップ導線追加
+**Depends on:** Phase 10
+**Requirements**: HASH-01, HASH-02, HASH-03, HASH-04, HASH-05, HASH-06, HASH-07, HASH-08
+**Success Criteria** (what must be TRUE):
+  1. ブラウズページにテキスト検索入力欄があり、名前・タグライン・クリエイター名で検索可能。既存のタグ・価格フィルタと併用して絞り込みが可能（FANZA的UX）
+  2. プレイ済みキャラに「プレイ済み」バッジ、更新キャラに「更新あり」バッジがカードに表示される
+  3. 価格バッジ（無料/有料）がカードサムネイル左上に表示され、IP公認バッジはサムネイル下部の情報エリアに移動
+  4. カードのサムネイルクリックで即チャットに遷移、情報エリアクリックでキャラ情報画面に遷移
+  5. 有料キャラのチャット画面でプレミアム機能バナーが表示され、クリックでアンロックポップアップが表示される（ページ遷移なし）
+  6. /user/character/[id]にキャラ情報画面が存在し、YouTube概要欄的な自由テキスト、外部リンク、クリエイターの他キャラ、事前アンロックセクションがある
+  7. お気に入り登録キャラにリングハイライトが表示される
+  8. GlobalNav・MobileTabBarにショップ導線がある
+**Plans:** 3 plans
+
+Plans:
+- [ ] 11-01-PLAN.md -- テキスト検索追加、カードバッジ位置変更（価格→左上、IP→情報エリア）、プレイ済み/更新タグ、お気に入りハイライト
+- [ ] 11-02-PLAN.md -- キャラクター情報画面作成（YouTube概要欄的UI）、ショップ導線追加
+- [ ] 11-03-PLAN.md -- カード分割クリック導線（サムネ→チャット、情報→情報画面）、チャット内課金ポップアップ

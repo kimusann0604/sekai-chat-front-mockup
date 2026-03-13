@@ -118,6 +118,24 @@ Requirements for the Komine v2 feedback milestone.
 - [x] **KOM-02**: 認証ポップアップ（クリエイタースタジオ） — 未ログイン時にクリエイタースタジオ進入でログイン/登録モーダルを表示（ページリダイレクトではない）
 - [x] **KOM-03**: 認証ポップアップ（重要アクション） — 会話継続・お気に入り追加・購入アクション時にログインポップアップを表示。TOPページ・ブラウズ・チャット初回体験はログイン不要
 
+## v1.3 Requirements (Hashimoto Feedback v2)
+
+Requirements for the Hashimoto v2 feedback milestone.
+
+### Browse & Card Enhancements
+
+- [ ] **HASH-01**: テキスト検索 — タグ検索に加えてテキスト検索を追加。FANZA的な検索後絞り込み機能
+- [ ] **HASH-02**: プレイ済み/更新タグ — 過去にプレイしたキャラに「プレイ済み」タグ、更新されたキャラに「更新」タグを表示
+- [ ] **HASH-03**: 価格バッジ位置変更 — 無料/有料バッジを左上に移動（最重要情報）、IP公認はサムネイル下部の情報エリアに移動
+
+### Navigation & Flow
+
+- [ ] **HASH-04**: 即チャット導線 — カードサムネイルクリックで即チャットに遷移、有料の場合はチャット内でアンロック
+- [ ] **HASH-05**: 課金ポップアップ — 有料コンテンツ到達時にページ遷移ではなくポップアップで課金要求。複数アンロックティア対応
+- [ ] **HASH-06**: キャラクター情報画面 — サムネイル下部情報エリアクリックでキャラ情報画面へ遷移。YouTube概要欄的な自由テキスト、外部リンク、他キャラリンク、事前アンロック
+- [ ] **HASH-07**: お気に入り強調 — お気に入り登録キャラを強調表示。お気に入り一覧からキャラ選択可能
+- [ ] **HASH-08**: ショップ導線 — トップページからショップに遷移できる導線を追加（サブスク登録含む、内容は別途検討）
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -232,14 +250,23 @@ Which phases cover which requirements. Updated during roadmap creation.
 | KOM-01 | Phase 10 | Complete |
 | KOM-02 | Phase 10 | Complete |
 | KOM-03 | Phase 10 | Complete |
+| HASH-01 | Phase 11 | Pending |
+| HASH-02 | Phase 11 | Pending |
+| HASH-03 | Phase 11 | Pending |
+| HASH-04 | Phase 11 | Pending |
+| HASH-05 | Phase 11 | Pending |
+| HASH-06 | Phase 11 | Pending |
+| HASH-07 | Phase 11 | Pending |
+| HASH-08 | Phase 11 | Pending |
 
 **Coverage:**
 - v1 requirements: 55 total (all complete)
 - v1.1 requirements: 5 total (all complete)
-- v1.2 requirements: 3 total (pending)
-- Mapped to phases: 63
+- v1.2 requirements: 3 total (all complete)
+- v1.3 requirements: 8 total (pending)
+- Mapped to phases: 71
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-10*
-*Last updated: 2026-03-13 -- v1.2 Komine Feedback requirements added*
+*Last updated: 2026-03-13 -- v1.3 Hashimoto Feedback v2 requirements added*
