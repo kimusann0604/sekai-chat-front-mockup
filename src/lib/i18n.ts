@@ -230,6 +230,11 @@ const translations = {
       switchToLogin: 'ログイン',
       demoButton: 'デモアカウントでログイン',
     },
+    auth: {
+      modalTitle: 'ログインして続ける',
+      creatorStudioGuard: 'クリエイタースタジオを使うにはログインが必要です',
+      actionGuard: 'この操作にはログインが必要です',
+    },
     nav: {
       home: 'ホーム',
       browse: 'キャラクター',
@@ -240,6 +245,7 @@ const translations = {
       mypage: 'マイページ',
       create: '作る',
       profile: 'マイページ',
+      creatorStudio: 'クリエイタースタジオ',
     },
     browse: {
       title: 'キャラクターを探す',
@@ -536,6 +542,11 @@ const translations = {
       switchToLogin: 'Login',
       demoButton: 'Log in with Demo Account',
     },
+    auth: {
+      modalTitle: 'Login to continue',
+      creatorStudioGuard: 'Login required to access Creator Studio',
+      actionGuard: 'Login required for this action',
+    },
     nav: {
       home: 'Home',
       browse: 'Browse',
@@ -546,6 +557,7 @@ const translations = {
       mypage: 'My Page',
       create: 'Create',
       profile: 'My Page',
+      creatorStudio: 'Creator Studio',
     },
     browse: {
       title: 'Browse Characters',
