@@ -8,6 +8,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 const navLinks = [
   { key: 'home', href: '/', labelKey: 'nav.home' },
+  { key: 'shop', href: '/shop', labelKey: 'nav.shop' },
   { key: 'creator', href: '/creator', labelKey: 'nav.creatorStudio' },
   { key: 'mypage', href: '/mypage', labelKey: 'nav.mypage' },
 ];
@@ -20,6 +21,7 @@ export default function GlobalNav() {
 
   const isActive = (href: string, key: string) => {
     if (key === 'home') return pathname === '/' || pathname.startsWith('/user/');
+    if (key === 'shop') return pathname.startsWith('/shop');
     if (key === 'creator') return pathname.startsWith('/creator');
     if (key === 'mypage') return pathname === '/mypage';
     return false;

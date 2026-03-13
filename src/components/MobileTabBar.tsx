@@ -16,6 +16,16 @@ const tabs = [
     ),
   },
   {
+    key: 'shop',
+    href: '/shop',
+    labelKey: 'nav.shop',
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+      </svg>
+    ),
+  },
+  {
     key: 'creator',
     href: '/creator',
     labelKey: 'nav.creatorStudio',
@@ -43,6 +53,7 @@ export default function MobileTabBar() {
 
   const isActive = (href: string, key: string) => {
     if (href === '/') return pathname === '/';
+    if (key === 'shop') return pathname.startsWith('/shop');
     if (key === 'creator') return pathname.startsWith('/creator');
     if (key === 'mypage') return pathname.startsWith('/mypage');
     return pathname.startsWith(href);
