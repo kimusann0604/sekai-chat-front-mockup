@@ -20,7 +20,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 6: Creator Dashboard and Management** - KPI overview, per-character stats, publish status workflow, and character list management
 - [ ] **Phase 7: Creator Upload and Analytics** - Multi-image upload with guideline consent, character settings, and per-character analytics
 - [x] **Phase 8: UX Refactoring** - User-first top page, MyPage creator integration, image fixes, UI quality polish (completed 2026-03-12)
-- [ ] **Phase 9: Iguchi Feedback v2** - LP削除、常時CTA、オートフィルログイン、キャラ詳細→チャット統合、収益棒グラフ化
+- [x] **Phase 9: Iguchi Feedback v2** - LP削除、常時CTA、オートフィルログイン、キャラ詳細→チャット統合、収益棒グラフ化
+- [ ] **Phase 10: Komine Feedback v2** - クリエイタースタジオ独立化・認証ポップアップ
 
 ## Phase Details
 
@@ -171,16 +172,35 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-11 |
 | 2. Landing Page | 2/2 | Complete | 2026-03-12 |
 | 3. Character Browse | 2/2 | Complete | 2026-03-11 |
-| 4. Character Profile and Payment | 2/2 | Complete   | 2026-03-12 |
-| 5. Chat Experience | 2/2 | Complete   | 2026-03-12 |
-| 6. Creator Dashboard and Management | 1/2 | In progress | - |
-| 7. Creator Upload and Analytics | 1/2 | In Progress|  |
-| 8. UX Refactoring | 3/3 | Complete   | 2026-03-12 |
-| 9. Iguchi Feedback v2 | 3/5 | In Progress | - |
+| 4. Character Profile and Payment | 2/2 | Complete | 2026-03-12 |
+| 5. Chat Experience | 2/2 | Complete | 2026-03-12 |
+| 6. Creator Dashboard and Management | 2/2 | Complete | 2026-03-12 |
+| 7. Creator Upload and Analytics | 2/2 | Complete | 2026-03-12 |
+| 8. UX Refactoring | 3/3 | Complete | 2026-03-12 |
+| 9. Iguchi Feedback v2 | 5/5 | Complete | 2026-03-13 |
+| 10. Komine Feedback v2 | 0/2 | Not started | - |
+
+### Phase 10: Komine Feedback v2 - クリエイタースタジオ独立化・認証ポップアップ
+
+**Goal:** マイページ内のクリエイター機能を独立した「クリエイタースタジオ」として分離し、未ログイン時のクリエイタースタジオ進入・重要アクション時にログインポップアップを表示する
+**Depends on:** Phase 9
+**Requirements**: KOM-01, KOM-02, KOM-03
+**Success Criteria** (what must be TRUE):
+  1. /creatorがマイページとは独立したクリエイタースタジオとして機能し、KPI・キャラ管理・新規作成が可能
+  2. マイページからクリエイター関連タブ(My Characters)が削除され、プロフィール・お気に入りのみ表示
+  3. 未ログインで/creator進入時にログイン/登録モーダルが表示される（ページリダイレクトではない）
+  4. TOPページ・ブラウズ・チャット初回体験はログイン不要で閲覧可能
+  5. 会話継続・お気に入り追加・購入アクション時にログインポップアップが表示される
+  6. GlobalNav・MobileTabBarに「クリエイタースタジオ」への導線がある
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md -- クリエイタースタジオ独立化: AuthModal作成、MyPage簡素化、ナビ更新、FAB更新
+- [ ] 10-02-PLAN.md -- 認証ポップアップ配線: クリエイタースタジオ進入ガード、チャットページアクションガード

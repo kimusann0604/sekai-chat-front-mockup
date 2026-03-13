@@ -108,6 +108,16 @@ Requirements for the Iguchi v2 feedback milestone.
 - [x] **IGU-04**: キャラ詳細ページ廃止 → チャットページ下部に情報統合 — /user/character/[id]を削除し、チャットページ内で全情報を閲覧可能に
 - [x] **IGU-05**: 収益内訳棒グラフ化 — 分析ページの収益をトータル表示から日別カテゴリ別棒グラフに変更
 
+## v1.2 Requirements (Komine Feedback v2)
+
+Requirements for the Komine v2 feedback milestone.
+
+### Creator Studio Independence & Auth Popups
+
+- [ ] **KOM-01**: クリエイタースタジオ独立化 — マイページ内のクリエイター機能を独立した「クリエイタースタジオ」ページとして分離し、マイページはプロフィール・お気に入りのみ。GlobalNav・MobileTabBarにクリエイタースタジオ導線を追加
+- [ ] **KOM-02**: 認証ポップアップ（クリエイタースタジオ） — 未ログイン時にクリエイタースタジオ進入でログイン/登録モーダルを表示（ページリダイレクトではない）
+- [ ] **KOM-03**: 認証ポップアップ（重要アクション） — 会話継続・お気に入り追加・購入アクション時にログインポップアップを表示。TOPページ・ブラウズ・チャット初回体験はログイン不要
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -219,13 +229,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | IGU-03 | Phase 9 | Complete |
 | IGU-04 | Phase 9 | Complete |
 | IGU-05 | Phase 9 | Complete |
+| KOM-01 | Phase 10 | Pending |
+| KOM-02 | Phase 10 | Pending |
+| KOM-03 | Phase 10 | Pending |
 
 **Coverage:**
 - v1 requirements: 55 total (all complete)
-- v1.1 requirements: 5 total
-- Mapped to phases: 60
+- v1.1 requirements: 5 total (all complete)
+- v1.2 requirements: 3 total (pending)
+- Mapped to phases: 63
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-10*
-*Last updated: 2026-03-13 -- v1.1 Iguchi Feedback requirements added*
+*Last updated: 2026-03-13 -- v1.2 Komine Feedback requirements added*
