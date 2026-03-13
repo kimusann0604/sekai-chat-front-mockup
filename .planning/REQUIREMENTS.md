@@ -96,6 +96,18 @@ Requirements for the MVP frontend mockup. Each maps to roadmap phases.
 - [x] **UX-03**: All image references use real Seira PNG paths, no broken sample GIF references
 - [x] **UX-04**: Navigation simplified to 2 links/tabs (Home, MyPage) across GlobalNav and MobileTabBar
 
+## v1.1 Requirements (Iguchi Feedback v2)
+
+Requirements for the Iguchi v2 feedback milestone.
+
+### UX Restructuring
+
+- [ ] **IGU-01**: LP的なページの削除 — 外部CMS管理のためアプリ内のLP的要素（ヒーロー、マーケティングバナー）を削除
+- [ ] **IGU-02**: 常時表示「キャラを作成」CTAボタン — IG/Twitterの「+」のように全ページで常にアクセス可能なFABボタン
+- [ ] **IGU-03**: ダミーアカウントオートフィルログイン — ログインフォームにデモアカウント情報をワンクリックで入力可能にする
+- [ ] **IGU-04**: キャラ詳細ページ廃止 → チャットページ下部に情報統合 — /user/character/[id]を削除し、チャットページ内で全情報を閲覧可能に
+- [ ] **IGU-05**: 収益内訳棒グラフ化 — 分析ページの収益をトータル表示から日別カテゴリ別棒グラフに変更
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -202,12 +214,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UX-02 | Phase 8 | Complete |
 | UX-03 | Phase 8 | Complete |
 | UX-04 | Phase 8 | Complete |
+| IGU-01 | Phase 9 | Pending |
+| IGU-02 | Phase 9 | Pending |
+| IGU-03 | Phase 9 | Pending |
+| IGU-04 | Phase 9 | Pending |
+| IGU-05 | Phase 9 | Pending |
 
 **Coverage:**
-- v1 requirements: 55 total
-- Mapped to phases: 55
+- v1 requirements: 55 total (all complete)
+- v1.1 requirements: 5 total
+- Mapped to phases: 60
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-10*
-*Last updated: 2026-03-10 -- roadmap traceability populated (51/51 mapped)*
+*Last updated: 2026-03-13 -- v1.1 Iguchi Feedback requirements added*

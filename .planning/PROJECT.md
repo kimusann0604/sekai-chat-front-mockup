@@ -36,6 +36,7 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 - [ ] LP削除 — 外部CMS管理のためアプリ内のLP的要素を削除
 - [ ] 常時表示「キャラを作成」CTAボタン — 全ページで常にアクセス可能
 - [ ] ダミーアカウントオートフィルログイン — デモで誰でもログイン後を確認可能
+- [ ] 収益内訳棒グラフ化 — 分析ページの収益をトータルではなく日別カテゴリ別棒グラフに変更
 - [ ] キャラ詳細ページ廃止 → チャットページ下部に情報統合
 
 ### Out of Scope

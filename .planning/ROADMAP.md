@@ -20,6 +20,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 6: Creator Dashboard and Management** - KPI overview, per-character stats, publish status workflow, and character list management
 - [ ] **Phase 7: Creator Upload and Analytics** - Multi-image upload with guideline consent, character settings, and per-character analytics
 - [x] **Phase 8: UX Refactoring** - User-first top page, MyPage creator integration, image fixes, UI quality polish (completed 2026-03-12)
+- [ ] **Phase 9: Iguchi Feedback v2** - LP削除、常時CTA、オートフィルログイン、キャラ詳細→チャット統合、収益棒グラフ化
 
 ## Phase Details
 
@@ -147,10 +148,30 @@ Plans:
 - [ ] 08-02-PLAN.md -- MyPage tab integration with creator dashboard (Profile + My Characters tabs)
 - [ ] 08-03-PLAN.md -- UI quality polish across all pages (CSS enhancements, component refinements, visual verification)
 
+### Phase 9: Iguchi Feedback v2
+
+**Goal:** 井口v2フィードバック5項目を実装 — LP削除、常時表示CTAボタン、デモ用オートフィルログイン、キャラ詳細→チャット統合、収益棒グラフ化
+**Depends on:** Phase 8
+**Requirements**: IGU-01, IGU-02, IGU-03, IGU-04, IGU-05
+**Success Criteria** (what must be TRUE):
+  1. トップページ(/)にLP的なバナー・ヒーロー要素が存在しない — キャラブラウズグリッドのみ表示
+  2. 全ページで「キャラを作成」FABボタンが常に表示され、タップでクリエイターフォームに遷移できる
+  3. ログインフォームに「デモアカウントで入る」ボタンがあり、ワンクリックでメール・パスワードが入力されログイン可能
+  4. /user/character/[id]ルートが削除され、チャットページ下部スクロールでキャラ情報（プロフィール、タグ、価格）が閲覧可能
+  5. 分析ページの収益セクションがトータル数値ではなく日別カテゴリ別棒グラフで表示される
+**Plans**: TBD
+
+Plans:
+- [ ] 09-01-PLAN.md -- TBD
+- [ ] 09-02-PLAN.md -- TBD
+- [ ] 09-03-PLAN.md -- TBD
+- [ ] 09-04-PLAN.md -- TBD
+- [ ] 09-05-PLAN.md -- TBD
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -162,3 +183,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 6. Creator Dashboard and Management | 1/2 | In progress | - |
 | 7. Creator Upload and Analytics | 1/2 | In Progress|  |
 | 8. UX Refactoring | 3/3 | Complete   | 2026-03-12 |
+| 9. Iguchi Feedback v2 | 0/5 | Pending | - |
