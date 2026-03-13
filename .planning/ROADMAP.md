@@ -162,9 +162,9 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] 09-01-PLAN.md -- LP的バナー要素をトップページから削除、ブラウズグリッドのみ表示
-- [ ] 09-02-PLAN.md -- 常時表示「キャラを作成」FABボタンをレイアウトに追加
-- [ ] 09-03-PLAN.md -- デモアカウントオートフィルボタンをログインフォームに追加
+- [x] 09-01-PLAN.md -- LP的バナー要素をトップページから削除、ブラウズグリッドのみ表示
+- [x] 09-02-PLAN.md -- 常時表示「キャラを作成」FABボタンをレイアウトに追加
+- [x] 09-03-PLAN.md -- デモアカウントオートフィルボタンをログインフォームに追加
 - [ ] 09-04-PLAN.md -- キャラ詳細ページ廃止、チャットページ下部に情報統合、カードリンク更新
 - [ ] 09-05-PLAN.md -- 分析ページ収益セクションを日別カテゴリ別棒グラフに変更
 
@@ -183,4 +183,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 | 6. Creator Dashboard and Management | 1/2 | In progress | - |
 | 7. Creator Upload and Analytics | 1/2 | In Progress|  |
 | 8. UX Refactoring | 3/3 | Complete   | 2026-03-12 |
-| 9. Iguchi Feedback v2 | 0/5 | Pending | - |
+| 9. Iguchi Feedback v2 | 3/5 | In Progress | - |

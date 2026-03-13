@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Iguchi Feedback v2
 status: active
-stopped_at: Completed 09-02-PLAN.md
-last_updated: "2026-03-13T04:10:51Z"
-last_activity: 2026-03-13 — Completed 09-02 (Create Character FAB)
+stopped_at: Completed 09-03-PLAN.md
+last_updated: "2026-03-13T04:14:18Z"
+last_activity: 2026-03-13 — Completed 09-03 (Demo Account Autofill)
 progress:
   total_phases: 9
   completed_phases: 8
   total_plans: 21
-  completed_plans: 18
-  percent: 0
+  completed_plans: 19
+  percent: 90
 ---
 
 # Project State
@@ -25,17 +25,17 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 
 ## Current Position
 
-Phase: 09-iguchi-feedback-v2 (Plan 2 of 5)
-Plan: 09-02 complete, next: 09-03
+Phase: 09-iguchi-feedback-v2 (Plan 3 of 5)
+Plan: 09-03 complete, next: 09-04
 Status: Active
-Last activity: 2026-03-13 — Completed 09-02 (Create Character FAB)
+Last activity: 2026-03-13 — Completed 09-03 (Demo Account Autofill)
 
-Progress: [████████░░] 86%
+Progress: [████████░░] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 17
+- Total plans completed: 19
 - Average duration: 4 min
 - Total execution time: 1.06 hours
 
@@ -51,10 +51,10 @@ Progress: [████████░░] 86%
 | 6. Creator Dashboard | 2 | 5 min | 2.5 min |
 | 7. Creator Upload & Analytics | 2 | 5 min | 2.5 min |
 | 8. UX/UI Refinement | 3 | 10 min | 3.3 min |
-| 9. Iguchi Feedback v2 | 2/5 | 2 min | 1 min |
+| 9. Iguchi Feedback v2 | 3/5 | 3 min | 1 min |
 
 **Recent Trend:**
-- Last 5 plans: 08-01 (3 min), 08-02 (3 min), 08-03 (4 min), 09-01 (1 min), 09-02 (1 min)
+- Last 5 plans: 08-02 (3 min), 08-03 (4 min), 09-01 (1 min), 09-02 (1 min), 09-03 (1 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -130,6 +130,7 @@ Recent decisions affecting current work:
 - [09-01]: Kept landing.banner.title i18n key in i18n.ts -- may be referenced elsewhere, removal is separate cleanup
 - [09-02]: FAB hidden on /user/chat/* pages to avoid blocking chat input; bottom-24 on mobile clears MobileTabBar
 - [09-02]: FAB links to /mypage?tab=characters where creator form is embedded inline in My Characters tab
+- [09-03]: Demo login button calls onLogin + router.push directly (bypasses form submit) with amber styling to distinguish from teal form
 
 ### Pending Todos
 
@@ -149,6 +150,6 @@ None currently.
 
 ## Session Continuity
 
-Last session: 2026-03-13T04:10:51Z
-Stopped at: Completed 09-02-PLAN.md (Create Character FAB)
-Resume file: .planning/phases/09-iguchi-feedback-v2/09-02-SUMMARY.md
+Last session: 2026-03-13T04:14:18Z
+Stopped at: Completed 09-03-PLAN.md (Demo Account Autofill)
+Resume file: .planning/phases/09-iguchi-feedback-v2/09-03-SUMMARY.md
