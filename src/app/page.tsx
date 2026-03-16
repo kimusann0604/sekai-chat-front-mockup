@@ -162,7 +162,17 @@ export default function HomePage() {
 
     // Sort
     if (sortBy === 'popular') {
-      result.sort((a, b) => (b.viewCount ?? 0) - (a.viewCount ?? 0));
+      // Recently updated characters get a boost in popular sort
+      const now = Date.now();
+      const dayMs = 86400000;
+      result.sort((a, b) => {
+        const aUpdated = new Date(a.updatedAt).getTime();
+        const bUpdated = new Date(b.updatedAt).getTime();
+        const aRecent = (now - aUpdated) < 7 * dayMs ? 1 : 0;
+        const bRecent = (now - bUpdated) < 7 * dayMs ? 1 : 0;
+        if (aRecent !== bRecent) return bRecent - aRecent;
+        return (b.viewCount ?? 0) - (a.viewCount ?? 0);
+      });
     } else if (sortBy === 'likes') {
       result.sort((a, b) => (b.likeCount ?? 0) - (a.likeCount ?? 0));
     } else if (sortBy === 'newest') {

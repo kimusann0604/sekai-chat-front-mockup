@@ -139,22 +139,6 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
               <p className="text-sm text-gray-600 line-clamp-1 mt-0.5">{character.tagline}</p>
             )}
 
-            {/* Description with show more link */}
-            {character.description && (
-              <div className="mt-1">
-                <p className="text-xs text-gray-600 whitespace-pre-wrap line-clamp-2">
-                  {character.description}
-                </p>
-                <Link
-                  href={`/user/character/${character.id}#description`}
-                  onClick={(e) => e.stopPropagation()}
-                  className="text-xs text-teal-600 font-medium mt-0.5 hover:text-teal-700 inline-block"
-                >
-                  {t('characterInfo.showMore')}
-                </Link>
-              </div>
-            )}
-
             {/* Tags row */}
             {character.tags && character.tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mt-2 overflow-hidden max-h-7">
