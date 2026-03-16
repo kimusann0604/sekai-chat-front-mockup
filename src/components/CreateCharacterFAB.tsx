@@ -3,10 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth';
 
 export default function CreateCharacterFAB() {
   const pathname = usePathname();
   const { t } = useI18n();
+  const { isLoggedIn } = useAuth();
+
+  // Hide FAB when user is not logged in
+  if (!isLoggedIn) return null;
 
   // Hide FAB on chat pages to avoid blocking the chat input
   if (pathname.startsWith('/user/chat/')) {

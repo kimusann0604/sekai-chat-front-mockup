@@ -11,25 +11,6 @@ type SortBy = 'popular' | 'likes' | 'newest';
 type PriceFilter = 'all' | 'free' | 'paid';
 type SearchMode = 'name' | 'tag' | 'creator';
 
-interface RecentChat {
-  characterId: number;
-  characterName: string;
-  characterImage: string;
-  lastMessage: string;
-  timestamp: number;
-}
-
-function formatTimeAgo(timestamp: number, locale: string): string {
-  const diff = Date.now() - timestamp;
-  const minutes = Math.floor(diff / 60000);
-  if (minutes < 1) return locale === 'ja' ? 'たった今' : 'Just now';
-  if (minutes < 60) return locale === 'ja' ? `${minutes}分前` : `${minutes}m ago`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return locale === 'ja' ? `${hours}時間前` : `${hours}h ago`;
-  const days = Math.floor(hours / 24);
-  return locale === 'ja' ? `${days}日前` : `${days}d ago`;
-}
-
 const GENRE_TABS = [
   { key: 'all', labelKey: 'genre.all', tags: [] as string[] },
   { key: 'school', labelKey: 'genre.school', tags: ['学園', 'アイドル'] },
@@ -68,9 +49,6 @@ export default function HomePage() {
   // Responsive detection for display limit
   const [isMobile, setIsMobile] = useState(false);
 
-  // Recent chats state
-  const [recentChats, setRecentChats] = useState<RecentChat[]>([]);
-
   // Browse characters scroll ref
   const browseScrollRef = useRef<HTMLDivElement>(null);
 
@@ -90,29 +68,6 @@ export default function HomePage() {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
-
-  // Load recent chats from localStorage (or seed mock data)
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem('sekai_recent_chats');
-      if (stored) {
-        const parsed: RecentChat[] = JSON.parse(stored);
-        setRecentChats(parsed.sort((a, b) => b.timestamp - a.timestamp).slice(0, 5));
-      } else if (characters.length > 0) {
-        const mockRecent: RecentChat[] = characters.slice(0, 3).map((c, i) => ({
-          characterId: c.id,
-          characterName: c.name,
-          characterImage: c.thumbnailUrl || c.imageUrl,
-          lastMessage: c.tagline || 'こんにちは！',
-          timestamp: Date.now() - (i * 3600000),
-        }));
-        localStorage.setItem('sekai_recent_chats', JSON.stringify(mockRecent));
-        setRecentChats(mockRecent);
-      }
-    } catch {
-      // ignore parse errors
-    }
-  }, [characters]);
 
   const displayLimit = isMobile ? 4 : 10;
 
@@ -232,7 +187,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-16 pb-20 md:pb-8">
+    <div className="min-h-screen bg-gray-50 pb-20 md:pb-8">
       {/* Featured carousel -- full width */}
       {!loading && featuredCharacters.length > 0 && (
         <div className="w-full px-4 md:px-6 mb-6">
@@ -295,43 +250,6 @@ export default function HomePage() {
           ))}
         </div>
       </div>
-
-      {/* Recent Chats Section */}
-      {recentChats.length > 0 && (
-        <div className="max-w-7xl mx-auto px-4 mb-6">
-          <h2 className="text-sm font-semibold text-gray-700 mb-3">{t('recentChats.title')}</h2>
-          <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-1">
-            {recentChats.map((chat) => (
-              <Link
-                key={chat.characterId}
-                href={`/user/chat/${chat.characterId}`}
-                className="flex-shrink-0 w-64 bg-white rounded-xl border border-gray-100 p-3 hover:shadow-md transition-shadow flex items-center gap-3"
-              >
-                <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
-                  <img
-                    src={chat.characterImage}
-                    alt={chat.characterName}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-gray-900 truncate">{chat.characterName}</p>
-                  <p className="text-xs text-gray-500 truncate">{chat.lastMessage}</p>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <p className="text-xs text-gray-400">{formatTimeAgo(chat.timestamp, locale)}</p>
-                    <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-teal-600 bg-teal-50 rounded-full px-1.5 py-0.5">
-                      <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                      {t('recentChats.continueChat')}
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Browse Characters Section (white) */}
       {!loading && characters.length > 0 && (
