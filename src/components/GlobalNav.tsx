@@ -2,24 +2,17 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
-
-const navLinks = [
-  { key: 'home', href: '/', labelKey: 'nav.home' },
-  { key: 'shop', href: '/shop', labelKey: 'nav.shop' },
-  { key: 'creator', href: '/creator', labelKey: 'nav.creatorStudio' },
-  { key: 'mypage', href: '/mypage', labelKey: 'nav.mypage' },
-];
+import { Menu, Search } from 'lucide-react';
 
 interface GlobalNavProps {
-  onHamburgerClick?: () => void;
+  onHamburgerClick: () => void;
 }
 
 export default function GlobalNav({ onHamburgerClick }: GlobalNavProps) {
-  const pathname = usePathname();
   const router = useRouter();
   const { locale, toggleLocale, t } = useI18n();
   const { isLoggedIn, user, logout } = useAuth();
@@ -41,14 +34,6 @@ export default function GlobalNav({ onHamburgerClick }: GlobalNavProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isActive = (href: string, key: string) => {
-    if (key === 'home') return pathname === '/' || pathname.startsWith('/user/');
-    if (key === 'shop') return pathname.startsWith('/shop');
-    if (key === 'creator') return pathname.startsWith('/creator');
-    if (key === 'mypage') return pathname === '/mypage';
-    return false;
-  };
-
   const handleLogout = () => {
     logout();
     router.push('/');
@@ -56,37 +41,36 @@ export default function GlobalNav({ onHamburgerClick }: GlobalNavProps) {
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 transition-transform duration-300 ${headerVisible ? 'translate-y-0' : '-translate-y-full'}`}>
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div className="max-w-full px-4 h-16 flex items-center gap-3">
+        {/* Hamburger Button (mobile only) */}
+        <button
+          onClick={onHamburgerClick}
+          className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          <Menu className="w-5 h-5 text-gray-600" />
+        </button>
+
         {/* Logo */}
         <Link href="/" className="text-xl font-bold gradient-text shrink-0">
           Sekai Chat
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 ml-12">
-          {navLinks.map((link) => {
-            const active = isActive(link.href, link.key);
-            return (
-              <Link
-                key={link.key}
-                href={link.href}
-                className={`relative text-sm font-medium transition-colors duration-200 pb-1 ${
-                  active
-                    ? 'text-teal-600'
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                {t(link.labelKey)}
-                {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-teal-500 rounded-full" />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+        {/* Search Bar Placeholder (hidden on xs, visible sm+) */}
+        <div className="hidden sm:flex flex-1 max-w-xl mx-4 relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <input
+            type="text"
+            readOnly
+            placeholder={t('browse.searchPlaceholder')}
+            className="w-full rounded-full border border-gray-200 bg-gray-50 py-2 px-4 pl-10 text-sm cursor-pointer hover:border-gray-300 transition-colors"
+          />
+        </div>
+
+        {/* Spacer for when search is hidden on xs */}
+        <div className="flex-1 sm:hidden" />
 
         {/* Right Side: Auth state + Language Switcher */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           {isLoggedIn && user ? (
             /* Logged-in state: avatar + name + logout */
             <div className="flex items-center gap-3">

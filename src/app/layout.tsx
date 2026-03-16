@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
 import AgeGate from '@/components/AgeGate';
-import GlobalNav from '@/components/GlobalNav';
+import AppShell from '@/components/AppShell';
 import MobileTabBar from '@/components/MobileTabBar';
 import CreateCharacterFAB from '@/components/CreateCharacterFAB';
 import Providers from '@/components/Providers';
@@ -18,11 +18,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja">
-      <body className="min-h-screen bg-white pt-16 pb-16 md:pb-0">
+      <body className="min-h-screen bg-white">
         <Providers>
           <AgeGate>
-            <GlobalNav />
-            {children}
+            <AppShell>{children}</AppShell>
             <MobileTabBar />
             <CreateCharacterFAB />
           </AgeGate>
