@@ -20,6 +20,7 @@ interface GiftItem {
   id: string;
   emoji: string;
   nameKey: string;
+  benefitKey: string;
   price: number;
 }
 
@@ -30,10 +31,10 @@ interface FanRank {
 }
 
 const giftItems: GiftItem[] = [
-  { id: 'bouquet', emoji: '💐', nameKey: 'shop.gifts.bouquet', price: 100 },
-  { id: 'cake', emoji: '🎂', nameKey: 'shop.gifts.cake', price: 300 },
-  { id: 'crown', emoji: '👑', nameKey: 'shop.gifts.crown', price: 500 },
-  { id: 'diamond', emoji: '💎', nameKey: 'shop.gifts.diamond', price: 1000 },
+  { id: 'bouquet', emoji: '💐', nameKey: 'shop.gifts.bouquet', benefitKey: 'shop.gifts.bouquetBenefit', price: 100 },
+  { id: 'cake', emoji: '🎂', nameKey: 'shop.gifts.cake', benefitKey: 'shop.gifts.cakeBenefit', price: 300 },
+  { id: 'crown', emoji: '👑', nameKey: 'shop.gifts.crown', benefitKey: 'shop.gifts.crownBenefit', price: 500 },
+  { id: 'diamond', emoji: '💎', nameKey: 'shop.gifts.diamond', benefitKey: 'shop.gifts.diamondBenefit', price: 1000 },
 ];
 
 const fanRanks: FanRank[] = [
@@ -227,6 +228,7 @@ export default function ShopPage() {
               >
                 <div className="text-4xl mb-3">{gift.emoji}</div>
                 <div className="font-medium text-gray-900 mb-1">{t(gift.nameKey)}</div>
+                <div className="text-xs text-teal-600 mb-1">{t(gift.benefitKey)}</div>
                 <div className="text-sm text-gray-500 mb-3">¥{gift.price.toLocaleString()}</div>
                 <button
                   onClick={() => handleSendGift(gift)}

@@ -487,6 +487,10 @@ const translations = {
         cake: 'ケーキ',
         crown: '王冠',
         diamond: 'ダイヤ',
+        bouquetBenefit: 'ファンランクPt +10',
+        cakeBenefit: '特別な反応が解放',
+        crownBenefit: '関係性が深まる・限定演出解放',
+        diamondBenefit: '最高の関係性ボーナス・全演出解放',
       },
       fanRank: {
         title: 'ファンランク',
@@ -1069,6 +1073,10 @@ const translations = {
         cake: 'Cake',
         crown: 'Crown',
         diamond: 'Diamond',
+        bouquetBenefit: 'Fan Rank Pts +10',
+        cakeBenefit: 'Unlocks special reactions',
+        crownBenefit: 'Deepens relationship & exclusive effects',
+        diamondBenefit: 'Max relationship bonus & all effects',
       },
       fanRank: {
         title: 'Fan Rank',
