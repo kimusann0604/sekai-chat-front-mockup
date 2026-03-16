@@ -8,15 +8,21 @@ A frontend mockup/prototype for a C2C NSFW webapp where illustrators upload cert
 
 A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform — covering both creator and user experiences end-to-end.
 
-## Current Milestone: v1.1 Iguchi Feedback v2
+## Current Milestone: v1.2 Hashimoto Feedback v3
 
-**Goal:** 井口v2フィードバックに基づくUXリファクタリング — LP削除、常時CTA追加、デモ用オートフィルログイン、キャラ詳細ページ廃止とチャットページ統合
+**Goal:** 橋本v3フィードバックに基づく大規模UI/UX改修 — トップページ左サイドメニュー化・検索バー統合・チャット没入感強化・プロフィール充実化・クリエイターページ新設
 
 **Target features:**
-- LP的なページの削除（外部CMS管理のためアプリ内不要）
-- 常時表示の「キャラを作成」CTAボタン（IG/Twitterの「+」相当）
-- ダミーアカウント情報によるオートフィルログイン（デモ閲覧用）
-- キャラ詳細ページ廃止 → チャットページ下部に情報統合
+- トップページ: 検索バー上部配置（YouTube式）、統合検索（キャラ+クリエイター+タグ）
+- トップページ: 左サイドメニュー追加（お気に入り・履歴・ランキング）
+- トップページ: ランキング専用ページ移動、広告バナー枠、ジャンル→タグ化
+- トップページ: キャラカード簡素化（自由テキスト削除）、最近更新優先表示
+- トップページ: 未ログイン時のFAB非表示
+- チャット: ヘッダー非表示、ボタンスケルトンデザイン化
+- チャット: キャラ紹介初期折りたたみ、コメント下部移動、切り替え式表示
+- プロフィール: 包括的情報画面（基本情報〜購入履歴）
+- クリエイターページ新設（FANZA/同人サークルページ参考）
+- クリエイターお気に入り登録
 
 ## Requirements
 
@@ -30,14 +36,33 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 - [x] MyPage integration with creator tools
 - [x] Mock auth with login guard
 
+**v1.1 (shipped):**
+- [x] LP削除、常時CTA、オートフィルログイン
+- [x] キャラ詳細→チャット統合、収益棒グラフ化
+- [x] クリエイタースタジオ独立化・認証ポップアップ
+- [x] テキスト検索、プレイ済み/更新タグ、即チャット導線、課金ポップアップ
+- [x] キャラ情報画面、お気に入り強調、ショップ導線
+- [x] ジャンルタブ、最近のチャット、マイページ名称変更
+
 ### Active
 
-**v1.1 Iguchi Feedback v2:**
-- [ ] LP削除 — 外部CMS管理のためアプリ内のLP的要素を削除
-- [ ] 常時表示「キャラを作成」CTAボタン — 全ページで常にアクセス可能
-- [ ] ダミーアカウントオートフィルログイン — デモで誰でもログイン後を確認可能
-- [ ] 収益内訳棒グラフ化 — 分析ページの収益をトータルではなく日別カテゴリ別棒グラフに変更
-- [ ] キャラ詳細ページ廃止 → チャットページ下部に情報統合
+**v1.2 Hashimoto Feedback v3:**
+- [ ] 検索バー上部配置・統合検索（キャラ+クリエイター+タグ）
+- [ ] 左サイドメニュー（お気に入り・履歴・ランキング）
+- [ ] ランキング専用ページ
+- [ ] 広告バナー枠（自動スライド）
+- [ ] ジャンルタブ廃止→タグ化
+- [ ] 「最近のチャット」左メニューへ格納
+- [ ] キャラカード自由テキスト削除
+- [ ] 最近更新キャラ優先表示
+- [ ] 未ログイン時FAB非表示
+- [ ] チャットヘッダー非表示
+- [ ] チャットボタンスケルトンデザイン化
+- [ ] キャラ紹介初期折りたたみ
+- [ ] コメント下部移動・キャラ紹介と切り替え式
+- [ ] プロフィール画面充実化
+- [ ] クリエイターお気に入り登録
+- [ ] クリエイターページ新設
 
 ### Out of Scope
 
@@ -52,7 +77,8 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 - Existing Next.js + Tailwind CSS project (brownfield)
 - Design references: OnlyFans (creator dashboard, monetization flow), Pornhub (creator page layout), Character.AI (chat interaction feel)
 - Mixed aesthetic: adult platform dark theme layout + modern AI chat interaction feel
-- Three rounds of stakeholder feedback integrated (Iguchi, Komine, Hashimoto) — see `.planning/feedback/`
+- Four rounds of stakeholder feedback integrated (Iguchi, Komine, Hashimoto v1-v2, Hashimoto v3) — see `.planning/feedback/`
+- Hashimoto v3: YouTube/FANZA/candy.ai参考の左メニュー化、検索中心設計、チャット没入感、プロフィール充実化
 - Komine: C2C marketplace identity must be visible (shop nav, social proof, User→Creator order, monetization teaser)
 - Komine: Center-aligned chat layout (novel game style) to reduce eye movement, voice-style text
 - Hashimoto: User-focused entry, login/account screen, attribute tags, likes/comments, creator name on cards
@@ -76,5 +102,10 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 | Center-aligned chat layout | Novel game style — input below character, reduces L-R eye movement (revised from eroge sidebar per Komine/Hashimoto feedback) | — Pending |
 | Click-through payment mock | Shows payment UI, user clicks pay and proceeds to chat | — Pending |
 
+| Left sidebar menu | YouTube/FANZA/candy.ai pattern — お気に入り・履歴・ランキングを格納 | — Pending |
+| Unified search bar | キャラ+クリエイター+タグ統合検索、テキスト中心 | — Pending |
+| Chat header removal | 没入感向上、ボタンはチャット空間上にスケルトンデザイン | — Pending |
+| Genre → Tag | ジャンルタブ廃止、タグに統合（hashimoto v3） | — Pending |
+
 ---
-*Last updated: 2026-03-13 after v1.1 milestone start (Iguchi v2 feedback)*
+*Last updated: 2026-03-16 after v1.2 milestone start (Hashimoto v3 feedback)*
