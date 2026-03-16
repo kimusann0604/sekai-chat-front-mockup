@@ -7,11 +7,11 @@
 
 ### Layout & Navigation
 
-- [ ] **NAV-01**: ユーザーがデスクトップで左サイドメニューを表示でき、アイコンレールに折りたたみ可能
-- [ ] **NAV-02**: ユーザーがモバイルでハンバーガーメニューからサイドメニューをドロワーとして開ける
-- [ ] **NAV-03**: サイドメニューに「ホーム」「お気に入り」「履歴」「ランキング」「ショップ」「クリエイタースタジオ」の導線がある
-- [ ] **NAV-04**: GlobalNavがユーティリティバー化され、ロゴ+検索バー+ユーザーアバターのみ表示
-- [ ] **NAV-05**: MobileTabBarはそのまま維持し、サイドメニューはドロワーオーバーレイとして共存
+- [x] **NAV-01**: ユーザーがデスクトップで左サイドメニューを表示でき、アイコンレールに折りたたみ可能
+- [x] **NAV-02**: ユーザーがモバイルでハンバーガーメニューからサイドメニューをドロワーとして開ける
+- [x] **NAV-03**: サイドメニューに「ホーム」「お気に入り」「履歴」「ランキング」「ショップ」「クリエイタースタジオ」の導線がある
+- [x] **NAV-04**: GlobalNavがユーティリティバー化され、ロゴ+検索バー+ユーザーアバターのみ表示
+- [x] **NAV-05**: MobileTabBarはそのまま維持し、サイドメニューはドロワーオーバーレイとして共存
 - [ ] **NAV-06**: 未ログインユーザーにはキャラ作成FABが表示されない
 
 ### Search
@@ -80,11 +80,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NAV-01 | Phase 13 | Pending |
-| NAV-02 | Phase 13 | Pending |
-| NAV-03 | Phase 13 | Pending |
-| NAV-04 | Phase 13 | Pending |
-| NAV-05 | Phase 13 | Pending |
+| NAV-01 | Phase 13 | Complete |
+| NAV-02 | Phase 13 | Complete |
+| NAV-03 | Phase 13 | Complete |
+| NAV-04 | Phase 13 | Complete |
+| NAV-05 | Phase 13 | Complete |
 | NAV-06 | Phase 13 | Pending |
 | SRCH-01 | Phase 14 | Pending |
 | SRCH-02 | Phase 14 | Pending |

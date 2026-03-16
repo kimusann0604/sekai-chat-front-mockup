@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-03-16)
 ## Current Position
 
 Phase: 13 of 18 (Layout Foundation)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-03-16 -- Roadmap created for v1.2 milestone (Phases 13-18)
+Plan: 1 of 2 in current phase
+Status: Executing
+Last activity: 2026-03-16 -- Completed 13-01 (AppShell + LeftSidebar + GlobalNav refactor)
 
-Progress: [############--------] 63% (v1.0+v1.1 complete, v1.2 starting)
+Progress: [#############-------] 65% (v1.0+v1.1 complete, v1.2 phase 13 plan 1/2 done)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 28 (Phases 1-12)
+- Total plans completed: 29 (Phases 1-12 + 13-01)
 - Average duration: ~15 min
-- Total execution time: ~7 hours
+- Total execution time: ~7 hours 6 min
 
 **By Milestone:**
 
@@ -29,7 +29,7 @@ Progress: [############--------] 63% (v1.0+v1.1 complete, v1.2 starting)
 |-----------|--------|-------|--------|
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
-| v1.2 Hashimoto v3 | 13-18 | TBD | In progress |
+| v1.2 Hashimoto v3 | 13-18 | 1/TBD | In progress |
 
 ## Accumulated Context
 
@@ -44,6 +44,8 @@ Recent decisions affecting current work:
 - [v1.2]: Genre tabs abolished, tags become primary filter mechanism
 - [v1.2]: Creator public page uses /c/[slug] NOT /creator/[id] (route collision avoidance)
 - [v1.2]: Add nuqs (URL search state) and lucide-react (icons) -- no other new packages
+- [13-01]: GlobalNav search bar is readOnly placeholder -- Phase 14/15 activates it
+- [13-01]: LeftSidebar z-index layering: desktop z-30, mobile backdrop z-40 + panel z-50
 
 ### Pending Todos
 
@@ -57,5 +59,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-16
-Stopped at: Roadmap created for v1.2 milestone
-Resume file: None -- next step is `/gsd:plan-phase 13`
+Stopped at: Completed 13-01-PLAN.md (AppShell layout foundation)
+Resume file: .planning/phases/13-layout-foundation/13-02-PLAN.md
