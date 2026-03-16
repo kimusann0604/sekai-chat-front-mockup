@@ -353,6 +353,7 @@ const translations = {
     browse: {
       title: 'キャラクターを探す',
       sortBy: '並び替え',
+      sortRecent: '最近更新順',
       sortPopular: '人気順',
       sortLikes: 'いいね順',
       sortNewest: '新着順',
@@ -612,6 +613,17 @@ const translations = {
     browseCharacters: {
       title: 'クリエイターを探す',
       subtitle: '気になる子をタップしてみよう',
+    },
+    adBanner: {
+      banner1Title: '今週の新キャラクター',
+      banner1Subtitle: '最新のクリエイター作品をチェック',
+      banner1Cta: '今すぐ見る',
+      banner2Title: 'プレミアムプラン セール',
+      banner2Subtitle: '初月50%OFF',
+      banner2Cta: '詳しく見る',
+      banner3Title: 'クリエイタープログラム',
+      banner3Subtitle: 'キャラクターで収益化しよう',
+      banner3Cta: '申し込む',
     },
     fab: {
       createCharacter: 'キャラを作成',
@@ -960,6 +972,7 @@ const translations = {
     browse: {
       title: 'Browse Characters',
       sortBy: 'Sort by',
+      sortRecent: 'Recently Updated',
       sortPopular: 'Most Popular',
       sortLikes: 'Most Liked',
       sortNewest: 'Newest',
@@ -1219,6 +1232,17 @@ const translations = {
     browseCharacters: {
       title: 'Browse Characters',
       subtitle: 'Tap a character to start chatting',
+    },
+    adBanner: {
+      banner1Title: 'New Characters This Week',
+      banner1Subtitle: 'Check out the latest creators',
+      banner1Cta: 'Browse Now',
+      banner2Title: 'Premium Plan Sale',
+      banner2Subtitle: '50% off first month',
+      banner2Cta: 'Learn More',
+      banner3Title: 'Creator Program',
+      banner3Subtitle: 'Start earning with your characters',
+      banner3Cta: 'Apply Now',
     },
     fab: {
       createCharacter: 'Create Character',
