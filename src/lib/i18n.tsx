@@ -528,6 +528,7 @@ const translations = {
         processing: '処理中...',
         success: '変更完了！',
         cancel: 'キャンセル',
+        notice: '※ サブスクリプションは自動更新されます。解約はいつでも可能です。',
       },
       characterPurchase: {
         title: 'キャラクター購入',
@@ -540,6 +541,11 @@ const translations = {
         cancel: 'キャンセル',
         purchased: '購入済み',
         creator: 'クリエイター',
+        notice: '※ 購入後の払い戻しはできません。',
+      },
+      paymentNotice: {
+        minorWarning: '未成年者は保護者の同意を得てからご利用ください。',
+        refundPolicy: '決済完了後の返金は原則としてお受けできません。',
       },
       purchaseHistory: {
         title: '購入履歴',
@@ -1120,6 +1126,7 @@ const translations = {
         processing: 'Processing...',
         success: 'Plan Changed!',
         cancel: 'Cancel',
+        notice: 'Subscriptions auto-renew. You can cancel anytime.',
       },
       characterPurchase: {
         title: 'Purchase Character',
@@ -1132,6 +1139,11 @@ const translations = {
         cancel: 'Cancel',
         purchased: 'Purchased',
         creator: 'Creator',
+        notice: 'Purchases are non-refundable.',
+      },
+      paymentNotice: {
+        minorWarning: 'Minors must obtain parental consent before purchasing.',
+        refundPolicy: 'Refunds are generally not available after payment.',
       },
       purchaseHistory: {
         title: 'Purchase History',

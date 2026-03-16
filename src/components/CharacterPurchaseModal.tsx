@@ -63,6 +63,12 @@ export default function CharacterPurchaseModal({ character, onClose, t }: Charac
               <p className="text-2xl font-bold text-gray-900">&yen;{(character.price ?? 0).toLocaleString()}</p>
             </div>
 
+            {/* Payment notice */}
+            <div className="text-xs text-gray-400 mb-4 space-y-1">
+              <p>{t('shop.characterPurchase.notice')}</p>
+              <p>{t('shop.paymentNotice.minorWarning')}</p>
+            </div>
+
             {/* Actions */}
             <div className="flex gap-3">
               <button onClick={onClose} className="flex-1 py-2.5 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors">
