@@ -45,8 +45,11 @@ export default function ChatInterface({ character, locale, onToggleLocale, t, on
   }, [character.name, locale]);
 
   useEffect(() => {
-    if (showLog) {
-      logEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (showLog && logEndRef.current) {
+      const container = logEndRef.current.parentElement;
+      if (container) {
+        container.scrollTop = container.scrollHeight;
+      }
     }
   }, [messages, showLog]);
 
