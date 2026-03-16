@@ -77,7 +77,7 @@ Plans:
   2. Typing in the search bar returns results across characters, creators, and tags in a unified dropdown
   3. Active search/filter conditions are reflected in the URL query parameters and can be bookmarked or shared
   4. Genre tabs no longer exist; tag chips serve as the primary filtering mechanism on the browse page
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 Plans:
 - [x] 14-01-PLAN.md -- nuqs setup + GlobalNav search activation + SearchDropdown
 - [x] 14-02-PLAN.md -- TagChipBar + genre tab removal + homepage URL state wiring
@@ -146,7 +146,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 11. Hashimoto Feedback v2 | v1.1 | 3/3 | Complete | 2026-03-13 |
 | 12. UX Review v2 (Saitou) | v1.1 | 2/2 | Complete | 2026-03-13 |
 | 13. Layout Foundation | v1.2 | 2/2 | Complete | 2026-03-16 |
-| 14. Search Consolidation | v1.2 | 2/2 | Complete | 2026-03-16 |
+| 14. Search Consolidation | v1.2 | Complete    | 2026-03-16 | 2026-03-16 |
 | 15. Homepage Simplification | v1.2 | 0/0 | Not started | - |
 | 16. Chat Immersion | v1.2 | 0/0 | Not started | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
