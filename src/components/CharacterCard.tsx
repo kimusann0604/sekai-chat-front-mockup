@@ -134,11 +134,6 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
             {/* Character name */}
             <h3 className="text-sm sm:text-lg font-bold text-gray-900 truncate">{character.name}</h3>
 
-            {/* Tagline */}
-            {character.tagline && (
-              <p className="text-sm text-gray-600 line-clamp-1 mt-0.5">{character.tagline}</p>
-            )}
-
             {/* Tags row */}
             {character.tags && character.tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mt-2 overflow-hidden max-h-7">

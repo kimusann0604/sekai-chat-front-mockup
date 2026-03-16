@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
 import CharacterCard from '@/components/CharacterCard';
-import FeaturedCarousel from '@/components/FeaturedCarousel';
+import AdBannerCarousel from '@/components/AdBannerCarousel';
 import TagChipBar from '@/components/TagChipBar';
 import { useSearchState, type SortBy, type PriceFilter } from '@/hooks/useSearchState';
 
@@ -80,7 +80,11 @@ export default function HomePage() {
     }
 
     // Sort
-    if (sort === 'popular') {
+    if (sort === 'recent') {
+      result.sort(
+        (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+      );
+    } else if (sort === 'popular') {
       // Recently updated characters get a boost in popular sort
       const now = Date.now();
       const dayMs = 86400000;
@@ -109,14 +113,7 @@ export default function HomePage() {
     return filteredCharacters.slice(0, displayLimit);
   }, [filteredCharacters, displayLimit]);
 
-  // Top 5 characters by viewCount for featured carousel
-  const featuredCharacters = useMemo(() => {
-    return [...characters]
-      .sort((a, b) => (b.viewCount ?? 0) - (a.viewCount ?? 0))
-      .slice(0, 5);
-  }, [characters]);
-
-  const hasActiveFilters = q.trim() !== '' || price !== 'all' || tags.length > 0 || sort !== 'popular';
+  const hasActiveFilters = q.trim() !== '' || price !== 'all' || tags.length > 0 || sort !== 'recent';
 
   const handleTagToggle = (tag: string) => {
     setSearchState({ tags: tags.includes(tag) ? tags.filter((t) => t !== tag) : [...tags, tag] });
@@ -134,15 +131,10 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20 md:pb-8">
-      {/* Featured carousel -- full width */}
-      {!loading && featuredCharacters.length > 0 && (
+      {/* Ad banner carousel -- full width */}
+      {!loading && (
         <div className="w-full px-4 md:px-6 mb-6">
-          <FeaturedCarousel
-            characters={featuredCharacters}
-            t={t}
-            locale={locale}
-            showRanking
-          />
+          <AdBannerCarousel t={t} />
         </div>
       )}
 
@@ -223,6 +215,7 @@ export default function HomePage() {
                 onChange={(e) => setSearchState({ sort: e.target.value as SortBy })}
                 className="appearance-none bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm pr-8 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent cursor-pointer"
               >
+                <option value="recent">{t('browse.sortRecent')}</option>
                 <option value="popular">{t('browse.sortPopular')}</option>
                 <option value="likes">{t('browse.sortLikes')}</option>
                 <option value="newest">{t('browse.sortNewest')}</option>
