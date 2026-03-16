@@ -14,7 +14,11 @@ const navLinks = [
   { key: 'mypage', href: '/mypage', labelKey: 'nav.mypage' },
 ];
 
-export default function GlobalNav() {
+interface GlobalNavProps {
+  onHamburgerClick?: () => void;
+}
+
+export default function GlobalNav({ onHamburgerClick }: GlobalNavProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { locale, toggleLocale, t } = useI18n();

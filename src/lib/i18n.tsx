@@ -602,6 +602,13 @@ const translations = {
       empty: 'まだチャット履歴がありません',
       continueChat: '続きから',
     },
+    sidebar: {
+      favorites: 'お気に入り',
+      history: '履歴',
+      ranking: 'ランキング',
+      collapse: '折りたたむ',
+      expand: '展開する',
+    },
     browseCharacters: {
       title: 'クリエイターを探す',
       subtitle: '気になる子をタップしてみよう',
@@ -1201,6 +1208,13 @@ const translations = {
       title: 'Recent Chats',
       empty: 'No chat history yet',
       continueChat: 'Continue',
+    },
+    sidebar: {
+      favorites: 'Favorites',
+      history: 'History',
+      ranking: 'Ranking',
+      collapse: 'Collapse',
+      expand: 'Expand',
     },
     browseCharacters: {
       title: 'Browse Characters',
