@@ -387,6 +387,16 @@ export default function ShopPage() {
             </div>
           )}
         </section>
+
+        {/* ---- Legal Footer ---- */}
+        <footer className="border-t border-gray-200 pt-6 pb-4">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-gray-400">
+            <a href="/terms" className="hover:text-gray-600 transition-colors">{t('shop.legal.terms')}</a>
+            <a href="/tokushoho" className="hover:text-gray-600 transition-colors">{t('shop.legal.tokushoho')}</a>
+            <a href="/payment-notice" className="hover:text-gray-600 transition-colors">{t('shop.legal.paymentNotice')}</a>
+            <a href="/privacy" className="hover:text-gray-600 transition-colors">{t('shop.legal.privacy')}</a>
+          </div>
+        </footer>
       </div>
 
       {/* ---- Modals ---- */}

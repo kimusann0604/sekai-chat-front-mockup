@@ -550,6 +550,12 @@ const translations = {
         planChange: 'プラン変更',
         charPurchase: 'キャラクター購入',
       },
+      legal: {
+        terms: '利用規約',
+        tokushoho: '特定商取引法に基づく表記',
+        paymentNotice: '資金決済法に関する表示',
+        privacy: 'プライバシーポリシー',
+      },
     },
     subscription: {
       paywall: {
@@ -1135,6 +1141,12 @@ const translations = {
         giftTo: ' sent to {character}',
         planChange: 'Plan Change',
         charPurchase: 'Character Purchase',
+      },
+      legal: {
+        terms: 'Terms of Service',
+        tokushoho: 'Specified Commercial Transactions Act',
+        paymentNotice: 'Payment Services Act Notice',
+        privacy: 'Privacy Policy',
       },
     },
     subscription: {
