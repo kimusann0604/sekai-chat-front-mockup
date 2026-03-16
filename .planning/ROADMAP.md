@@ -149,7 +149,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 12. UX Review v2 (Saitou) | v1.1 | 2/2 | Complete | 2026-03-13 |
 | 13. Layout Foundation | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Search Consolidation | v1.2 | Complete    | 2026-03-16 | 2026-03-16 |
-| 15. Homepage Simplification | 1/1 | Complete   | 2026-03-16 | - |
+| 15. Homepage Simplification | 1/1 | Complete    | 2026-03-16 | - |
 | 16. Chat Immersion | v1.2 | 0/0 | Not started | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
 | 18. Polish & Integration | v1.2 | 0/0 | Not started | - |
