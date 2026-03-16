@@ -43,8 +43,8 @@ created: 2026-03-16
 | 13-01-03 | 01 | 1 | NAV-03 | manual | Visual inspection | N/A | ⬜ pending |
 | 13-01-04 | 01 | 1 | NAV-04 | manual | Visual inspection | N/A | ⬜ pending |
 | 13-01-05 | 01 | 1 | NAV-05 | manual | Visual inspection at 375px | N/A | ⬜ pending |
-| 13-01-06 | 01 | 1 | NAV-06 | manual | Toggle mock auth, check FAB | N/A | ⬜ pending |
-| 13-01-07 | 01 | 1 | TOP-01 | manual | Check homepage has no Recent Chats | N/A | ⬜ pending |
+| 13-02-01a | 02 | 2 | NAV-06 | manual | Toggle mock auth, check FAB | N/A | ⬜ pending |
+| 13-02-01b | 02 | 2 | TOP-01 | manual | Check homepage has no Recent Chats | N/A | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
