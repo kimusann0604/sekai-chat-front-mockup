@@ -90,7 +90,9 @@ Plans:
   1. The FeaturedCarousel is replaced by an ad banner carousel with auto-slide and dot indicators
   2. Character cards no longer display a tagline/free-text description -- thumbnails are the visual focus
   3. The default character display order is "recently updated" rather than popularity or manual curation
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 15-01-PLAN.md -- AdBannerCarousel + tagline removal + default sort change to recently updated
 
 ### Phase 16: Chat Immersion
 **Goal**: The chat page delivers maximum immersion by removing the opaque header, relocating actions to floating skeleton-style buttons, and providing collapsible character info and comments as a toggle below the chat
@@ -147,7 +149,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 12. UX Review v2 (Saitou) | v1.1 | 2/2 | Complete | 2026-03-13 |
 | 13. Layout Foundation | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Search Consolidation | v1.2 | Complete    | 2026-03-16 | 2026-03-16 |
-| 15. Homepage Simplification | v1.2 | 0/0 | Not started | - |
+| 15. Homepage Simplification | v1.2 | 0/1 | Not started | - |
 | 16. Chat Immersion | v1.2 | 0/0 | Not started | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
 | 18. Polish & Integration | v1.2 | 0/0 | Not started | - |
