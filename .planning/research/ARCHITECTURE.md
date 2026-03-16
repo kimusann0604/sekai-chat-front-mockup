@@ -1,415 +1,552 @@
 # Architecture Patterns
 
-**Domain:** C2C NSFW anime character interaction platform frontend mockup
-**Researched:** 2026-03-10
-**Confidence:** HIGH (based on direct codebase inspection + Next.js App Router docs)
+**Domain:** C2C AI character chat platform -- frontend mockup (Hashimoto v3 features integration)
+**Researched:** 2026-03-16
+**Confidence:** HIGH (analysis based on full codebase reading of all 30+ source files)
 
 ---
 
-## Current State Assessment
+## Current Architecture Overview
 
-The existing codebase is a working Next.js 14 App Router project with a clean two-role structure. It is NOT a blank slate — significant scaffold exists. Decisions below reflect both what exists and what must be built.
-
-### What Exists (Do Not Restructure)
+The existing app follows a straightforward Next.js App Router pattern. All components are client-side rendered.
 
 ```
-src/app/
-  layout.tsx                    ← Root layout (minimal, correct)
-  page.tsx                      ← Landing page / role selector
-  creator/
-    page.tsx                    ← Creator dashboard (character list)
-    upload/page.tsx             ← New character form
-    edit/[id]/page.tsx          ← Edit character form
-    preview/[id]/page.tsx       ← Creator preview of character chat
-  user/
-    page.tsx                    ← User browse/discovery
-    chat/[id]/page.tsx          ← Chat interaction page
-
-src/components/
-  CharacterAnimation.tsx        ← Animated character display (sway, talk, blink)
-  CharacterCard.tsx             ← Card component, mode="creator"|"user"
-  ChatInterface.tsx             ← Chat layout (character panel + message thread)
-  CreatorForm.tsx               ← Character creation/edit form
-  LanguageSwitcher.tsx          ← JA/EN toggle button
-
-src/lib/
-  api.ts                        ← Mock API (in-memory store + fetch fallback)
-  i18n.ts                       ← Custom i18n hook (useI18n, locale state)
-
-src/styles/
-  globals.css                   ← Design tokens, Tailwind @layer components
+RootLayout (layout.tsx)
+  -> Providers (I18n > Auth > Subscription > Purchase)
+    -> AgeGate
+      -> GlobalNav (fixed top header, h-16)
+      -> {children} (page routes)
+      -> MobileTabBar (fixed bottom, md:hidden)
+      -> CreateCharacterFAB (fixed bottom-right)
 ```
 
-### What Is Missing Per PROJECT.md Requirements
+**Key characteristics:**
+- All components are `'use client'` -- no server components in use
+- Global padding: `pt-16 pb-16 md:pb-0` on `<body>` to clear fixed nav elements
+- Navigation duplication: GlobalNav (desktop) and MobileTabBar (mobile) share the same 4 routes but are defined independently
+- Mock data lives in `src/lib/api.ts` as in-memory arrays with fetch fallback
+- State management: React Context only (four contexts: I18n, Auth, Subscription, Purchase)
+- Routing: Next.js App Router with `/user/*`, `/creator/*`, `/mypage/*`, `/login/*`, `/shop/*`
+- The chat page (`/user/chat/[id]`) manages its own header separately from GlobalNav
+- Search, genre tabs, recent chats, and featured carousel all live inside `page.tsx` (home page)
 
-| Missing Page/Feature | Location to Add | Notes |
-|---------------------|-----------------|-------|
-| Creator KPI dashboard with per-character graphs | `creator/page.tsx` (expand existing) or new `creator/analytics/page.tsx` | Impressions, conversations, revenue |
-| Multi-image upload UI | `src/components/CreatorForm.tsx` (replace single-image input) | Must show it accepts multiple files |
-| User payment/paywall page | `user/payment/[id]/page.tsx` (new) | Shown before chat, click-through mock |
-| Character detail/profile page | `user/character/[id]/page.tsx` (new) | Preview before paying |
-| Mobile chat layout optimization | `src/components/ChatInterface.tsx` (extend existing) | Current `h-48 lg:h-full` for mobile is shallow |
+### Current Route Map
+
+```
+/                           <- Home: carousel + search + genre tabs + character grid
+/login                      <- Login form
+/shop                       <- Subscription plans + gift items
+/mypage                     <- User dashboard (profile, subscription, favorites, settings)
+/creator                    <- Creator studio dashboard
+/creator/upload             <- New character form
+/creator/edit/[id]          <- Edit character form
+/creator/preview/[id]       <- Creator preview of chat
+/creator/analytics/[id]     <- Per-character analytics
+/user/page.tsx              <- (exists but unused -- home page serves this role)
+/user/character/[id]        <- Character info/detail page
+/user/chat/[id]             <- Chat interaction page
+```
 
 ---
 
-## Recommended Architecture
+## Recommended Architecture for v1.2
 
-### Page / Route Structure (Complete Target State)
+### Core Problem: Conditional Layout Shells
+
+The biggest architectural change is the left sidebar. The sidebar only appears on browse/discovery pages, NOT on chat, creator studio, or profile pages. Additionally, the chat page must go fully headerless.
+
+This means the app needs **route-aware layout variants** -- different pages render fundamentally different shell structures.
+
+### Approach: AppShell Component with Pathname Detection
+
+Use a single `AppShell` client component that reads `usePathname()` and conditionally renders navigation elements. This avoids the risky alternative of restructuring into Next.js route groups (which would require moving every existing page file).
 
 ```
-/                               ← Landing (role selector)
-/creator                        ← Creator dashboard + KPI summary cards
-/creator/upload                 ← New character: multi-image upload + profile form
-/creator/edit/[id]              ← Edit character (same form, pre-filled)
-/creator/preview/[id]           ← Creator-side preview of chat experience
-/creator/analytics/[id]         ← Per-character KPI deep-dive (impressions, conversations)
-/user                           ← Browse/discovery (character grid)
-/user/character/[id]            ← Character profile page (bio, sample images, pricing)
-/user/payment/[id]              ← Payment wall (mock: pricing, pay button)
-/user/chat/[id]                 ← Chat interaction (eroge layout)
+RootLayout (layout.tsx) -- SIMPLIFIED
+  -> Providers
+    -> AgeGate
+      -> AppShell (NEW)
+        -> [conditional] GlobalNav (modified: search integrated)
+        -> [conditional] LeftSidebar (NEW)
+        -> {children} (main content, padding varies by route)
+        -> [conditional] MobileTabBar (modified)
+        -> [conditional] CreateCharacterFAB (auth-gated)
 ```
 
-**Route naming convention:** Keep flat segments (no route groups). The existing `creator/` and `user/` segments are clear, readable, and already functional — do not wrap them in route group parentheses. Route groups (`(creator)`, `(user)`) would add complexity without benefit for a mockup.
+### Route-to-Layout Mapping
 
-**Dynamic segment `[id]`:** Used consistently across both roles. The id is the character id in `api.ts`. Keep this convention.
+| Route Pattern | GlobalNav | LeftSidebar | MobileTabBar | FAB | Body Padding |
+|---------------|-----------|-------------|--------------|-----|--------------|
+| `/` (home) | YES (with search bar) | YES (desktop) | YES | Auth-gated | `pt-16 md:pl-64` |
+| `/ranking` (NEW) | YES (with search bar) | YES (desktop) | YES | Auth-gated | `pt-16 md:pl-64` |
+| `/creator-page/*` (NEW) | YES (with search bar) | YES (desktop) | YES | Auth-gated | `pt-16 md:pl-64` |
+| `/user/chat/*` | **NO** (headerless) | NO | NO | NO | none |
+| `/user/character/*` | Own header | NO | YES | NO | `pb-16` |
+| `/creator/*` | Own header | NO | YES | NO | `pb-16` |
+| `/mypage/*` or `/profile/*` (NEW) | Own header | NO | YES | NO | `pb-16` |
+| `/shop/*` | Own header | NO | YES | NO | `pb-16` |
+| `/login/*` | Minimal | NO | NO | NO | none |
 
 ---
 
 ## Component Boundaries
 
-### Component Map
+### Components to CREATE (new)
 
-```
-Page Components (src/app/**/page.tsx)
-    │
-    ├── Layout Shell
-    │     └── Header (sticky, per-page inline — no shared layout component currently)
-    │
-    ├── Feature Components (src/components/)
-    │     ├── CharacterCard       — used by: creator/page, user/page
-    │     ├── CharacterAnimation  — used by: ChatInterface, (future) user/character/[id]
-    │     ├── ChatInterface       — used by: user/chat/[id], creator/preview/[id]
-    │     ├── CreatorForm         — used by: creator/upload, creator/edit/[id]
-    │     └── LanguageSwitcher   — used by: every page header
-    │
-    ├── NEW Feature Components (to build)
-    │     ├── KPIDashboard        — used by: creator/page (inline or modal panel)
-    │     ├── KPIChart            — used by: KPIDashboard, creator/analytics/[id]
-    │     ├── MultiImageUpload    — replaces single-image section in CreatorForm
-    │     ├── PaymentWall         — used by: user/payment/[id]
-    │     ├── CharacterProfile    — used by: user/character/[id]
-    │     └── ChatSidebar         — refactored out of ChatInterface for mobile control
-    │
-    └── Utility (src/lib/)
-          ├── api.ts              — mock data + fetch fallback (CHARACTER source of truth)
-          ├── i18n.ts             — locale state + t() translation function
-          └── mockData.ts (new)  — static chart data, pricing tiers, payment mock state
-```
+| Component | File | Responsibility | Communicates With |
+|-----------|------|---------------|-------------------|
+| **AppShell** | `src/components/AppShell.tsx` | Route-aware layout orchestrator. Reads pathname, decides which nav/sidebar to render. Manages sidebar collapse state. | GlobalNav, LeftSidebar, MobileTabBar, CreateCharacterFAB |
+| **LeftSidebar** | `src/components/LeftSidebar.tsx` | Desktop: fixed sidebar (w-64). Mobile: drawer overlay (slide from left). Contains: favorites list, recent chat history, ranking link, ad banner slot. | AppShell (collapse toggle), Auth context (favorites gating), localStorage (recent chats data) |
+| **FloatingChatActions** | `src/components/FloatingChatActions.tsx` | Floating ghost/skeleton-styled buttons overlaid on chat area. Contains: back, profile, favorite, like, comment, shop. | ChatPage parent, Auth context (action gating) |
+| **CharacterInfoPanel** | `src/components/CharacterInfoPanel.tsx` | Collapsible character info below chat. Extracted from current inline chat page code. Starts collapsed. | ChatPage (toggle state), receives Character prop |
+| **CommentPanel** | `src/components/CommentPanel.tsx` | Comment section below chat. Mutually exclusive with CharacterInfoPanel via tab toggle. | ChatPage (toggle state), Auth context (post gating) |
+| **AdBanner** | `src/components/AdBanner.tsx` | Auto-sliding promotional banner carousel with dot indicators. Replaces FeaturedCarousel on homepage. | None (self-contained) |
+| **TagFilter** | `src/components/TagFilter.tsx` | Tag-based character filtering (replaces genre tab system). | HomePage (filter state via URL params) |
 
-### Component Responsibility Boundaries
+### Components to MODIFY (existing)
 
-| Component | Owns | Does NOT Own |
-|-----------|------|--------------|
-| `CharacterCard` | Card display, action buttons per mode | Navigation (uses Link), data fetching |
-| `CharacterAnimation` | Visual animation state (sway, blink, talk) | Character data fetching |
-| `ChatInterface` | Message state, send/receive flow, layout split | Character data (receives via prop) |
-| `CreatorForm` | Form state, validation, file previews | Submission routing (callback to page) |
-| `KPIDashboard` | Chart rendering, mock stats display | Real data (all values are static mock) |
-| `PaymentWall` | Pricing display, CTA button, mock confirmation | Real payment (button navigates to chat) |
-| `api.ts` | Mock Character data, in-memory store | UI state, locale |
-| `i18n.ts` | Locale state, translation lookup | Persistence (locale resets on reload — by design for mockup) |
+| Component | Changes | Scope |
+|-----------|---------|-------|
+| **layout.tsx** | Remove GlobalNav, MobileTabBar, CreateCharacterFAB from direct rendering. Wrap children in AppShell instead. Remove `pt-16 pb-16` from body (AppShell handles spacing). | Small (5-10 lines changed) |
+| **GlobalNav.tsx** | Integrate search bar into header (move from page.tsx). Add hamburger menu button for mobile sidebar toggle. Slim down -- remove desktop nav links (those move to sidebar). Keep logo, search, auth status. | Medium |
+| **page.tsx (HomePage)** | Remove inline search bar (moved to GlobalNav). Remove recent chats section (moved to LeftSidebar). Replace genre tabs with TagFilter component. Replace FeaturedCarousel with AdBanner. Read search query from URL params via `useSearchParams()`. | Large |
+| **ChatPage** (`user/chat/[id]/page.tsx`) | Remove sticky header entirely. Extract character info section to CharacterInfoPanel. Extract comment section to CommentPanel. Add FloatingChatActions overlay. Add tab toggle (info/comments) below chat viewport. | Large |
+| **CharacterCard.tsx** | Remove tagline/free text display from user mode cards. Keep: thumbnail, name, creator name, tags, social stats. | Small |
+| **CreateCharacterFAB.tsx** | Add `useAuth()` check: return null when not logged in. | Small (2 lines) |
+
+### New Routes to CREATE
+
+| Route | File | Purpose |
+|-------|------|---------|
+| `/ranking` | `src/app/ranking/page.tsx` | Dedicated ranking page (characters sorted by views/likes). Receives content previously shown in FeaturedCarousel. |
+| `/creator-page/[name]` | `src/app/creator-page/[name]/page.tsx` | Public creator page (FANZA circle page style). Creator info, character list, follow/favorite button. |
+| `/profile` | `src/app/profile/page.tsx` | Comprehensive user profile with sections: basic info, login info, credit card, creator settings, service usage, chat history, comment history, purchase history. May eventually replace `/mypage`. |
 
 ---
 
-## Data Flow Direction
+## Data Flow
+
+### 1. Search Flow (URL State Sync)
+
+Hashimoto explicitly requested: "search results saveable as URL for search condition bookmarking." This drives the decision to use URL search params.
 
 ```
-mockData (api.ts in-memory array)
-    │
-    ↓ async fetch (with fetch fallback pattern)
-Page Component (useEffect + useState)
-    │
-    ↓ props
-Feature Component
-    │
-    ↓ callbacks (onSubmit, onDelete, etc.)
-Page Component → router.push() or state update
+User types in UnifiedSearch (inside GlobalNav)
+  -> Updates local input state (for debounce)
+  -> On submit/mode change:
+     router.push(`/?q=${encodeURIComponent(value)}&mode=${searchMode}`)
+  -> HomePage reads useSearchParams()
+     const query = searchParams.get('q') || '';
+     const mode = searchParams.get('mode') || 'name';
+  -> Filters character list based on query + mode
+  -> URL is bookmarkable and shareable
 ```
 
-**Key pattern:** All pages fetch their own data. No global state store. No Context API. Data flows down via props, actions flow up via callbacks. This is correct for a mockup — do not introduce Redux, Zustand, or React Context.
+**Why URL params and not React state:** URL state survives page refreshes, enables browser back/forward, and meets the bookmarkability requirement. `useSearchParams` is the Next.js-native approach.
 
-**Mock API pattern to preserve:**
-```typescript
-// api.ts pattern: try real API, fallback to in-memory mock
-async getCharacters(): Promise<Character[]> {
-  try {
-    const res = await fetch(`${API_URL}/api/characters`);
-    if (res.ok) return res.json();
-  } catch { /* silent */ }
-  return characters.filter(c => c.isPublished); // fallback
-}
+### 2. Sidebar State Flow
+
 ```
-Keep this. It lets the mockup run standalone AND alongside a real backend.
+AppShell owns:
+  - sidebarCollapsed: boolean (persisted to localStorage)
+  - sidebarOpen: boolean (mobile drawer state, not persisted)
 
-**New mockData.ts for static chart data:**
-```typescript
-// src/lib/mockData.ts
-export const getMockKPIs = (characterId: number) => ({
-  impressions: [/* 30 days of numbers */],
-  conversations: [/* 30 days of numbers */],
-  revenue: [/* 30 days of numbers */],
-  totalRevenue: 42800, // yen
-  totalFans: 127,
-});
-
-export const getPricingTiers = (characterId: number) => ({
-  basic: { price: 500, label: '基本プラン', perks: ['テキストチャット', '月30回'] },
-  premium: { price: 1500, label: 'プレミアム', perks: ['無制限チャット', '音声', '限定画像'] },
-});
-```
-
----
-
-## Layout Patterns
-
-### Two Core Layout Types
-
-**1. Content Pages (creator dashboard, user browse)**
-```
-┌─────────────────────────────────────────┐
-│ HEADER (sticky, 64px)                   │
-│ [← back]  [Page Title]      [+ Button]  │
-├─────────────────────────────────────────┤
-│ MAIN (max-w-6xl mx-auto px-4 py-8)      │
-│                                         │
-│ ┌──────┐ ┌──────┐ ┌──────┐             │
-│ │ Card │ │ Card │ │ Card │             │  ← 3-col grid desktop
-│ └──────┘ └──────┘ └──────┘             │
-│ ┌──────────────────────────┐            │
-│ │ Card                     │           │  ← 1-col mobile
-│ └──────────────────────────┘           │
-└─────────────────────────────────────────┘
-```
-
-**2. Chat/Immersive Pages (chat, preview)**
-```
 Desktop:
-┌─────────────────────────────────────────┐
-│ HEADER (sticky, 80px)                   │
-├─────────────────────────────────────────┤
-│ ┌───────────────────┐ ┌───────────────┐ │
-│ │                   │ │ CHAT HEADER   │ │
-│ │  CHARACTER PANEL  │ ├───────────────┤ │
-│ │  (50% width)      │ │ MESSAGE FEED  │ │
-│ │  animation,       │ │               │ │
-│ │  image fill       │ │               │ │
-│ │                   │ ├───────────────┤ │
-│ └───────────────────┘ │ INPUT + SEND  │ │
-│                       └───────────────┘ │
-└─────────────────────────────────────────┘
+  LeftSidebar receives: collapsed (boolean), onToggle
+  Main content adjusts padding: md:ml-64 (expanded) vs md:ml-16 (collapsed)
 
 Mobile:
-┌────────────────────┐
-│ HEADER             │
-├────────────────────┤
-│ CHARACTER PANEL    │
-│ (full width, 50vh) │  ← NOT 48px (h-48 must be revisited)
-├────────────────────┤
-│ CHAT HEADER        │
-├────────────────────┤
-│ MESSAGE FEED       │
-│ (flex-1, scroll)   │
-├────────────────────┤
-│ INPUT + SEND       │
-└────────────────────┘
+  LeftSidebar renders as overlay drawer
+  Triggered by hamburger button in GlobalNav
+  Closed by backdrop click or explicit close button
 ```
 
-**Current mobile issue to fix:** `className="lg:w-1/2 h-48 lg:h-full"` on the character panel gives only 192px on mobile — too shallow for the eroge aesthetic. Replace with `h-[50vh] lg:h-full`.
-
-### KPI Dashboard Layout (OnlyFans-inspired)
+### 3. Chat Page Immersive Flow
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│ HEADER                                                   │
-├─────────────────────────────────────────────────────────┤
-│ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────────┐  │
-│ │ Total    │ │ Active   │ │ This Mo  │ │ Avg Conv   │  │
-│ │ Revenue  │ │ Fans     │ │ Revenue  │ │ per Fan    │  │
-│ │ ¥428,000 │ │ 127      │ │ ¥38,000  │ │ 4.2 / mo  │  │
-│ └──────────┘ └──────────┘ └──────────┘ └────────────┘  │  ← KPI stat cards
-├─────────────────────────────────────────────────────────┤
-│ CHARACTER GRID (same as existing, but with inline stats) │
-│ ┌───────────────────┐  ┌───────────────────┐            │
-│ │ [character image] │  │ [character image] │            │
-│ │ Name              │  │ Name              │            │
-│ │ 👁 1,240 impressions│ │ 👁 890 impressions  │           │
-│ │ 💬 304 chats      │  │ 💬 201 chats      │            │
-│ │ [Edit] [Preview]  │  │ [Edit] [Preview]  │            │
-│ └───────────────────┘  └───────────────────┘            │
-└─────────────────────────────────────────────────────────┘
+ChatPage (uses AppShell headerless mode)
+  |
+  +-> ChatInterface (character visual + input -- existing, minimal changes)
+  |     |
+  |     +-> CharacterAnimation (existing, no changes)
+  |     +-> Input area (existing, no changes)
+  |
+  +-> FloatingChatActions (absolute positioned, z-30, on top of chat area)
+  |     |
+  |     +-> Back button (top-left, ghost/skeleton style)
+  |     +-> Action cluster (top-right: profile, favorite, like, comment toggle, shop)
+  |     All buttons: semi-transparent bg, backdrop-blur, subtle border
+  |
+  +-> Below chat viewport (scrollable):
+        |
+        +-> Tab toggle bar: [Character Info] [Comments]
+        +-> activePanel state: 'none' | 'info' | 'comments'
+        +-> CharacterInfoPanel (collapsed by default, opens on tab click)
+        +-> CommentPanel (collapsed by default, opens on tab click)
+        Only one panel open at a time. Clicking same tab closes it.
 ```
 
-### Payment Wall Layout (OnlyFans-style)
+### 4. Favorites & History Flow
 
 ```
-┌────────────────────────────────────┐
-│ HEADER                             │
-├────────────────────────────────────┤
-│                                    │
-│ [Character Image - blurred/teased] │
-│                                    │
-│ Character Name                     │
-│ Brief bio excerpt                  │
-│                                    │
-│ ┌─────────────────────────────┐    │
-│ │ BASIC     ¥500 / month      │    │
-│ │ • テキストチャット           │    │
-│ │ • 月30回まで                │    │
-│ │ [プランを選ぶ]              │    │
-│ └─────────────────────────────┘    │
-│ ┌─────────────────────────────┐    │
-│ │ PREMIUM   ¥1,500 / month ✓ │    │
-│ │ • 無制限チャット             │    │
-│ │ • 音声あり / 限定画像        │    │
-│ │ [このプランで始める]  ←CTA  │    │
-│ └─────────────────────────────┘    │
-│                                    │
-└────────────────────────────────────┘
+Character Favorites:
+  Written by: CharacterCard, ChatPage (favorite toggle), CreatorPublicPage
+  Stored in: localStorage key 'sekai_favorites' (array of character IDs)
+  Read by: LeftSidebar (renders favorite character list)
+
+Creator Favorites (NEW):
+  Written by: CreatorPublicPage (follow/favorite button)
+  Stored in: localStorage key 'sekai_creator_favorites' (array of creator names)
+  Read by: LeftSidebar (renders favorite creators section)
+
+Recent Chats:
+  Written by: ChatPage (on chat start, updates timestamp)
+  Stored in: localStorage key 'sekai_recent_chats' (existing pattern)
+  Read by: LeftSidebar (moved from HomePage)
+  REMOVED from: HomePage main content area
+```
+
+### 5. Creator Public Page Data Flow
+
+```
+Route: /creator-page/[name]
+
+Data loading:
+  -> api.getCharacters() -> filter by creatorName matching [name] param
+  -> Mock creator profile: { name, verified, description, characterCount, socialLinks }
+  -> Can be hardcoded or derived from first matching character's metadata
+
+User actions:
+  -> Follow/favorite: localStorage 'sekai_creator_favorites'
+  -> View character: navigate to /user/chat/[id] or /user/character/[id]
 ```
 
 ---
 
-## Suggested Build Order (Phase Dependencies)
+## Patterns to Follow
 
-Build order is determined by what each component depends on.
+### Pattern 1: Route-Aware Layout Shell (AppShell)
 
-### Tier 1 — Foundation (no dependencies, build first)
+**What:** A single component wraps all page content and conditionally renders navigation elements based on `usePathname()`.
 
-These can be built in any order within the tier.
+**When:** Always -- this is the foundation for all v1.2 layout changes.
 
-1. **`src/lib/mockData.ts`** — Static KPI numbers, pricing tiers. Everything else depends on having mock data.
-2. **`MultiImageUpload` component** — Self-contained file input replacement. No dependencies beyond existing CSS tokens.
-3. **Mobile chat fix** — Single-line CSS change in `ChatInterface.tsx`. Zero-risk, high-visibility.
+**Why not route groups:** Next.js route groups (`(with-sidebar)/`, `(without-sidebar)/`) would require moving every existing page file into new directories. This is destructive churn in a brownfield project with 10+ pages. The AppShell pattern achieves the same result with zero file moves.
 
-### Tier 2 — New Pages (depend on Tier 1 + existing api.ts)
+```typescript
+// src/components/AppShell.tsx
+'use client';
 
-4. **`user/character/[id]/page.tsx`** — Character profile detail page. Uses existing `CharacterAnimation` and `CharacterCard` patterns. Depends on `Character` type from api.ts.
-5. **`user/payment/[id]/page.tsx`** — Payment wall. Uses `mockData.ts` for pricing tiers. No other dependencies. Navigates to `/user/chat/[id]` on CTA click.
+import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import GlobalNav from './GlobalNav';
+import LeftSidebar from './LeftSidebar';
+import MobileTabBar from './MobileTabBar';
+import CreateCharacterFAB from './CreateCharacterFAB';
 
-### Tier 3 — Creator KPIs (depend on Tier 1 + Tier 2 patterns established)
+const HEADERLESS_PATTERNS = ['/user/chat/'];
+const SIDEBAR_PATTERNS = ['/', '/ranking', '/creator-page/'];
 
-6. **`KPIChart` component** — Lightweight chart (use Tailwind-only bar chart or integrate a minimal library). Depends on `mockData.ts`.
-7. **`creator/analytics/[id]/page.tsx`** — Per-character deep-dive. Depends on `KPIChart`.
-8. **Extend `creator/page.tsx`** — Add KPI stat cards at top, add inline impression/conversation counts to `CharacterCard` in creator mode. Depends on `KPIChart` and `mockData.ts`.
+export default function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
-### Tier 4 — Polish (depend on all above)
+  const isHeaderless = HEADERLESS_PATTERNS.some(p => pathname.startsWith(p));
+  const hasSidebar = SIDEBAR_PATTERNS.some(p =>
+    p === '/' ? pathname === '/' : pathname.startsWith(p)
+  );
+  const showMobileTabBar = !isHeaderless && pathname !== '/login';
 
-9. **Multi-image display in character profile** — After `MultiImageUpload` exists, the `user/character/[id]` can show a gallery.
-10. **Dark theme audit** — Verify all new pages follow the existing design token system (`--primary`, `--secondary`, teal/pink gradient).
+  useEffect(() => {
+    const stored = localStorage.getItem('sidebar_collapsed');
+    if (stored === 'true') setSidebarCollapsed(true);
+  }, []);
 
-### Dependency Graph
-
+  return (
+    <>
+      {!isHeaderless && <GlobalNav hasSidebar={hasSidebar} />}
+      <div className="flex min-h-screen">
+        {hasSidebar && (
+          <LeftSidebar
+            collapsed={sidebarCollapsed}
+            onToggle={() => {
+              const next = !sidebarCollapsed;
+              setSidebarCollapsed(next);
+              localStorage.setItem('sidebar_collapsed', String(next));
+            }}
+          />
+        )}
+        <main className={`
+          flex-1 min-w-0
+          ${!isHeaderless ? 'pt-16' : ''}
+          ${hasSidebar && !sidebarCollapsed ? 'md:ml-64' : hasSidebar ? 'md:ml-16' : ''}
+          ${showMobileTabBar ? 'pb-16 md:pb-0' : ''}
+        `}>
+          {children}
+        </main>
+      </div>
+      {showMobileTabBar && <MobileTabBar />}
+      <CreateCharacterFAB />
+    </>
+  );
+}
 ```
-mockData.ts ──────────────────────────┐
-                                      ↓
-api.ts ────────────────────────→ KPIDashboard / KPIChart
-   ↓                                  ↓
-Character type ─→ CharacterCard → creator/page (enhanced)
-                                      ↓
-                                creator/analytics/[id]
 
-MultiImageUpload → CreatorForm (replace image section)
-                               ↓
-                         creator/upload / creator/edit/[id]
+### Pattern 2: URL-Synced Search State
 
-user/character/[id] → user/payment/[id] → user/chat/[id]
-      ↑                      ↑
-CharacterAnimation       mockData.ts (pricing)
+**What:** Search query and filter mode stored in URL search parameters instead of component state.
+
+**When:** Homepage search, ranking page filters, any searchable listing.
+
+```typescript
+// Custom hook for URL-synced search
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+
+export function useSearchState() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const query = searchParams.get('q') || '';
+  const mode = (searchParams.get('mode') as 'name' | 'tag' | 'creator') || 'name';
+
+  const setSearch = (q: string, m?: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (q) params.set('q', q);
+    else params.delete('q');
+    if (m && m !== 'name') params.set('mode', m);
+    else params.delete('mode');
+    const qs = params.toString();
+    router.push(qs ? `${pathname}?${qs}` : pathname);
+  };
+
+  return { query, mode, setSearch };
+}
+```
+
+### Pattern 3: Mutually Exclusive Collapsible Panels
+
+**What:** Two content panels below chat (character info + comments) with a toggle tab bar. Only one can be open. Both start collapsed.
+
+**When:** Chat page below-viewport content.
+
+```typescript
+type ActivePanel = 'none' | 'info' | 'comments';
+const [activePanel, setActivePanel] = useState<ActivePanel>('none');
+
+const handleTabClick = (panel: 'info' | 'comments') => {
+  setActivePanel(prev => prev === panel ? 'none' : panel);
+};
+
+// Tab bar rendering:
+// [Character Info (active?)] [Comments (active?)]
+// Below: render CharacterInfoPanel or CommentPanel based on activePanel
+// 'none' -> both hidden
+```
+
+### Pattern 4: Skeleton/Ghost Floating Buttons
+
+**What:** Semi-transparent buttons overlaid on the chat area for immersive feel.
+
+**When:** Chat page action buttons (replacing the removed header).
+
+```typescript
+const skeletonBtnClass =
+  "bg-white/20 backdrop-blur-sm border border-white/30 " +
+  "text-white/80 hover:bg-white/40 hover:text-white " +
+  "rounded-full p-2.5 transition-all shadow-sm";
 ```
 
 ---
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern 1: Route Groups for Role Separation
-**What:** Wrapping `creator/` and `user/` in `(creator)/` and `(user)/` route groups to share layouts.
-**Why bad:** The existing pages each manage their own header inline. Adding a group layout would force header refactoring across all existing pages. Not worth it for a mockup.
-**Instead:** Keep inline headers. If a shared header is needed, extract a `<PageHeader>` component and import it — don't restructure routes.
+### Anti-Pattern 1: Route Groups for Layout Variants
 
-### Anti-Pattern 2: Global State Store
-**What:** Adding Redux, Zustand, or React Context for character data.
-**Why bad:** Overkill. All data is mock. useEffect + useState in each page is the correct pattern.
-**Instead:** Keep per-page data loading. The mock API is synchronous in practice anyway.
+**What:** Creating `app/(with-sidebar)/layout.tsx` and `app/(no-sidebar)/layout.tsx` directory groups.
 
-### Anti-Pattern 3: Server Components for Chart Pages
-**What:** Making KPI pages Server Components to fetch data server-side.
-**Why bad:** All data is local/mock. Adding `async` Server Components buys nothing and breaks the `'use client'` pattern already established project-wide.
-**Instead:** Keep all pages `'use client'`. Load mock data synchronously (no fetch, just import from `mockData.ts`).
+**Why bad:** Forces moving every existing page file. Creates massive git diff. Risks breaking all existing navigation links. Makes future page additions confusing ("which group does this go in?").
 
-### Anti-Pattern 4: Real Chart Library (heavy)
-**What:** Installing Chart.js, Recharts, or D3 for KPI charts.
-**Why bad:** This is a mockup. Heavy chart libraries add bundle weight and configuration complexity for what will be static data display.
-**Instead:** Use Tailwind-only bar charts (flex + height percentages) or a minimal SVG path. If a library is needed, use `recharts` which is already ecosystem-common and tree-shakeable, OR consider framer-motion (already installed) for animated bar segments.
+**Instead:** AppShell component with pathname detection (Pattern 1).
 
-### Anti-Pattern 5: Breaking the `api.ts` Fallback Pattern
-**What:** Hardcoding data directly in components instead of going through `api.ts`.
-**Why bad:** The `api.ts` fetch-with-fallback pattern is the architecture's separation layer. Breaking it means the mockup can't be used alongside a real backend.
-**Instead:** For new mock data (KPIs, pricing), add new functions to `api.ts` or use a companion `mockData.ts` that `api.ts` imports.
+### Anti-Pattern 2: Search State in React Context
+
+**What:** Creating a `SearchContext` provider to share search query across components.
+
+**Why bad:** Search state is page-local, not app-global. A context would re-render the entire tree on every keystroke. Hashimoto wants bookmarkable search URLs, which requires URL state.
+
+**Instead:** `useSearchParams` for URL-synced state. Components read the query from the URL.
+
+### Anti-Pattern 3: Duplicate Desktop/Mobile Sidebar Components
+
+**What:** Building separate `DesktopSidebar` and `MobileSidebarDrawer` components with the same content duplicated.
+
+**Why bad:** Two places to update when sidebar items change. Behavior diverges over time.
+
+**Instead:** One `LeftSidebar` component. Desktop: `fixed left-0 w-64`. Mobile: `fixed inset-0 z-50 translate-x transform` (drawer). Same component, different CSS positioning. Responsive breakpoint toggles between behaviors.
+
+### Anti-Pattern 4: Modifying Body Padding Dynamically in layout.tsx
+
+**What:** Trying to change `<body>` className based on route for sidebar offset.
+
+**Why bad:** `layout.tsx` is rendered as a Server Component. It cannot use `usePathname()` or any client hook. The body padding is static and cannot vary per route.
+
+**Instead:** Remove all padding from `<body>`. Let AppShell's `<main>` wrapper apply route-specific padding via its own className logic (it is a client component and can read pathname).
+
+### Anti-Pattern 5: Adding Global State for Sidebar Data
+
+**What:** Creating a `SidebarContext` for favorites, history, and collapse state.
+
+**Why bad:** Sidebar data comes from localStorage (already the established pattern). Adding context creates unnecessary coupling and re-render chains.
+
+**Instead:** LeftSidebar reads localStorage directly on mount. Favorite toggles dispatch a custom event (`window.dispatchEvent(new Event('favorites-updated'))`) so the sidebar can refresh without context coupling.
 
 ---
 
-## Existing Design System
+## Detailed Build Order with Dependencies
 
-Do not deviate from these tokens. All new pages must use them.
+### Phase 1: Layout Foundation (MUST be first)
+
+**Build:** AppShell, LeftSidebar, layout.tsx modification, GlobalNav modification
+
+**Files touched:**
+- CREATE: `src/components/AppShell.tsx`
+- CREATE: `src/components/LeftSidebar.tsx`
+- MODIFY: `src/app/layout.tsx` (remove nav components, add AppShell wrapper)
+- MODIFY: `src/components/GlobalNav.tsx` (slim down, add hamburger, receive search embed later)
+- MODIFY: `src/components/CreateCharacterFAB.tsx` (add auth-gating)
+
+**Why first:** Every other feature depends on the layout shell. The sidebar changes the spatial model of the entire application. Building it last would require retroactive padding/margin adjustments on every previously built component.
+
+**Risk mitigation:** After building AppShell, verify ALL existing pages still render correctly: `/`, `/user/chat/1`, `/creator`, `/mypage`, `/shop`, `/login`, `/user/character/1`. The key verification is that pages with "own header" (chat, creator, mypage) are not affected by the sidebar.
+
+**Estimated scope:** ~4 components, ~300 lines new code, ~50 lines modified.
+
+### Phase 2: Search Consolidation
+
+**Build:** Search bar migration to GlobalNav, URL param sync, TagFilter component
+
+**Files touched:**
+- MODIFY: `src/components/GlobalNav.tsx` (embed search bar)
+- MODIFY: `src/app/page.tsx` (remove inline search, read from URL params, replace genre tabs with TagFilter)
+- CREATE: `src/components/TagFilter.tsx` (replaces GENRE_TABS)
+- CREATE: `src/lib/useSearchState.ts` (custom hook for URL search params)
+
+**Why second:** Search bar placement is Hashimoto's #1 priority ("search bar at the top"). Once AppShell exists, search can slot into GlobalNav. HomePage needs refactoring to stop managing its own search and instead read from URL.
+
+**Dependency:** Requires Phase 1 (GlobalNav must exist in new form).
+
+**Estimated scope:** ~2 new files, ~200 lines new, ~100 lines modified in page.tsx.
+
+### Phase 3: Homepage Simplification
+
+**Build:** CharacterCard simplification, FeaturedCarousel removal, AdBanner addition, recent chats removal from main area, recently-updated sort priority
+
+**Files touched:**
+- MODIFY: `src/components/CharacterCard.tsx` (remove tagline display)
+- MODIFY: `src/app/page.tsx` (remove recent chats section, remove FeaturedCarousel, add AdBanner)
+- CREATE: `src/components/AdBanner.tsx`
+- REMOVE from homepage: FeaturedCarousel (component remains, just not used on homepage)
+
+**Why third:** With sidebar and search in place, the homepage content area simplifies. These are visual changes within the content area that don't affect other pages.
+
+**Dependency:** Requires Phase 1 (sidebar absorbs recent chats) and Phase 2 (search moved out of page body).
+
+**Estimated scope:** ~1 new component, ~150 lines new, ~100 lines removed from page.tsx.
+
+### Phase 4: Chat Immersion Redesign
+
+**Build:** FloatingChatActions, ChatPage header removal, CharacterInfoPanel extraction, CommentPanel extraction, tab toggle
+
+**Files touched:**
+- CREATE: `src/components/FloatingChatActions.tsx`
+- CREATE: `src/components/CharacterInfoPanel.tsx`
+- CREATE: `src/components/CommentPanel.tsx`
+- MODIFY: `src/app/user/chat/[id]/page.tsx` (major refactor: remove header, add floating actions, extract panels, add tab toggle)
+
+**Why fourth:** Chat page is self-contained (uses its own header, not GlobalNav). Can technically be built in parallel with Phases 2-3, but is listed here because it's the largest single-page refactor and benefits from established patterns.
+
+**Dependency:** Requires Phase 1 (AppShell must know to hide GlobalNav on `/user/chat/*` routes).
+
+**Estimated scope:** ~3 new components, ~400 lines new, ~200 lines restructured in ChatPage.
+
+### Phase 5: New Pages
+
+**Build:** ProfilePage, CreatorPublicPage, RankingPage
+
+**Files touched:**
+- CREATE: `src/app/profile/page.tsx` (comprehensive user profile)
+- CREATE: `src/app/creator-page/[name]/page.tsx` (public creator page)
+- CREATE: `src/app/ranking/page.tsx` (dedicated ranking page)
+
+**Why fifth:** New routes that don't modify existing functionality. Can be built independently and in any order within the phase. Profile page is highest priority (Hashimoto lists 8 profile sections). Creator page enables the "creator favorites" feature. Ranking page is where carousel content migrates.
+
+**Dependency:** Requires Phase 1 (AppShell for sidebar on ranking/creator pages).
+
+**Estimated scope:** ~3 new page files, ~500-800 lines total new code.
+
+### Phase 6: Polish
+
+**Build:** Responsive testing, mobile sidebar drawer animation, edge case handling
+
+**Files touched:** Minor tweaks across all modified components.
+
+**Dependency:** Requires all previous phases.
+
+### Dependency Graph
+
+```
+Phase 1: Layout Foundation
+    |
+    +---> Phase 2: Search Consolidation
+    |         |
+    |         +---> Phase 3: Homepage Simplification
+    |
+    +---> Phase 4: Chat Immersion (can parallel with 2-3)
+    |
+    +---> Phase 5: New Pages (can parallel with 2-4)
+    |
+    +---> Phase 6: Polish (after all above)
+```
+
+**Parallelization opportunity:** After Phase 1, work on Phases 2+3 (homepage track) and Phase 4 (chat track) can proceed in parallel since they touch completely different files.
+
+---
+
+## Existing Design System (Must Preserve)
+
+All new components must use these established tokens:
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--primary` | `#1A2B3C` | Dark backgrounds, text |
-| `--secondary` | `#FF6B9D` | Pink accent, CTAs, gradients |
-| `--teal` | `#14B8A6` | Primary action color |
-| `.btn-gradient` | teal→pink | Primary action buttons |
-| `.btn-outline` | teal border | Secondary actions |
-| `.card` | white, rounded-xl, shadow-lg | All card containers |
-| `.input-field` | standard form input | All text inputs |
-| `.gradient-text` | teal→pink | Hero text, character names |
-| `character-container` | sway animation | Character image display |
+| `.btn-gradient` | teal-to-pink gradient | Primary action buttons |
+| `.btn-outline` | teal border outline | Secondary action buttons |
+| `.card` | white bg, rounded-xl, shadow | All card containers |
+| `.input-field` | standard form input | Text inputs |
+| `.gradient-text` | teal-to-pink text | Logo, character names |
+| `bg-teal-500` | Primary teal | Active states, highlights |
+| `bg-gray-50` | Page background | Content area |
+| `bg-white/80 backdrop-blur-md` | Header/overlay style | Sticky headers, nav bars |
+| `rounded-full` | Pill shapes | Tags, badges, avatar borders |
 
 ---
 
 ## i18n Architecture Note
 
-The current `useI18n()` hook holds locale in component state — it resets on page navigation. This is intentional for a mockup (no localStorage, no URL-based locale). All new pages and components must accept and propagate `t` and `locale` from this hook exactly as existing pages do.
+The existing `useI18n()` hook uses React Context (wrapped in `I18nProvider`). Locale persists across pages via context. All new components must:
 
-**Pattern to follow:**
-```typescript
-// In every new page:
-const { locale, toggleLocale, t } = useI18n();
-// Pass t to child components that need translation
-<NewComponent t={t} locale={locale} />
-```
+1. Call `const { t, locale } = useI18n();` at the component level
+2. Pass `t` and `locale` as props to child components that need translations
+3. Add translation keys to the existing i18n dictionary (not a separate file)
 
-Do NOT introduce `next-intl`, `react-i18next`, or any i18n library. The custom hook is sufficient and already in place.
-
----
-
-## Scalability Considerations (Mockup Scope)
-
-This project is a frontend mockup only. Scalability concerns are limited to visual/UX scalability, not system load.
-
-| Concern | Mockup Approach | If Going Real |
-|---------|----------------|---------------|
-| Many characters in grid | Virtual scroll or pagination not needed (mock has 2-5 chars) | Add `react-window` |
-| Chart data volume | Static arrays of 30 numbers | Connect to analytics API |
-| Locale persistence | State-only, resets on nav | Add `localStorage` or URL param |
-| Image optimization | `unoptimized: true` in next.config.js | Remove flag, use real CDN URLs |
+Do NOT introduce `next-intl`, `react-i18next`, or any i18n library. The custom context is sufficient.
 
 ---
 
 ## Sources
 
-- Next.js App Router Route Groups: https://nextjs.org/docs/app/api-reference/file-conventions/route-groups
-- Next.js App Router Patterns 2026: https://dev.to/teguh_coding/nextjs-app-router-the-patterns-that-actually-matter-in-2026-146
-- Enterprise Next.js App Router: https://medium.com/@vasanthancomrads/enterprise-patterns-with-the-next-js-app-router-ff4ca0ef04c4
-- OnlyFans KPI Metrics: https://www.olys.ai/blog-posts/onlyfans-kpi-tracking-metrics-guide
-- Feature-Sliced Design for Next.js: https://feature-sliced.design/blog/nextjs-app-router-guide
-- Codebase direct inspection (HIGH confidence): all `src/` files read 2026-03-10
+- Full codebase analysis: all files in `src/app/`, `src/components/`, `src/lib/` read on 2026-03-16
+- Hashimoto v3 feedback: `.planning/feedback/feadback3-v3-hashimoto.md`
+- Next.js App Router `useSearchParams`: standard API (HIGH confidence)
+- Next.js layout.tsx Server Component limitation: documented behavior -- layout files cannot use client hooks (HIGH confidence)
+- YouTube/FANZA sidebar pattern: referenced by Hashimoto as design inspiration (feature request, not technical source)

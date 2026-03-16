@@ -1,175 +1,192 @@
-# Domain Pitfalls
+# Domain Pitfalls: v1.2 Hashimoto v3 Feedback Features
 
-**Domain:** Frontend mockup for C2C NSFW anime character interaction platform
+**Domain:** Adding left sidebar, unified search, chat immersion, profile enrichment, and creator page to an existing anime character chat platform
 **Project:** Sekai Chat
-**Researched:** 2026-03-10
-**Consumer:** Dev agency handoff reference
+**Researched:** 2026-03-16
+**Confidence:** HIGH (based on direct codebase audit, not training data inference)
 
 ---
 
 ## Critical Pitfalls
 
-Mistakes that cause rewrites, dev agency confusion, or the mockup failing its purpose as a visual spec.
+Mistakes that cause significant rework, broken navigation flows, or loss of existing functionality.
 
 ---
 
-### Pitfall 1: Light Theme Codebase Masquerading as a Dark Platform
+### Pitfall 1: Triple Navigation Conflict — GlobalNav + Sidebar + MobileTabBar
 
-**What goes wrong:** The current project uses `bg-white`, `bg-gray-50`, and pastel teal/pink gradients throughout. Every reference platform (OnlyFans, Pornhub, Character.AI) uses a dark or near-black base. When the dev agency sees light-mode mockup screens and dark-mode reference screenshots simultaneously, they cannot reconcile which theme is authoritative.
+**What goes wrong:** The layout (`layout.tsx` line 27-29) renders GlobalNav (fixed top, z-50) and MobileTabBar (fixed bottom, z-40) on every page. Adding a left sidebar creates a three-navigation-system UI. On desktop, users see a top bar, a left sidebar, and possibly leftover bottom bar styles. On mobile, the sidebar must either overlay (drawer pattern) or push content, but the MobileTabBar already occupies bottom z-40 fixed space. The result is competing navigation affordances that confuse the information hierarchy.
 
-**Why it happens:** Next.js and Tailwind scaffold to light defaults. The existing `primary` color (`#1A2B3C`) is intended as dark, but the body is `bg-white` and most page backgrounds are `bg-gray-50`. The mockup never actually renders in the intended dark aesthetic.
+**Why it happens:** The sidebar is added as a new component alongside the existing navigation without rethinking the navigation architecture as a whole. The developer adds `<LeftSidebar />` to `layout.tsx` between `<GlobalNav />` and `{children}` without removing or restructuring the existing nav components.
 
-**Consequences:** Agency builds either a wrong-theme product or has to negotiate which screens are authoritative. Rework cost is high because theme affects every component — not just backgrounds.
+**Consequences:**
+- Desktop: Top nav and sidebar both show "Home", "Favorites", "History" — duplicated navigation targets
+- Mobile: Sidebar hamburger trigger competes with MobileTabBar's 4 tabs for screen edge attention
+- z-index warfare: GlobalNav at z-50, sidebar drawer at z-??, MobileTabBar at z-40, CreateCharacterFAB at z-50 — overlap and occlusion bugs
+- Content area `pt-16 pb-16` padding (line 21 of layout.tsx body) needs recalculation when sidebar is present
 
 **Warning signs:**
-- Page bodies use `bg-white` or `bg-gray-50` as the base
-- Cards use light `shadow` instead of subtle border glow on dark surface
-- Text contrast classes use `text-gray-900` (assumes white background)
-- Tailwind config has no `darkMode` strategy set
+- `layout.tsx` has more than 2 fixed-position navigation components
+- The same destination (e.g., Home, Favorites) appears in both sidebar and another nav element
+- Mobile viewport shows both a hamburger menu icon and a bottom tab bar simultaneously
+- Content padding values are patched with `md:pl-64` without removing the corresponding top nav link
 
-**Prevention:** Before building any feature screens, establish a single base dark background token (e.g., `#0d0d14` or similar deep navy/black) and apply it globally in `layout.tsx`. Lock all component defaults to dark-surface styles. Verify the rendered result against reference screenshots before starting any feature work.
+**Prevention:**
+1. **Desktop:** Replace GlobalNav link row with a compact top bar (logo + search bar + user avatar only). Move all navigation links (Home, Shop, Creator Studio, MyPage) into the sidebar. The top bar becomes a utility bar, not a navigation bar.
+2. **Mobile:** Keep MobileTabBar as the primary navigation. The left sidebar becomes a drawer triggered by a hamburger icon IN the MobileTabBar (replacing one of the 4 tabs, or as an overlay button). Do NOT show both a sidebar toggle and full MobileTabBar links simultaneously.
+3. **Shared:** Define a single nav hierarchy document BEFORE implementation. Every destination must appear in exactly one navigation element per viewport size.
 
-**Phase address:** Phase 1 (foundation/design system setup). Non-negotiable before any feature mockup is built.
+**Detection:** Before implementing, lay out a table: "Navigation target | Desktop location | Mobile location". If any target appears in 2+ locations for the same viewport, the architecture is wrong.
+
+**Phase address:** Must be resolved in the FIRST phase of implementation (sidebar introduction). This is a layout architecture decision, not a feature addition.
 
 ---
 
-### Pitfall 2: Character Display Area Is Too Small on Mobile
+### Pitfall 2: Removing Chat Header Destroys Critical Action Access
 
-**What goes wrong:** The current `ChatInterface.tsx` gives the character area `h-48` on mobile (`lg:w-1/2 h-48 lg:h-full`). 48 units (192px) renders the centerpiece character as a thumbnail. On mobile, the eroge/VN aesthetic requires the character to dominate the viewport — the "large character area" is the product's primary visual differentiator.
+**What goes wrong:** The current chat page (`/user/chat/[id]/page.tsx` lines 142-312) has a sticky header containing: back button (line 146-149), character name (line 151), profile modal trigger (lines 157-165), favorite button (lines 168-178), shop link (lines 181-189), like button (lines 192-205), comment button (lines 207-221), and mobile overflow menu (lines 224-272). Hashimoto's feedback says "remove the header for immersion." If this is interpreted literally, ALL of these actions vanish with no replacement.
 
-**Why it happens:** Responsive default instinct is to stack and shrink on mobile. Developers treat the character as secondary to the chat text, but for this product type it is the reverse — the character animation IS the experience.
+**Why it happens:** The developer reads "header removal" and removes or hides the `<header>` element. The actions inside it — which are not inherently "header" actions but "page-level" actions — disappear because they were architecturally coupled to the header container.
 
-**Consequences:** The mockup fails to communicate the intended immersive feel to the dev agency. Agency may ship a product where mobile is functionally a plain chat window with a small avatar, losing the eroge aesthetic entirely.
+**Consequences:**
+- No back button: user is trapped in chat (especially on mobile where browser back is unreliable)
+- No favorite toggle: a core engagement feature becomes inaccessible from the chat screen
+- No profile modal trigger: users cannot view character details while chatting
+- No like/comment access: social features become invisible
+- No shop link: monetization pathway from chat is severed
 
 **Warning signs:**
-- Mobile character area height set to fixed pixel values under 60vh
-- Character image uses `object-contain` inside a small fixed container
-- Chat messages start appearing above the fold on mobile without scrolling the character out of view
-- The "narrow chat sidebar" becomes the main column on mobile
+- Chat page has no visible way to navigate backward
+- The favorite heart icon is nowhere on the chat screen
+- Profile/character info requires scrolling past the entire chat to reach the bottom section
+- Like count and comment section are unreachable
 
-**Prevention:** On mobile, character area must occupy at minimum 55-65% of the viewport height (`min-h-[60vh]` or `h-[60dvh]`). Chat input must sit at the bottom of the viewport as a fixed/sticky bar. Chat messages scroll independently in the remaining space. Use `100dvh` (dynamic viewport height) to avoid iOS Safari address bar shrink issues.
+**Prevention:** Hashimoto's actual intent is to make buttons "skeleton-design" (transparent/ghosted) floating over the chat space, similar to how the chat log toggle already works (ChatInterface.tsx lines 114-127). The correct implementation is:
+1. Remove the opaque header bar (the `<header>` container with `bg-white/80` backdrop)
+2. Place each action button as a floating overlay on the chat canvas:
+   - Back arrow: top-left, skeleton/ghost style (like `bg-white/30 backdrop-blur-sm`)
+   - Character name: small overlay top-center or remove entirely (character is visually present)
+   - Favorite + Profile: top-right cluster, same skeleton style as the existing chat log toggle button
+   - Like + Comment: bottom area near the input, or as part of a "character info / comment" toggle (per Hashimoto's "switch between character intro and comments" request)
+3. Each floating button must use the same visual language as the existing chat log toggle: `bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full p-3 shadow-sm`
 
-**Phase address:** Phase covering the chat/interaction page layout. Must be validated on real device or browser DevTools mobile emulator before handoff.
+**Detection:** After implementation, verify that every action previously in the header is accessible without scrolling. Test especially on mobile where the overflow menu pattern must be replaced.
+
+**Phase address:** Chat immersion phase. Must be implemented as a "relocate actions" task, NOT a "remove header" task.
 
 ---
 
-### Pitfall 3: Single-Image Upload UI Does Not Communicate Multi-Image Intent
+### Pitfall 3: `/creator` Route Collision Between Creator Studio and Creator Page
 
-**What goes wrong:** The current `CreatorForm.tsx` renders a single `<input type="file">` inside one dashed border box. The PROJECT.md requirement states "multi-upload UI" that makes it "immediately obvious that multiple images/sketches can be uploaded." A single upload box communicates the opposite.
+**What goes wrong:** The existing route `/creator` (`/src/app/creator/page.tsx`) is the Creator Studio dashboard — an authenticated creator management tool with KPIs, character cards, publish status, etc. Hashimoto's feedback requests a new "Creator Page" (a public-facing page like FANZA's circle page) where users browse a creator's characters and follow them. Both concepts need a URL containing "creator," but `/creator` is already taken.
 
-**Why it happens:** The simplest file input implementation is single-file. Without explicit UI scaffolding for multiple images (thumbnail grid, add-another slot, numbered upload zones), users and agency readers assume single-file upload is the intended flow.
+**Why it happens:** The developer creates `/creator/[creatorId]/page.tsx` as the public creator profile. But the existing `/creator/page.tsx` is the dashboard. Next.js App Router resolves `/creator` to the dashboard and `/creator/123` to the public profile. This is technically functional but semantically confusing: `GlobalNav` links to `/creator` meaning "Creator Studio" (line 13), `MobileTabBar` links to `/creator` meaning "Creator Studio" (line 29), but user-facing cards might link to `/creator/someCreator` meaning "view this creator's public profile."
 
-**Consequences:** The dev agency references the mockup and builds a single-image upload system. The illustrator upload flow — which is the core differentiator for creators — is fundamentally wrong from day one.
+**Consequences:**
+- Users clicking a creator name on a character card land on `/creator/xyz` — is this the Creator Studio or the creator's public page? Depends on the route structure.
+- If the public creator page is at `/creator/[id]`, a creator named "upload" would collide with `/creator/upload` (the existing upload route)
+- `isActive` logic in GlobalNav (line 43: `pathname.startsWith('/creator')`) would highlight "Creator Studio" when viewing a public creator page
+- The MobileTabBar `isActive` check (line 57: `pathname.startsWith('/creator')`) has the same problem
 
 **Warning signs:**
-- `<input type="file">` without `multiple` attribute or explicit multi-slot UI
-- Single preview area rather than a 3-6 slot thumbnail grid
-- No numbered zones (e.g., "Pose 1 / Front", "Pose 2 / Side", "Pose 3 / NSFW variant")
-- No visual affordance for "add more images"
+- Both "Creator Studio" and "Creator Profile" routes start with `/creator`
+- `isActive` nav highlighting shows wrong tab as active
+- A creator with a username like "upload", "edit", "analytics", or "preview" causes route collision with existing sub-routes
 
-**Prevention:** Design the upload zone as a grid of 3-6 image slots with visible empty states and plus-icon add buttons. Each slot should show accepted content type label (e.g., "Standing pose", "Close-up", "Full body"). Include a drag-target drop zone visually distinct from the slot grid. This must appear in the mockup itself, not just in spec comments.
+**Prevention:** Use completely different route prefixes:
+- `/creator/*` — Creator Studio (existing, keep as-is)
+- `/c/[creatorSlug]` or `/creators/[creatorSlug]` — Public creator profile page
 
-**Phase address:** Creator character upload flow phase. Must be reviewed by a stakeholder before marking complete.
+This cleanly separates the two namespaces. Update all navigation `isActive` logic accordingly. The public creator page is a USER-facing route (like `/user/chat/[id]`), so it should NOT be under the `/creator` prefix which is semantically a TOOL prefix.
+
+**Detection:** Search the codebase for `pathname.startsWith('/creator')` — every instance needs review when adding a public creator page.
+
+**Phase address:** Creator page phase. Route architecture must be decided before ANY implementation begins. This decision affects navigation components, link generation, and active state logic across the entire app.
 
 ---
 
-### Pitfall 4: Mock Data Does Not Stress-Test the Layout
+### Pitfall 4: Genre Tabs to Tags Migration Breaks Existing Filter State
 
-**What goes wrong:** The current mock data uses 2 characters with short Japanese/English names. The layout is never tested with: very long character names, long biography text wrapping, 20+ characters in the discovery grid, characters with no image (broken img), or pricing strings. When the real product has 50+ creator-uploaded characters with varied content, the layout breaks in ways the mockup never revealed.
+**What goes wrong:** The current homepage (`page.tsx` lines 33-45) defines `GENRE_TABS` as a hardcoded array of 11 genre objects, each mapping to one or more tags. The genre tab system uses `activeGenre` state (line 62) and `genreFilteredCharacters` memo (lines 192-199) that performs OR-logic tag matching. Hashimoto says "genres should become tags." If the genre tab UI is simply removed and replaced with a flat tag list, the existing OR-logic grouping behavior is lost — genres group related tags (e.g., "romance" = `['romance', 'shy', 'sweet', 'pure', 'devoted']`), but individual tags are AND-filtered (lines 159-163). Switching from OR-grouped genres to AND-individual tags fundamentally changes the filtering behavior.
 
-**Why it happens:** It is faster to write minimal mock data. Developers naturally use "happy path" data that makes their UI look clean.
+**Why it happens:** The developer removes the genre tab section and adds the genre-associated tags to the existing tag chip list. The existing tag filter uses AND logic (must have ALL selected tags). Previously, selecting "Romance" genre showed characters with ANY romance-related tag. After migration, selecting the same tags individually requires ALL of them, dramatically reducing results.
 
-**Consequences:** The dev agency's implementation appears correct during mockup review but breaks under realistic data conditions. Specifically: character card text overflow, creator dashboard KPI charts that look wrong with different scales, and the discovery grid with items of varying description length.
+**Consequences:**
+- Users who previously found characters through genre browsing now get empty or near-empty results when selecting multiple related tags
+- The "tag explosion" problem: 11 genres each with 2-4 tags = 30+ tag chips visible at once, overwhelming the interface
+- No visual grouping of related tags (the genre categories provided useful semantic organization)
+- The `searchQuery` + `selectedTags` + `priceFilter` combination that previously worked with genre pre-filtering now produces unexpected empty states
 
 **Warning signs:**
-- Mock character array contains 2-3 entries
-- All mock names are similar length (under 15 characters)
-- No mock entry tests with missing/broken image URL
-- No mock entry with a very long personality description or profile
-- Dashboard charts show only 2 data points
+- Selecting 2+ tags returns 0 results when those tags previously co-existed in a genre group
+- The tag bar displays 20+ chips with no categorization
+- Users must know exact tag names rather than browsing by genre concept
 
-**Prevention:** Expand mock data to at minimum 8-10 characters with deliberate variation: one with a 60-character name, one with no image, one with a 400-character biography, two with identical names but different creators, and one with all optional fields empty. For KPI charts, mock at least 90 days of data with realistic spikes and zeroes.
+**Prevention:**
+1. Change existing tag filter logic from AND to OR when migrating from genres (or offer a toggle)
+2. Introduce "tag groups" or "popular tag combos" that replicate the genre grouping affordance without the genre tab UI
+3. Or: implement tags as search suggestions in the unified search bar rather than as persistent filter chips. When a user types in the search bar, show matching tags as autocomplete suggestions that add to a filter. This aligns with Hashimoto's "text-centered search" vision.
+4. Add the search-condition bookmarking feature Hashimoto requested ("save search conditions as URL") which preserves complex filter states
 
-**Phase address:** Any phase introducing new data-driven UI components. Add a "stress data pass" review step before handoff sign-off.
+**Detection:** After removing genre tabs, test with the same character data and verify that each former genre's character set is still discoverable through the new tag system in roughly the same number of interactions.
+
+**Phase address:** Search unification phase. Must be planned alongside the search bar redesign, not as a separate "remove genres" task.
 
 ---
 
-### Pitfall 5: Payment Gate Is a Dead End, Not a Flow
+### Pitfall 5: Unified Search Creates Ambiguous Result Types
 
-**What goes wrong:** The project requires a "click-through mock" payment page. The most common mistake is building a visually-styled form with a button that does nothing, or redirects to a generic success page with no character context. The agency cannot determine from this what the post-payment state looks like.
+**What goes wrong:** Hashimoto wants a single search bar that searches characters, creators, and tags simultaneously. The current search (page.tsx lines 53-59, 133-149) uses `searchMode` state with explicit `name/tag/creator` mode buttons. If this is "unified" by removing mode buttons and searching all types at once, the results mix character names, creator names, and tag matches in a single list. A query like "sakura" might match a character named "Sakura", a creator named "Sakura_Art", and a tag "sakura-themed" — all displayed in the same result grid with no type disambiguation.
 
-**Why it happens:** A payment page mockup feels "done" when it has card fields and a pay button. But its job in a mockup is to communicate the transition: what does the user see immediately after paying? What changes? Is there a loading state? A success animation before entering chat?
+**Why it happens:** The developer removes the `searchMode` tabs and changes the filter logic to search across all fields (name + creatorName + tags) simultaneously. The character card grid becomes the only results display, but characters matched by creator name look identical to characters matched by name.
 
-**Consequences:** Agency implements payment UI but must guess the post-payment transition. This is where UX typically breaks in adult platforms — the moment between paying and entering the chat is high-anxiety for users, and a jarring transition damages trust.
+**Consequences:**
+- Users cannot tell WHY a character appeared in results (matched name? matched creator? matched tag?)
+- Creator search results are not "creator profiles" but "characters by that creator" — confusing if the user wanted to browse the creator's page
+- Tag matches surface characters where the tag is incidental, flooding results with low-relevance matches
+- No way to quickly narrow: "I meant the creator, not the character"
 
 **Warning signs:**
-- Payment button has no visible click handler or redirect in mockup
-- No success/processing state shown
-- Post-payment state is identical to pre-payment state (no confirmation, no "entering chat" transition)
-- Pricing is hardcoded with no alternative tier visible
+- Search for a creator name returns character cards with no indication they matched on creator
+- Search results for a common word return 80%+ of all characters (too broad)
+- No result type indicators or section headers in the results
 
-**Prevention:** Build the full payment flow as a 3-screen sequence: (1) Paywall/preview screen, (2) Payment form with processing state (spinner on button after click), (3) Transition/success state before entering chat. All three screens must be navigable in the mockup. The transition from payment confirmation to chat should be explicitly shown.
+**Prevention:** Keep the unified search bar but implement **result type sections** or **search scope refinement**:
+1. **Dropdown approach (YouTube-style):** As the user types, show a dropdown with sections: "Characters", "Creators", "Tags" — each with 2-3 top matches. Selecting a creator navigates to their page. Selecting a tag adds it as a filter. Selecting a character goes to chat.
+2. **Alternatively:** Keep the search mode tabs but make them INSIDE the search bar as a segmented control (the current UI already has these, just restyle them to be part of the search input, not below it).
+3. Either way, the grid results should indicate match type: "Matched: creator name" or highlight the matching field.
 
-**Phase address:** User payment page phase. The flow must be walkable end-to-end before marking this phase done.
+**Detection:** Type a creator name in the unified search. If only character cards appear with no "View Creator" option, the unification is incomplete.
+
+**Phase address:** Search unification phase. The search result display architecture must be designed before the input is unified.
 
 ---
 
-### Pitfall 6: Creator KPI Dashboard Has No Data Shape
+### Pitfall 6: Chat Comment Relocation Loses Existing UX Affordance
 
-**What goes wrong:** The PROJECT.md calls for "per-character graphs (impressions, conversations)" inspired by OnlyFans/Pornhub creator pages. The existing creator page (`/creator/page.tsx`) shows only a character card grid with no analytics at all. If a KPI dashboard is built as a future phase without prior agreement on what metrics exist, their time granularity, and their visual hierarchy, the agency will invent an arbitrary dashboard that does not match the product vision.
+**What goes wrong:** Currently, comments are accessible from the chat header via a button (line 209-221) that toggles an inline comment section (lines 277-311) immediately below the header. Hashimoto wants comments moved to "below the chat" and toggleable with character info. The current character info section (`lines 367-491`) is a large, scroll-required section below the chat canvas. If comments are placed there, they become invisible during active chatting — users must scroll past the entire chat interface to find them. This is the opposite of the current pattern where comments are one tap away.
 
-**Why it happens:** Dashboards are deferred because they seem like "just charts." In reality, the choice of which metrics are primary (revenue vs. conversations vs. impressions), the chart type (line vs. bar), and the time selector interaction all communicate product philosophy.
+**Why it happens:** The developer reads "move comments to below chat" and literally moves the comment component below the `<ChatInterface>` component in the JSX. Since the chat interface occupies most of the viewport height, the comments are pushed far down the page.
 
-**Consequences:** Agency builds a generic chart grid. Stakeholder sees it and says "this isn't what I meant." Full redesign of the dashboard.
-
-**Warning signs:**
-- Dashboard phase scoped only as "add analytics" without specifying metric names, units, and chart types
-- No mockup of the empty state (new creator with zero data)
-- No mockup of how per-character breakdown is accessed (tab? expandable row? separate page?)
-
-**Prevention:** Before implementing the dashboard, write a brief spec (even a comment block in code) naming each metric: metric name, unit, update frequency, chart type recommended, and whether it rolls up across all characters or is per-character. Mockup must include: overview section, per-character drill-down view, empty state, and a 30/90-day toggle.
-
-**Phase address:** Creator KPI dashboard phase. Requires stakeholder sign-off on metric definitions before UI work starts.
-
----
-
-### Pitfall 7: Aspect Ratio Collapse on the Character Video/Image Area
-
-**What goes wrong:** Anime character art is typically portrait-oriented (roughly 3:4 or 2:3 ratio). When the character area uses `fill` + `object-contain` inside a flexbox container with unconstrained height, the image either letterboxes with excessive whitespace or the container collapses to zero height on certain viewport sizes. The current `CharacterAnimation.tsx` uses Next.js `Image` with `fill` inside a `relative w-full h-full` container — this works only when the parent has an explicit height.
-
-**Why it happens:** `fill` mode in Next.js Image requires the parent to have a defined height (either fixed, or set via percentage of a height-constrained ancestor). In flex/grid layouts, `h-full` propagates up the chain and can resolve to zero if the chain reaches an unconstrained root.
-
-**Consequences:** Character image does not render (invisible or collapsed area) on certain screen sizes or in certain layout combinations. The agency cannot trust the mockup as a reliable visual spec if the centerpiece component breaks.
+**Consequences:**
+- Comment interaction drops to near-zero because users must actively scroll away from the chat to find it
+- The "toggle between character info and comments" pattern requires the user to scroll down first, then toggle — two actions instead of the current one-tap header button
+- On mobile, the distance between the chat input and the comment section can be 3-4 screen heights
 
 **Warning signs:**
-- Character container uses `h-full` without a guaranteed height ancestor
-- On viewport resize, character area shrinks to near-zero
-- Framer Motion animations on the character area cause layout reflow
-- `aspect-ratio` CSS property not set on the character container
+- Comment section is not visible without scrolling from the chat position
+- No floating trigger button for comments visible during active chat
+- The character info section and comment section together create a very long page below the chat
 
-**Prevention:** Set an explicit `aspect-ratio` (e.g., `aspect-[3/4]`) on the character container and use `w-full` only. Do not rely on `h-full` propagation through flex chains for this element. Alternatively use a padding-top percentage hack as a fallback. Verify rendering at 375px, 768px, and 1280px widths before marking the component done.
+**Prevention:** Implement comments as a **panel that slides up from below the chat input** or as a **tab within the character info area that is accessible via a floating button**:
+1. Add a floating comment icon button (skeleton/ghost style, same as other relocated header actions from Pitfall 2) visible during chat
+2. Tapping it opens a bottom sheet (mobile) or side panel (desktop) with tabs: "Character Info" | "Comments"
+3. This preserves one-tap access while fulfilling Hashimoto's request to move comments away from the header and make them toggleable with character info
+4. The existing `showCommentSection` state and `postedComments` logic can be preserved, only the rendering location changes
 
-**Phase address:** Chat/interaction page phase. Verify at all breakpoints before handoff.
+**Detection:** From the active chat position, count the number of user actions required to post a comment. If it is more than 2 (one tap to open, one tap to focus input), the relocation has degraded the UX.
 
----
-
-### Pitfall 8: Hardcoded Japanese Text Bypasses the i18n System
-
-**What goes wrong:** The existing `CreatorForm.tsx` contains hardcoded Japanese strings (`"クリックして画像を選択"`, `"ファイルサイズは5MB以下にしてください"`) and `alert()` calls with Japanese text. The `api.ts` file has hardcoded Japanese confirmation text in `conversations`. The `lib/i18n.ts` system exists but is bypassed by hardcodes.
-
-**Why it happens:** Developers reach for the fastest string in the moment. Alert strings and placeholder text are easy to hardcode.
-
-**Consequences:** The dev agency sees a mixture of hardcoded Japanese and i18n-translated strings and cannot determine which approach to follow. They may duplicate this inconsistency across the real product, causing a full i18n audit later.
-
-**Warning signs:**
-- Japanese strings in component files outside `lib/i18n.ts`
-- `alert()` calls with Japanese content
-- Placeholder text in HTML attributes not using the `t()` function
-- Comment text in Japanese mixed with English
-
-**Prevention:** Establish and enforce a single rule: zero Japanese strings outside `lib/i18n.ts`. Even for a mockup, this models the correct pattern for the dev agency. Replace the `alert()` calls with inline error states or toast components. Run a grep for all Japanese characters outside `lib/i18n.ts` as a pre-handoff check.
-
-**Phase address:** Any phase. Catch on first code review pass. Do not defer.
+**Phase address:** Chat immersion phase. Must be co-designed with the header removal (Pitfall 2) since both involve relocating chat-page UI elements.
 
 ---
 
@@ -177,47 +194,83 @@ Mistakes that cause rewrites, dev agency confusion, or the mockup failing its pu
 
 ---
 
-### Pitfall 9: `'use client'` on Every Page Removes SSR Value
+### Pitfall 7: Left Sidebar Content Width Collapse on Desktop
 
-**What goes wrong:** Every page in the existing project has `'use client'` at the top. For a mockup, this is acceptable — but if the agency uses this project as a starting point (rather than reference-only), they inherit a fully client-rendered architecture inappropriate for SEO-sensitive discovery pages.
+**What goes wrong:** The current layout uses `max-w-7xl mx-auto` (1280px max-width, centered) for page content. Adding a 256px left sidebar eats into the content area. If the sidebar is placed INSIDE the `max-w-7xl` container, the character grid drops from 4 columns to 3 on common laptop screens (1366px-1440px). If placed OUTSIDE, the sidebar is disconnected from the content flow and creates asymmetric layouts.
 
-**Prevention:** Add a code comment at the top of pages that are client-only for mockup reasons: `// NOTE: 'use client' here for mockup interactivity. Real implementation should use RSC for this page.` This signals intent to the agency.
+**Why it happens:** The developer adds `flex` to the layout, puts sidebar as a 64px (collapsed) or 256px (expanded) fixed-width flex child, and the remaining content area inherits whatever width is left. On a 1366px laptop (the most common resolution), 1366 - 256 sidebar - padding = ~1078px for content, which at 4-column grid means very narrow cards.
 
-**Phase address:** Any phase. Add comments when building pages.
+**Prevention:**
+- Make the sidebar collapsible (64px icon-only mode by default, 256px expanded on hover or toggle)
+- Use `lg:pl-16` (collapsed sidebar width) as the default content offset, expanding to `lg:pl-64` when sidebar is open
+- Adjust `max-w-7xl` to account for sidebar: either reduce to `max-w-6xl` or remove the max-width constraint and let the grid be fluid
+- Test at 1366px viewport width specifically — this is the resolution where sidebar + content width conflicts first appear
 
----
-
-### Pitfall 10: In-Memory State Resets on Page Navigation
-
-**What goes wrong:** `api.ts` uses a module-level `let characters: Character[]` array. In Next.js App Router, module state does not persist across navigations the way it appears in development (HMR resets the module). A creator uploads a character, navigates away, comes back — the character may or may not appear depending on whether the module was re-evaluated.
-
-**Prevention:** For a mockup, pre-populate the mock array with enough representative data that no creation/persistence is needed to demonstrate the flow. Make the "create character" flow redirect to a static success state rather than relying on in-memory persistence.
-
-**Phase address:** Creator upload flow phase. Address before walkthrough demos.
+**Phase address:** Sidebar implementation phase. Test at 1366px and 1440px breakpoints.
 
 ---
 
-### Pitfall 11: No Age Verification / Content Warning Screen in the Mockup
+### Pitfall 8: Profile Page Information Overload
 
-**What goes wrong:** Adult platforms are legally and practically expected to show an age verification or content warning gate before showing NSFW content. If the mockup has no such screen, the dev agency has no visual spec for it and may not build it or may implement a generic one that does not match the platform aesthetic.
+**What goes wrong:** Hashimoto's feedback lists 8+ information sections for the profile page: basic info, login info, credit card, creator settings, service usage, chat history, comment history, purchase history. The current MyPage (`/mypage/page.tsx`) already has 8 sections in a single scrollable page (profile, subscription, recent chats, favorites, stats, creator link, settings, account). Adding Hashimoto's requested sections would create a 12-16 section monster page.
 
-**Why it happens:** It feels like a "legal formality" — developers defer it or skip it in mockups. In reality, it is the first screen most users see and sets the tone for the entire experience.
+**Why it happens:** Each requested item is implemented as a new `<section>` appended to the existing MyPage component. The developer follows the existing pattern of stacking card sections vertically.
 
-**Consequences:** Missing from the agency handoff. Gets added late with mismatched styling.
+**Consequences:**
+- Page becomes 5000+ lines of JSX in a single component
+- Users cannot find specific settings without extensive scrolling
+- Mobile users may never discover sections below the fold
+- The page load renders all sections even if the user only needs one
 
-**Prevention:** Add an age gate screen to the mockup as a mandatory flow entry point. Keep it simple: platform branding, a single confirmation button ("I am 18+"), and a styled decline path. It must use the established dark theme.
+**Prevention:** Implement the profile as a **tabbed or segmented page**:
+1. Top-level tabs: "Profile" | "Activity" | "Billing" | "Settings"
+2. Each tab renders only its relevant sections
+3. URL hash or query param tracks active tab (e.g., `/mypage?tab=billing`)
+4. Or: use a sidebar navigation within the profile page itself (sub-navigation pattern)
+5. Hashimoto explicitly says "these don't all need to be on one screen" — lean into that
 
-**Phase address:** Foundation/landing phase. Build before any user-facing content screens.
+**Phase address:** Profile enrichment phase. Design the tab/section architecture BEFORE adding new content.
 
 ---
 
-### Pitfall 12: Framer Motion Animations Are Invisible to Agency
+### Pitfall 9: Sidebar State Persistence Across Pages
 
-**What goes wrong:** The project depends on `framer-motion` (v11) for character animation. CSS animations in `tailwind.config.js` (`blink`, `sway`, `talk`) are also defined. Animations cannot be communicated by static screenshots or code inspection alone. If the agency is handed a codebase, they may strip or override animations without understanding their purpose.
+**What goes wrong:** If the sidebar open/close state is managed as local component state (`useState`), it resets to the default on every page navigation. A user who collapses the sidebar on the homepage will find it expanded again when they navigate to `/shop` and back. This creates a janky, untrustworthy feel.
 
-**Prevention:** Document each animation in a comment adjacent to its component: what it does, what triggers it, and what the intended effect is. For the character `sway` and `talk` animations specifically, note that they represent the character being "alive" vs. "speaking" — a distinction the agency must preserve in the real implementation.
+**Prevention:**
+- Store sidebar state in a React Context (similar to the existing `useAuth` and `useI18n` patterns in `Providers.tsx`)
+- Or use `localStorage` for persistence (matching the existing pattern used for `sekai_recent_chats` and `chatCount_*`)
+- The sidebar context should be added to `Providers.tsx` alongside existing providers
 
-**Phase address:** Character display component phase. Document before handoff.
+**Phase address:** Sidebar implementation phase. Add state management before building the sidebar UI.
+
+---
+
+### Pitfall 10: "Recently Updated" Sort Conflicts with Existing "Popular" Default
+
+**What goes wrong:** Hashimoto says characters should be displayed with recently updated ones prioritized. The current `popular` sort (page.tsx lines 167-177) already includes a recency boost for characters updated within 7 days. If a new "recently updated" sort is added as a separate sort option, users may not realize the default `popular` already factors in recency. If the default is changed to pure recency, popular evergreen characters disappear from the top of the page, hurting discoverability.
+
+**Prevention:**
+- Do NOT add a separate "Recently Updated" sort option. Instead, enhance the existing `popular` sort to weight recency more heavily (already partially implemented)
+- Add a visible "Recently Updated" badge/tag on character cards (the `isUpdated` flag already exists in CharacterCard, line 169)
+- The "recently updated characters prioritized" behavior should be the default algorithm, not a user-selected sort mode
+- If a dedicated sort is needed, label it clearly: "New & Updated" rather than just "Updated" to avoid confusion with the already-existing "Newest" sort
+
+**Phase address:** Search/sort refinement phase. Verify the sort algorithm produces sensible results with the mock data before shipping.
+
+---
+
+### Pitfall 11: Floating Skeleton Buttons Accidentally Capture Touch Events Over Chat
+
+**What goes wrong:** When chat header actions (back, favorite, profile, etc.) become floating overlay buttons on the chat canvas, they occupy tap target area over the character image and chat interaction zone. On mobile, a user trying to tap the character or interact with the chat accidentally hits a floating button. The "skeleton/ghost" design makes buttons semi-transparent, so users may not see them before accidentally tapping.
+
+**Prevention:**
+- Place floating buttons in the corners/edges with adequate spacing from the character center area
+- Use a minimum 44x44px touch target (current buttons are `p-2` with 20px icons = 36px total, below the recommendation)
+- Make floating buttons auto-hide after 3 seconds of inactivity and reappear on touch/tap
+- Or: group all actions behind a single floating action button that expands into a radial menu on tap
+
+**Phase address:** Chat immersion phase. Test on actual mobile device touch interactions.
 
 ---
 
@@ -225,33 +278,41 @@ Mistakes that cause rewrites, dev agency confusion, or the mockup failing its pu
 
 ---
 
-### Pitfall 13: `next: "^14.0.0"` in package.json While Next.js 15 Is Current
+### Pitfall 12: FAB Visibility Logic Needs Update
 
-**What goes wrong:** The project pins `next: "^14.0.0"`. Next.js 15 introduced React 19 support, the `use cache` directive, and breaking changes to the `cookies()`/`headers()` async API. If the agency scaffolds a new project on Next.js 15 while using this mockup as reference, certain patterns (especially `'use client'` boundaries and `useRouter`) will behave differently.
+**What goes wrong:** The CreateCharacterFAB (line 12) currently hides on chat pages only. Hashimoto says it should also hide for non-logged-in users. The existing check is pathname-based. Adding an auth check requires importing `useAuth` into the FAB component, which currently has no auth dependency.
 
-**Prevention:** Add a `TECH-NOTES.md` or inline `package.json` comment noting the Next.js version in use and flagging that the agency's real build may target a different version. This is low-priority for a mockup but avoids a surprise conversation.
+**Prevention:** Add `const { isLoggedIn } = useAuth()` to the FAB and include `if (!isLoggedIn) return null`. Simple but must not be forgotten when implementing the "hide FAB when not logged in" requirement. This is a one-line change but affects the user's first impression of the site.
 
-**Phase address:** Foundation. Note once, move on.
-
----
-
-### Pitfall 14: `title` Metadata Exposes the Platform's Nature Publicly
-
-**What goes wrong:** `layout.tsx` sets `title: 'Character Chat - NSFW AI Chat Platform'`. In a mockup delivered to a dev agency, this metadata is fine. If the project is ever deployed to a staging URL for stakeholder review (common practice), this title appears in browser tabs and link previews, potentially violating platform policies of the hosting provider (Vercel, Netlify, etc.).
-
-**Prevention:** Use a neutral staging title that does not explicitly name the content type. Reserve explicit NSFW labeling for internal documentation only.
-
-**Phase address:** Before any public deployment for review.
+**Phase address:** Can be done in any phase. Low effort, high impact for Hashimoto's concern about non-logged-in users accidentally hitting the FAB.
 
 ---
 
-### Pitfall 15: Tailwind Content Config Missing `pages/` Alias
+### Pitfall 13: Search Bar Position Conflicts with GlobalNav on Scroll
 
-**What goes wrong:** `tailwind.config.js` includes `'./src/pages/**/*'` in the content array. This project uses the App Router and has no `pages/` directory. This is harmless but wastes a glob scan on every build and can confuse developers checking configuration.
+**What goes wrong:** The current GlobalNav hides on scroll-down and shows on scroll-up (lines 26-38). If the search bar is moved to "the very top" (YouTube-style), it either: (a) lives inside GlobalNav and hides with it (losing search access on scroll), or (b) lives below GlobalNav and creates a double-header effect (nav + search = 128px of fixed UI at top).
 
-**Prevention:** Remove the `pages/` glob from `content`. Keep only `app/` and `components/`. Minor, but signals a clean handoff.
+**Prevention:**
+- Integrate the search bar INTO the GlobalNav component, replacing the navigation links (which move to the sidebar per Pitfall 1)
+- The GlobalNav becomes: [Logo] [Search Bar -- full width] [User Avatar]
+- On scroll-down, the entire bar hides. On scroll-up, it returns with the search bar.
+- On mobile, the search bar could collapse to an icon that expands on tap
+- This matches the YouTube pattern Hashimoto referenced
 
-**Phase address:** Foundation cleanup. Five-second fix.
+**Phase address:** Sidebar + search phase. Must be co-designed with the navigation restructure (Pitfall 1).
+
+---
+
+### Pitfall 14: Ad Banner Carousel Conflicts with Featured Carousel
+
+**What goes wrong:** The current homepage has a `FeaturedCarousel` (page.tsx line 239) showing top-5 characters by view count. Hashimoto wants an ad banner carousel in roughly the same position. If both exist, the top of the homepage becomes two consecutive carousels with different content types, creating a "carousel fatigue" zone where users scroll past both.
+
+**Prevention:**
+- Replace the FeaturedCarousel with the ad banner carousel. The featured characters should be discoverable through the "popular" sort and ranking page instead.
+- Or: integrate featured characters AS one of the ad banner slides (mix promotional banners with featured character spotlights)
+- The ranking page (which Hashimoto also requested) is where the "top characters" content should live, not the homepage carousel
+
+**Phase address:** Homepage redesign phase. Decide carousel content strategy before implementation.
 
 ---
 
@@ -259,33 +320,60 @@ Mistakes that cause rewrites, dev agency confusion, or the mockup failing its pu
 
 | Phase Topic | Likely Pitfall | Mitigation |
 |---|---|---|
-| Foundation / design system | Light theme defaults (Pitfall 1) | Establish dark base globally before any feature work |
-| Landing + age gate | Missing content warning screen (Pitfall 11) | Build age gate as first user-visible screen |
-| Creator upload flow | Single-image UI misleading agency (Pitfall 3) | Design multi-slot grid UI explicitly |
-| Creator upload flow | In-memory state reset on navigation (Pitfall 10) | Pre-populate mock data, avoid relying on created state |
-| Creator KPI dashboard | No data shape agreed (Pitfall 6) | Define metric names and chart types before building |
-| User discovery / browse | Mock data not stressing layout (Pitfall 4) | Use 8-10 varied mock entries including edge cases |
-| User payment flow | Dead-end payment page (Pitfall 5) | Build 3-screen flow: paywall, form+spinner, success |
-| Chat / interaction page | Character area too small on mobile (Pitfall 2) | Use `60dvh` minimum, validate on 375px device width |
-| Chat / interaction page | Aspect ratio collapse (Pitfall 7) | Use `aspect-ratio` CSS on container, verify all breakpoints |
-| Any feature page | Hardcoded Japanese strings (Pitfall 8) | Grep and eliminate before handoff |
-| Any animated component | Framer Motion intent invisible (Pitfall 12) | Add inline comments describing animation purpose |
-| Pre-handoff | Metadata exposes content type publicly (Pitfall 14) | Neutralize title before deploying any staging URL |
+| Left sidebar introduction | Triple navigation conflict (Pitfall 1) | Restructure nav hierarchy before building sidebar. Desktop: sidebar primary, top bar utility. Mobile: bottom tab primary, sidebar as drawer. |
+| Left sidebar introduction | Content width collapse (Pitfall 7) | Test at 1366px. Make sidebar collapsible. |
+| Left sidebar introduction | State persistence (Pitfall 9) | Add sidebar context to Providers.tsx |
+| Search unification | Genre-to-tag migration breaks filters (Pitfall 4) | Change filter logic from AND to OR, or implement tag suggestions in search dropdown |
+| Search unification | Ambiguous unified results (Pitfall 5) | Show result type sections in search dropdown |
+| Search unification | Search bar position (Pitfall 13) | Integrate into GlobalNav, replacing nav links |
+| Chat immersion | Header removal destroys actions (Pitfall 2) | Relocate every action as floating skeleton button, not removal |
+| Chat immersion | Comment relocation degrades UX (Pitfall 6) | Use floating trigger + bottom sheet panel, not page-bottom placement |
+| Chat immersion | Floating buttons capture touch (Pitfall 11) | 44px targets, corner placement, auto-hide on inactivity |
+| Creator page | Route collision (Pitfall 3) | Use `/c/[slug]` or `/creators/[slug]` for public pages |
+| Profile enrichment | Information overload (Pitfall 8) | Tab-based layout: Profile / Activity / Billing / Settings |
+| Homepage redesign | Sort confusion (Pitfall 10) | Enhance existing popular sort, do not add conflicting sort option |
+| Homepage redesign | Double carousel (Pitfall 14) | Replace FeaturedCarousel with ad banner; move rankings to dedicated page |
+| Any phase | FAB visibility (Pitfall 12) | Add `!isLoggedIn` check to CreateCharacterFAB |
+
+---
+
+## Dependency Chain
+
+The pitfalls above are not independent. Several must be resolved together or in a specific order:
+
+```
+Pitfall 1 (Nav restructure) ──must precede──> Pitfall 13 (Search bar in nav)
+                            ──must precede──> Pitfall 7 (Content width)
+                            ──must precede──> Pitfall 9 (Sidebar state)
+
+Pitfall 2 (Header removal) ──must co-design──> Pitfall 6 (Comment relocation)
+                           ──must co-design──> Pitfall 11 (Touch targets)
+
+Pitfall 3 (Route collision) ──must precede──> Creator page implementation
+                           ──must precede──> Any navigation link updates
+
+Pitfall 4 (Genre to tags)  ──must co-design──> Pitfall 5 (Unified search results)
+```
+
+Implication: The sidebar/navigation restructure (Pitfalls 1, 7, 9, 13) should be Phase 1. Chat immersion (Pitfalls 2, 6, 11) should be a single phase. Route architecture (Pitfall 3) must be resolved before creator page work begins.
 
 ---
 
 ## Sources
 
-- Audit of existing codebase: `/src/app/`, `/src/components/`, `/src/lib/api.ts`, `/tailwind.config.js`
-- PROJECT.md requirements and constraints
-- [Design Handoff Pitfalls: Common Mistakes and How to Avoid Them](https://webdesignerdepot.com/design-handoff-pitfalls-common-mistakes-and-how-to-avoid-them/)
-- [Building with Mock Data: Smart Front-End Strategy or Future Headache?](https://medium.com/lotuss-it/building-with-mock-data-smart-front-end-strategy-or-future-headache-548cafe95c7b)
-- [Using Real Data in Mockups](https://medium.com/@uxsisters/using-real-data-in-mockups-61a4a2291126)
-- [Fluid Width Video — CSS-Tricks](https://css-tricks.com/fluid-width-video/) — aspect ratio collapse patterns
-- [Inclusive Dark Mode: Designing Accessible Dark Themes](https://www.smashingmagazine.com/2025/04/inclusive-dark-mode-designing-accessible-dark-themes/)
-- [Dark Mode Design: Trends, Myths, and Common Mistakes](https://webwave.me/blog/dark-mode-design-trends)
-- [File Uploader UX Best Practices — Uploadcare](https://uploadcare.com/blog/file-uploader-ux-best-practices/)
-- [Why Paywall Screens Fail: Common Mistakes and How to Fix Them](https://blog.funnelfox.com/why-paywall-screens-fail-and-how-to-fix/)
-- [Next.js App Router migration: the good, bad, and ugly](https://www.flightcontrol.dev/blog/nextjs-app-router-migration-the-good-bad-and-ugly)
-- [Next.js App Router to App Router Migration](https://nextjs.org/docs/app/guides/migrating/app-router-migration)
-- [Dashboard Design UX Patterns Best Practices](https://www.pencilandpaper.io/articles/ux-pattern-analysis-data-dashboards)
+- Direct audit of existing codebase:
+  - `/src/app/layout.tsx` — current layout structure with GlobalNav + MobileTabBar + FAB
+  - `/src/components/GlobalNav.tsx` — navigation links, isActive logic, scroll-hide behavior
+  - `/src/components/MobileTabBar.tsx` — bottom tab navigation with isActive checks
+  - `/src/app/page.tsx` — homepage with GENRE_TABS, search modes, filter logic, FeaturedCarousel
+  - `/src/app/user/chat/[id]/page.tsx` — chat page header with all social action buttons
+  - `/src/components/ChatInterface.tsx` — existing floating button pattern (chat log toggle)
+  - `/src/app/creator/page.tsx` — Creator Studio dashboard at /creator route
+  - `/src/app/mypage/page.tsx` — existing 8-section profile page
+  - `/src/components/CreateCharacterFAB.tsx` — FAB visibility logic
+  - `/src/components/CharacterCard.tsx` — character card with social stats
+- `.planning/feedback/feadback3-v3-hashimoto.md` — Hashimoto v3 feedback (source of all requirements)
+- `.planning/PROJECT.md` — project context and current milestone scope
+- YouTube, FANZA, candy.ai — referenced by Hashimoto as design references for sidebar pattern
+- [Apple HIG: Navigation](https://developer.apple.com/design/human-interface-guidelines/navigation) — tab bar and sidebar coexistence patterns
+- [Material Design: Navigation drawer](https://m3.material.io/components/navigation-drawer/overview) — drawer + bottom nav coexistence guidelines

@@ -1,181 +1,227 @@
 # Technology Stack
 
-**Project:** Sekai Chat — Frontend Mockup
-**Researched:** 2026-03-10
-**Mode:** Brownfield (existing Next.js 14 + Tailwind CSS 3 project)
+**Project:** Sekai Chat — Hashimoto v3 Feature Stack Additions
+**Researched:** 2026-03-16
+**Mode:** Incremental additions to existing Next.js 14 + Tailwind CSS 3 + framer-motion 11 project
 
 ---
 
-## Existing Stack (Do Not Replace)
+## Current Stack (Verified Installed)
 
-| Technology | Current Version | Status |
-|------------|----------------|--------|
-| Next.js | ^14.0.0 | Keep — do NOT upgrade to 15 mid-mockup |
-| React | ^18.2.0 | Keep |
+| Technology | Installed Version | Status |
+|------------|-------------------|--------|
+| Next.js | 14.2.35 | Keep, do NOT upgrade |
+| React | 18.3.1 | Keep |
 | TypeScript | ^5.0.0 | Keep |
-| Tailwind CSS | ^3.4.0 | Keep — do NOT upgrade to v4 mid-project |
-| framer-motion | ^11.0.0 | Keep, use as primary animation layer |
+| Tailwind CSS | 3.4.19 | Keep, do NOT upgrade to v4 |
+| framer-motion | 11.18.2 | Keep, sufficient for all new animations |
 | Autoprefixer | ^10.4.0 | Keep |
 
-**Decision:** Stay on Next.js 14 + Tailwind v3 for the duration of this mockup. Tailwind v4 introduces CSS-first config (no tailwind.config.js), breaking changes to gradient class names, and arbitrary value syntax — the migration cost outweighs any mockup benefit. The existing config already establishes the design system. Upgrade is a post-launch decision for the real app.
+**No icon library installed.** All current icons are inline SVGs (221 occurrences across 24 files).
+**No URL state management.** All filter/search state is local `useState` — not reflected in URL.
+**No component library.** All components are custom Tailwind-styled.
 
 ---
 
-## Recommended Stack (Add These)
+## New Libraries Needed for Hashimoto v3 Features
 
-### UI Component Library
+### 1. nuqs — URL Search State Management
 
 | Technology | Version | Purpose | Confidence |
 |------------|---------|---------|-----------|
-| shadcn/ui | latest (CLI v4) | Component primitives — dialogs, tabs, badges, tooltips, dropdowns | HIGH |
-| Radix UI (via shadcn) | Automatic | Accessibility, keyboard navigation, ARIA | HIGH |
-| lucide-react | ^0.577.0 | Icon system — tree-shakable, aligns with shadcn defaults | HIGH |
+| nuqs | ^2.8.9 | Type-safe URL query state for unified search bar filters | HIGH |
 
-**Why shadcn/ui:** It generates component source into your repo (you own the code). It is built on Radix UI primitives (full accessibility for free) and uses Tailwind for all styling — zero new CSS paradigm. With an existing Tailwind setup this is drop-in. Shadcn's chart component wraps Recharts with automatic dark mode via CSS variables. The CLI is now at v4 and supports every component including charts.
+**Why nuqs for the unified search bar:** Hashimoto v3 requires a YouTube-style search bar with unified search across characters, creators, and tags. These search parameters MUST be URL-preservable so users can share search results and use browser back/forward. The current implementation uses local `useState` for `searchQuery`, `searchMode`, `sortBy`, `priceFilter`, and `selectedTags` — none of this survives page navigation or is shareable.
 
-**Why NOT:** MUI (opinionated design system, fights Tailwind), Chakra UI (separate theming system, unnecessary overhead for a mockup), Ant Design (enterprise aesthetic conflicts with dark adult platform aesthetic).
+nuqs provides `useQueryState` which works like `useState` but persists to the URL. It handles encoding/decoding, supports arrays (for `selectedTags`), and has built-in parsers for strings, numbers, and enums (for `searchMode`, `sortBy`, `priceFilter`).
+
+**Why nuqs over native `useSearchParams`:** Next.js's built-in `useSearchParams` is read-only — you must manually construct `URLSearchParams`, call `router.replace()`, and handle serialization yourself. nuqs wraps this into a single `useState`-like API. For 5+ filter parameters, the boilerplate savings are significant. nuqs also handles throttling (prevents excessive URL updates during typing) and provides `parseAsArrayOf` for the `selectedTags` array.
+
+**Compatibility:** nuqs >= 2.0 requires Next.js >= 14.2.0. This project runs 14.2.35 — fully compatible.
+
+**Integration with existing Providers:** Add `NuqsAdapter` in the `Providers.tsx` wrapper:
+
+```tsx
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
+
+export default function Providers({ children }) {
+  return (
+    <I18nProvider>
+      <AuthProvider>
+        <NuqsAdapter>
+          {children}
+        </NuqsAdapter>
+      </AuthProvider>
+    </I18nProvider>
+  );
+}
+```
+
+**Usage pattern for unified search:**
+
+```tsx
+import { useQueryState, parseAsString, parseAsArrayOf, parseAsStringLiteral } from 'nuqs';
+
+const [query, setQuery] = useQueryState('q', parseAsString.withDefault(''));
+const [mode, setMode] = useQueryState('mode', parseAsStringLiteral(['name', 'tag', 'creator']).withDefault('name'));
+const [tags, setTags] = useQueryState('tags', parseAsArrayOf(parseAsString, ',').withDefault([]));
+const [sort, setSort] = useQueryState('sort', parseAsStringLiteral(['popular', 'likes', 'newest']).withDefault('popular'));
+const [price, setPrice] = useQueryState('price', parseAsStringLiteral(['all', 'free', 'paid']).withDefault('all'));
+```
 
 **Installation:**
 ```bash
-npx shadcn@latest init
-npx shadcn@latest add button card badge dialog tabs tooltip
-npx shadcn@latest add chart
+npm install nuqs
 ```
 
 ---
 
-### Animation Library
+### 2. lucide-react — Icon System
 
 | Technology | Version | Purpose | Confidence |
 |------------|---------|---------|-----------|
-| framer-motion | ^11.0.0 | Already installed — character animations, page transitions, micro-interactions | HIGH |
-| motion (new package name) | 12.x | Optional upgrade path — framer-motion is now `motion`, backward compatible | MEDIUM |
+| lucide-react | ^0.577.0 | Consistent icon set for sidebar navigation, search bar, and new UI elements | HIGH |
 
-**Why framer-motion (keep existing):** Already in package.json at ^11.0.0. The library was rebranded to `motion` and the new canonical package is `npm install motion`, but `framer-motion` still ships and is at v12.35.2. For this mockup, staying on ^11.0.0 is correct — the existing character animation CSS keyframes and the CharacterAnimation component already work. Add framer-motion `motion` components only for page transitions and entrance animations on new screens.
+**Why lucide-react for the left sidebar:** The new left sidebar requires icons for Favorites, History, Ranking, Shop, and Creator Studio navigation items. The current codebase has 221 inline SVG occurrences across 24 files — each hand-written, inconsistent in size/style, and impossible to theme globally. A sidebar navigation component with 6+ icons must use a consistent icon library.
 
-**Key use cases:**
-- `AnimatePresence` + `motion.div` for chat message entrance animations
-- `layout` prop for smooth chat list reordering
-- `whileHover` / `whileTap` for character cards on the discovery page
-- `animate` for loading skeleton pulses on the creator dashboard
+**Why lucide-react specifically:** Tree-shakable (only imported icons ship), 1500+ icons, each icon is a proper React component accepting `size`, `color`, and `strokeWidth` props. It is the default icon set for shadcn/ui (if the project adopts shadcn later, zero migration). 5.2M weekly npm downloads — the most popular React icon library.
 
-**What NOT to use:** CSS-only animations for interactive, stateful transitions. The existing CSS keyframes (`sway`, `blink`, `talk`) are correct for continuous idle animations — keep those. Use framer-motion for event-driven transitions only.
+**Why NOT heroicons:** Heroicons has fewer icons (300 vs 1500+) and only offers outline/solid variants (no filled variants needed for active sidebar states). Lucide covers more UI patterns relevant to this project (sidebar-specific icons like `PanelLeftClose`, `Star`, `Clock`, `Trophy`, `Search`, `User`, `ChevronDown`).
 
----
+**Why NOT continuing inline SVGs:** Unmaintainable at scale. The sidebar alone needs 8-10 icons that must respond to active/inactive states. Inline SVGs cannot receive dynamic `className` for state changes without wrapping each in a component — at that point you're re-inventing an icon library.
 
-### Dashboard Charts
-
-| Technology | Version | Purpose | Confidence |
-|------------|---------|---------|-----------|
-| shadcn/ui Chart (Recharts) | Recharts ^3.8.0 | KPI dashboard — impressions, conversation counts, earnings | HIGH |
-
-**Why shadcn Chart + Recharts:** shadcn/ui ships a Chart component that wraps Recharts with the project's CSS variable theming baked in. This means dark mode, brand colors, and tooltip styles match the rest of the UI without extra configuration. Recharts at 3.8.0 (latest) is the most downloaded React chart library (~9.5M weekly downloads vs Chart.js's 5.6M). It is SVG-based, composable with JSX, and tree-shakes well.
-
-**Specific chart types needed:**
-- `AreaChart` — impressions over time (creator KPI dashboard)
-- `BarChart` — conversation counts per character
-- `LineChart` — earnings trend
-
-**Why NOT Tremor:** Tremor is built on Recharts but abstracts away the Recharts API, preventing access to lower-level customization. It has 139K weekly downloads vs Recharts' 9.5M — much smaller community. Adding Tremor when shadcn already provides chart primitives on Recharts is redundant.
-
-**Why NOT Chart.js:** Canvas-based (harder to style with CSS variables), React wrapper (react-chartjs-2) is a separate package, not integrated with the shadcn theming system.
+**Migration strategy:** Do NOT refactor existing inline SVGs. Use lucide-react for all NEW components (Sidebar, SearchBar, ProfilePage, CreatorPage). Existing components keep their inline SVGs — the visual difference is negligible and refactoring 24 files has no mockup value.
 
 **Installation:**
 ```bash
-npx shadcn@latest add chart
-npm install recharts
+npm install lucide-react
 ```
 
 ---
 
-### File Upload UI
+## No New Libraries Needed (Use Existing Stack)
 
-| Technology | Version | Purpose | Confidence |
-|------------|---------|---------|-----------|
-| react-dropzone | ^15.0.0 | Multi-image upload zone for character sketch uploads | HIGH |
+### Left Sidebar Navigation — Tailwind CSS + framer-motion
 
-**Why react-dropzone:** The PROJECT.md requirement is "make it immediately obvious that multiple images/sketches can be uploaded." react-dropzone provides the drag-and-drop primitive (11.2KB gzipped) with a hook API, making it trivial to build a custom multi-file upload grid that shows image thumbnails. The UI code stays in your component — react-dropzone handles only the drag event logic.
+**No new library needed.** The sidebar is a fixed-position panel with CSS transitions for collapse/expand. The existing stack handles this:
 
-**Implementation pattern:** Wrap a custom `MultiUploadZone` component around `useDropzone`. Show dropped images as a thumbnail grid with remove buttons. Add a "+" zone overlay that stays visible to encourage adding more images. This pattern matches the multi-upload UI pattern used by OnlyFans and comparable creator platforms.
+- **Layout:** Tailwind CSS `fixed left-0 top-16 h-[calc(100vh-4rem)]` with `w-60` (expanded) / `w-16` (collapsed)
+- **Collapse animation:** framer-motion `animate={{ width }}` with `AnimatePresence` for smooth transitions
+- **Mobile:** framer-motion slide-in overlay with `motion.div` and backdrop
+- **State:** Simple `useState<boolean>` for collapsed state, persisted to `localStorage`
 
-**Why NOT Uppy:** Uppy solves a different problem — chunked resumable uploads to real backends. For a frontend mockup with no backend, Uppy's plugin system (Transloadit, S3, Companion) is entirely unnecessary overhead.
+**Implementation pattern:**
 
-**Installation:**
-```bash
-npm install react-dropzone
+```tsx
+<motion.aside
+  animate={{ width: collapsed ? 64 : 240 }}
+  transition={{ duration: 0.2, ease: 'easeInOut' }}
+  className="fixed left-0 top-16 h-[calc(100vh-4rem)] bg-white border-r z-30"
+>
+  {/* Nav items with conditional label visibility */}
+</motion.aside>
+```
+
+**Layout impact on `layout.tsx`:** The root layout must shift the main content area to accommodate the sidebar. Add `ml-60` (expanded) or `ml-16` (collapsed) to the content wrapper on desktop, with `ml-0` on mobile where sidebar is an overlay.
+
+---
+
+### Chat UI Immersion (Headerless + Skeleton Buttons) — Tailwind CSS
+
+**No new library needed.** "Skeleton design buttons" means ghost/outline buttons with low visual weight — standard Tailwind classes:
+
+```tsx
+// Skeleton/ghost button: transparent bg, subtle border, low opacity
+<button className="border border-white/20 text-white/60 hover:text-white/90 hover:border-white/40 rounded-full p-2 backdrop-blur-sm transition-all">
+  <ArrowLeft size={20} />
+</button>
+```
+
+**Header removal:** The chat page (`/user/chat/[id]`) should use a separate layout that does NOT render `GlobalNav`. In Next.js 14 App Router, create `src/app/user/chat/layout.tsx` that omits the header. Navigation buttons (back, settings) become floating skeleton buttons within the chat viewport.
+
+---
+
+### Collapsible Character Intro Panel — framer-motion
+
+**No new library needed.** The "character intro initially collapsed" requirement is a standard `AnimatePresence` + `motion.div` pattern:
+
+```tsx
+<AnimatePresence>
+  {expanded && (
+    <motion.div
+      initial={{ height: 0, opacity: 0 }}
+      animate={{ height: 'auto', opacity: 1 }}
+      exit={{ height: 0, opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      className="overflow-hidden"
+    >
+      {/* Character intro content */}
+    </motion.div>
+  )}
+</AnimatePresence>
 ```
 
 ---
 
-### Video / Animation Display
+### Auto-Sliding Ad Banner Carousel — Existing Pattern + setInterval
 
-| Technology | Version | Purpose | Confidence |
-|------------|---------|---------|-----------|
-| HTML5 `<video>` (native) | N/A | Primary character video display — no external library needed for mockup | HIGH |
-| react-player | ^3.4.0 | Fallback if external video URLs are used | MEDIUM |
+**No new library needed.** The project already has a `FeaturedCarousel` component with infinite scroll, CSS scroll-snap, and arrow navigation. The ad banner carousel is a simpler version of this — auto-advance with `setInterval`:
 
-**Why native video:** The PROJECT.md specifies a large video/animation area as the centerpiece. For a frontend mockup showing character video files from `public/`, the native Next.js Image component (already used in CharacterAnimation) and a `<video autoPlay loop muted playsInline>` tag are sufficient. Zero bundle cost. Full control over styling.
+```tsx
+useEffect(() => {
+  if (banners.length <= 1) return;
+  const timer = setInterval(() => {
+    scrollByOne(1);
+  }, 5000); // 5-second auto-advance
+  return () => clearInterval(timer);
+}, [banners.length, scrollByOne]);
+```
 
-**Why NOT react-player as primary:** react-player at 3.4.0 (now maintained by Mux) adds ~70KB when the mockup only needs to play local `.mp4` or `.webm` files sitting in `public/characters/`. Add react-player only if the spec requires embedding YouTube/Vimeo content.
-
-**Character display recommendation:** Replace the current `CharacterAnimation` (static image with CSS animation) with a `<video>` element for characters that have video files, falling back to the current image approach. This directly demonstrates the "moving" character experience the dev agency needs to see.
+The existing `FeaturedCarousel` already implements the infinite loop trick (tripled array + scroll reset). Extract the auto-slide logic into the existing component or create a simpler `AdBannerCarousel` variant.
 
 ---
 
-### Theme System (Dark Mode)
+### Creator Public Pages — Next.js Dynamic Routes
 
-| Technology | Version | Purpose | Confidence |
-|------------|---------|---------|-----------|
-| next-themes | ^0.4.x | Dark mode toggle without flash on hydration | HIGH |
-| Tailwind `dark:` variant | Built-in | Class-based dark mode styling | HIGH |
-
-**Why next-themes:** The platform design references (OnlyFans, Pornhub) are dark-theme-first. next-themes integrates with the Next.js App Router (which this project uses), injects a pre-hydration script to prevent flash, and requires only wrapping `layout.tsx` with `ThemeProvider`. shadcn/ui is built to work with next-themes out of the box.
-
-**Configuration:** Set `darkMode: 'class'` in `tailwind.config.js`. This is already partially established by the existing CSS variable system — extend it to add dark variants.
-
-**Installation:**
-```bash
-npm install next-themes
-```
+**No new library needed.** Create `src/app/creator/[creatorId]/page.tsx` using the existing App Router pattern. The page template follows the existing FANZA/Pornhub circle page design reference — character grid with creator profile header. All styling is achievable with existing Tailwind classes.
 
 ---
 
-### Form Management
+### Profile Page — Existing Stack
 
-| Technology | Version | Purpose | Confidence |
-|------------|---------|---------|-----------|
-| react-hook-form | ^7.x | Character profile setup form, pricing settings, personality fields | HIGH |
-| zod | ^3.x | Schema validation for character creation form fields | HIGH |
-| @hookform/resolvers | ^3.x | Connects zod schema to react-hook-form | HIGH |
+**No new library needed.** The comprehensive profile page (basic info, purchase history, favorites) is a tabbed layout using either:
+- Custom tab buttons with `useState` (matches current codebase pattern), OR
+- framer-motion `layoutId` for animated tab underline
 
-**Why react-hook-form + zod:** The creator character profile setup and upload flow contain multiple fields (name, personality, backstory, pricing tiers, voice setting). react-hook-form's uncontrolled input model means no re-render on every keystroke — important for a mockup that must feel fast. Zod schemas define field shapes once and serve as ground truth for TypeScript types. This combination is the 2025 standard for Next.js forms.
-
-**Why NOT plain useState per field:** The existing CreatorForm.tsx uses this pattern and it will not scale to the full profile setup form with 8-10 fields. Converting to react-hook-form also makes forms inspectable for the dev agency.
-
-**Installation:**
-```bash
-npm install react-hook-form zod @hookform/resolvers
-```
+No external tab library is justified for a mockup.
 
 ---
 
-### State Management
+## Tailwind Config Changes
 
-| Technology | Version | Purpose | Confidence |
-|------------|---------|---------|-----------|
-| Zustand | ^5.x | Cross-page state for mock user session, selected character, payment status | MEDIUM |
-| React Context (built-in) | N/A | Locale/i18n state — already used via useI18n hook, keep it | HIGH |
+### Add sidebar-related utilities
 
-**Why Zustand:** The mockup needs UI state that persists across page navigations (e.g., user has "paid" for a character, active character selection, creator profile identity). The existing `api.ts` uses in-memory module scope for character state — Zustand formalizes this pattern with a hook API. At ~1KB it adds negligible bundle cost.
-
-**Why NOT Jotai:** Both are valid. Zustand's centralized store model maps more naturally to the "mock session state" concept (a single object representing what the mock user has done). Jotai's atomic model optimizes for fine-grained reactivity — unnecessary for a mockup.
-
-**Why NOT Redux:** Extreme overkill for a frontend mockup. Setup cost alone exceeds the benefit.
-
-**Installation:**
-```bash
-npm install zustand
+```js
+// tailwind.config.js — theme.extend
+{
+  width: {
+    'sidebar': '240px',
+    'sidebar-collapsed': '64px',
+  },
+  spacing: {
+    'sidebar': '240px',
+    'sidebar-collapsed': '64px',
+  },
+  transitionProperty: {
+    'width': 'width',
+    'spacing': 'margin, padding',
+  },
+}
 ```
+
+### Add skeleton button opacity utilities
+
+The existing Tailwind config already supports arbitrary opacity values (`text-white/60`, `border-white/20`). No config changes needed for skeleton/ghost button designs.
 
 ---
 
@@ -183,108 +229,134 @@ npm install zustand
 
 | Category | Recommended | Alternative | Why Not |
 |----------|-------------|-------------|---------|
-| Component library | shadcn/ui | MUI | MUI is component-styled (conflicst with Tailwind utility classes); shadcn outputs Tailwind code you own |
-| Component library | shadcn/ui | Chakra UI | Chakra has its own theming system; redundant with Tailwind already in place |
-| Charts | Recharts via shadcn | Tremor | Tremor abstracts Recharts without adding value; 70x less popular; shadcn Chart gives same result |
-| Charts | Recharts via shadcn | Chart.js | Canvas-based; no Tailwind CSS variable integration; requires separate React wrapper |
-| Animation | framer-motion | GSAP | GSAP has a more complex API; framer-motion is already installed; React-first |
-| Animation | framer-motion | react-spring | Smaller community; framer-motion has better layout animation support |
-| File upload | react-dropzone | Uppy | Uppy solves backend upload chunking; for UI-only mockup this is out of scope |
-| Video | native `<video>` | react-player | react-player adds 70KB for a use case (local file playback) that native video handles natively |
-| State | Zustand | Jotai | Centralized mock session state fits Zustand's model; Jotai's atomic granularity is unnecessary |
-| State | Zustand | Redux | Setup cost unjustifiable for a frontend mockup |
-| Dark mode | next-themes | Custom CSS | next-themes eliminates hydration flash for free; manual approach requires duplicating that logic |
-| Framework | Next.js 14 (keep) | Upgrade to 15 | Breaking changes in caching defaults; React 19 dependency; migration cost has no mockup value |
-| CSS | Tailwind v3 (keep) | Upgrade to v4 | v4 requires CSS-first config migration, gradient class renames, PostCSS plugin swap; zero mockup benefit |
+| URL state | nuqs | Native useSearchParams + router.replace | Too much boilerplate for 5+ filter params; no throttling, no type safety, no array serialization |
+| URL state | nuqs | query-string + useState | Manual sync between URL and state; nuqs does this automatically |
+| Icons | lucide-react | heroicons | Fewer icons (300 vs 1500+); no sidebar-specific icons like PanelLeftClose; no filled variants |
+| Icons | lucide-react | Continue inline SVGs | 221 existing SVGs already unmaintainable; sidebar needs 8-10 consistently-styled icons |
+| Icons | lucide-react | react-icons | Bundle includes ALL icon sets by default; lucide-react tree-shakes to only imported icons |
+| Sidebar | Tailwind + framer-motion | radix-ui Collapsible | Extra dependency for something CSS handles; framer-motion already installed for animations |
+| Carousel | Existing scroll-snap + setInterval | Embla Carousel / Swiper | Overkill for auto-advancing banner; existing FeaturedCarousel pattern proven in codebase |
+| Tabs (profile) | Custom + framer-motion | radix-ui Tabs | No accessibility requirement for mockup; custom tabs match existing codebase style |
+| Collapsible | framer-motion AnimatePresence | react-collapse / radix Collapsible | framer-motion already installed; AnimatePresence is the idiomatic pattern |
 
 ---
 
 ## Installation Summary
 
-Add these packages to the existing project:
+Add ONLY these two new packages:
 
 ```bash
-# UI Components + Icons
-npx shadcn@latest init
-npx shadcn@latest add button card badge dialog tabs tooltip sheet separator avatar
-npx shadcn@latest add chart
+# URL state management for unified search
+npm install nuqs
 
-# Chart engine (shadcn chart peer dependency)
-npm install recharts
-
-# File upload UI
-npm install react-dropzone
-
-# Dark mode
-npm install next-themes
-
-# Forms
-npm install react-hook-form zod @hookform/resolvers
-
-# State management
-npm install zustand
-
-# Icons (already implicit via shadcn, but install explicitly for custom use)
+# Icon system for sidebar navigation and new UI
 npm install lucide-react
 ```
 
+**Total new dependencies: 2 packages.**
+
+Everything else (sidebar animation, collapsible panels, carousel auto-slide, skeleton buttons, chat headerless layout, profile tabs, creator pages) is achievable with the existing stack: Tailwind CSS 3.4 + framer-motion 11.18 + Next.js 14.2 App Router.
+
 **Do NOT install:**
-- `npm install motion` (framer-motion v12 rename) — existing ^11 is sufficient
-- Tremor, MUI, Chakra, Ant Design — conflicts with existing stack
-- Uppy — backend upload tooling, out of scope
-- react-player — native video is sufficient for mockup
+- `embla-carousel-react` or `swiper` — existing scroll-snap carousel pattern is sufficient
+- `@radix-ui/react-collapsible` — framer-motion AnimatePresence handles this
+- `@radix-ui/react-tabs` — custom tabs with useState match codebase conventions
+- `shadcn/ui` — considered in original STACK.md but not yet installed; not needed specifically for Hashimoto v3 features. Can be added later if the project continues beyond this milestone
+- Any routing library — Next.js App Router dynamic routes handle creator pages natively
+
+---
+
+## Integration Points with Existing Code
+
+### 1. layout.tsx — Major restructure needed
+
+The root layout must accommodate the sidebar. Current structure:
+
+```tsx
+// CURRENT
+<body className="min-h-screen bg-white pt-16 pb-16 md:pb-0">
+  <GlobalNav />
+  {children}
+  <MobileTabBar />
+  <CreateCharacterFAB />
+</body>
+```
+
+New structure:
+
+```tsx
+// NEW — with sidebar
+<body className="min-h-screen bg-white">
+  <GlobalNav />  {/* Top bar with search, reduced to logo + search + user */}
+  <div className="flex pt-16">
+    <LeftSidebar />  {/* New: fixed sidebar, hidden on mobile */}
+    <main className="flex-1 ml-0 md:ml-60 transition-[margin] duration-200">
+      {children}
+    </main>
+  </div>
+  <MobileTabBar />  {/* Keep for mobile; sidebar items move here on mobile */}
+  <CreateCharacterFAB />  {/* Conditional: hide when not logged in */}
+</body>
+```
+
+### 2. GlobalNav.tsx — Simplify to search-centric header
+
+Current GlobalNav has 4 navigation links (Home, Shop, Creator Studio, MyPage). With the left sidebar taking over navigation, GlobalNav becomes: Logo | Search Bar | User Avatar. The nav links move into the sidebar.
+
+### 3. page.tsx (Home) — Refactor to use nuqs
+
+Replace all local `useState` for search/filter with `useQueryState` from nuqs. The `GENRE_TABS` array gets removed (genre tabs are being deprecated in favor of tags). The `recentChats` section moves into the sidebar.
+
+### 4. Chat page — New layout without header
+
+Create `src/app/user/chat/layout.tsx` that renders children WITHOUT `GlobalNav` or `MobileTabBar`. This provides the "headerless immersive chat" experience.
 
 ---
 
 ## Configuration Notes
 
-### tailwind.config.js — Add dark mode class support
+### NuqsAdapter Setup
 
-```js
-module.exports = {
-  darkMode: 'class',   // ADD THIS LINE
-  content: [...],
-  theme: { extend: { ... } },
-  plugins: [],
-}
-```
-
-### layout.tsx — Wrap with ThemeProvider
+Add to `src/components/Providers.tsx` — the adapter must wrap all components that use `useQueryState`:
 
 ```tsx
-import { ThemeProvider } from 'next-themes';
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
-export default function RootLayout({ children }) {
+export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" suppressHydrationWarning>
-      <body>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          {children}
-        </ThemeProvider>
-      </body>
-    </html>
+    <I18nProvider>
+      <AuthProvider>
+        <SubscriptionProvider>
+          <PurchaseProvider>
+            <NuqsAdapter>{children}</NuqsAdapter>
+          </PurchaseProvider>
+        </SubscriptionProvider>
+      </AuthProvider>
+    </I18nProvider>
   );
 }
 ```
 
-**Note:** `suppressHydrationWarning` on `<html>` is required by next-themes to prevent React hydration warnings from the theme class injection.
+### Throttle Config for Search Input
 
-### Default theme
+nuqs default `throttleMs` is 50ms. For the search bar with server-like filtering feel, increase to 300ms:
 
-Set `defaultTheme="dark"` — the design references (OnlyFans, Pornhub) are dark-first. The existing CSS variable system should be extended to define dark-mode overrides using `dark:` Tailwind classes on components.
+```tsx
+const [query, setQuery] = useQueryState('q', parseAsString.withDefault('').withOptions({
+  throttleMs: 300,
+  shallow: true, // Don't trigger server re-render for client-only filtering
+}));
+```
 
 ---
 
 ## Sources
 
-- shadcn/ui changelog: https://ui.shadcn.com/docs/changelog
-- shadcn/ui charts docs: https://www.shadcn.io/charts
-- Recharts GitHub: https://github.com/recharts/recharts
-- Motion (framer-motion) docs: https://motion.dev/docs/react
-- react-dropzone npm: https://react-dropzone.js.org/
-- react-player GitHub: https://github.com/cookpete/react-player
-- next-themes GitHub: https://github.com/pacocoursey/next-themes
-- Tailwind CSS v4 upgrade guide: https://tailwindcss.com/docs/upgrade-guide
-- Next.js 15 upgrade guide: https://nextjs.org/docs/app/guides/upgrading/version-15
-- Recharts npm trends vs Chart.js vs Tremor: https://npmtrends.com/@tremor/react-vs-chart.js-vs-d3-vs-echarts-vs-plotly.js-vs-recharts
-- React UI libs comparison 2025: https://makersden.io/blog/react-ui-libs-2025-comparing-shadcn-radix-mantine-mui-chakra
+- nuqs official docs (adapters): https://nuqs.dev/docs/adapters
+- nuqs npm page (v2.8.9): https://www.npmjs.com/package/nuqs
+- nuqs GitHub: https://github.com/47ng/nuqs
+- lucide-react docs: https://lucide.dev/guide/packages/lucide-react
+- lucide-react npm (v0.577.0): https://www.npmjs.com/package/lucide-react
+- Next.js useSearchParams docs: https://nextjs.org/docs/app/api-reference/functions/use-search-params
+- framer-motion AnimatePresence: https://motion.dev/docs/react-animate-presence
+- Sidebar animation performance analysis: https://www.joshuawootonn.com/sidebar-animation-performance
