@@ -46,7 +46,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 13: Layout Foundation** - AppShell + LeftSidebar + GlobalNav utility bar + auth-gated FAB (completed 2026-03-16)
 - [x] **Phase 14: Search Consolidation** - Unified search bar in GlobalNav + nuqs URL state + genre-to-tag migration (completed 2026-03-16)
-- [ ] **Phase 15: Homepage Simplification** - Ad banner carousel + card cleanup + default sort + recent chats removal
+- [x] **Phase 15: Homepage Simplification** - Ad banner carousel + card cleanup + default sort + recent chats removal (completed 2026-03-16)
 - [ ] **Phase 16: Chat Immersion** - Header removal + skeleton floating buttons + collapsible intro + comment toggle
 - [ ] **Phase 17: New Pages** - Profile page + creator public page + ranking page + creator follow
 - [ ] **Phase 18: Polish & Integration** - Responsive QA, edge cases, sidebar-content width verification
@@ -90,7 +90,7 @@ Plans:
   1. The FeaturedCarousel is replaced by an ad banner carousel with auto-slide and dot indicators
   2. Character cards no longer display a tagline/free-text description -- thumbnails are the visual focus
   3. The default character display order is "recently updated" rather than popularity or manual curation
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 Plans:
 - [ ] 15-01-PLAN.md -- AdBannerCarousel + tagline removal + default sort change to recently updated
 
@@ -149,7 +149,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 12. UX Review v2 (Saitou) | v1.1 | 2/2 | Complete | 2026-03-13 |
 | 13. Layout Foundation | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Search Consolidation | v1.2 | Complete    | 2026-03-16 | 2026-03-16 |
-| 15. Homepage Simplification | v1.2 | 0/1 | Not started | - |
+| 15. Homepage Simplification | 1/1 | Complete   | 2026-03-16 | - |
 | 16. Chat Immersion | v1.2 | 0/0 | Not started | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
 | 18. Polish & Integration | v1.2 | 0/0 | Not started | - |

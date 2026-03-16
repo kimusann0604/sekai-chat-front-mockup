@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: Hashimoto Feedback v3
 status: completed
-stopped_at: Completed 14-02-PLAN.md (TagChipBar + genre tab removal + URL state wiring)
-last_updated: "2026-03-16T09:11:17.720Z"
-last_activity: 2026-03-16 -- Completed 14-02 (TagChipBar + homepage URL state consolidation)
+stopped_at: Completed 15-01-PLAN.md
+last_updated: "2026-03-16T09:57:20.430Z"
+last_activity: 2026-03-16 -- Completed 15-01 (AdBannerCarousel + recent sort default + tagline removal)
 progress:
   total_phases: 6
-  completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
-  percent: 80
+  completed_phases: 3
+  total_plans: 5
+  completed_plans: 5
+  percent: 83
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 14 - Search Consolidation COMPLETE (v1.2 Hashimoto Feedback v3)
+**Current focus:** Phase 15 - Homepage Simplification (v1.2 Hashimoto Feedback v3)
 
 ## Current Position
 
-Phase: 14 of 18 (Search Consolidation) -- COMPLETE
-Plan: 2 of 2 in current phase (14-01 done, 14-02 done)
-Status: Phase 14 complete, ready for Phase 15
-Last activity: 2026-03-16 -- Completed 14-02 (TagChipBar + homepage URL state consolidation)
+Phase: 15 of 18 (Homepage Simplification) -- Plan 15-01 COMPLETE
+Plan: 1 of 1 in current phase (15-01 done)
+Status: Phase 15 plan 01 complete
+Last activity: 2026-03-16 -- Completed 15-01 (AdBannerCarousel + recent sort default + tagline removal)
 
-Progress: [################----] 80% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2)
+Progress: [################----] 83% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 32 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02)
-- Average duration: ~14 min
-- Total execution time: ~7 hours 13 min
+- Total plans completed: 33 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01)
+- Average duration: ~13 min
+- Total execution time: ~7 hours 17 min
 
 **By Milestone:**
 
@@ -45,7 +45,7 @@ Progress: [################----] 80% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2
 |-----------|--------|-------|--------|
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
-| v1.2 Hashimoto v3 | 13-18 | 4/TBD | In progress |
+| v1.2 Hashimoto v3 | 13-18 | 5/TBD | In progress |
 
 ## Accumulated Context
 
@@ -71,6 +71,10 @@ Recent decisions affecting current work:
 - [14-02]: TagChipBar always visible (no toggle) -- replaces genre tabs and collapsible tag filter
 - [14-02]: Unified search replaces searchMode tabs -- single query matches name, creator, and tags
 - [14-02]: hasActiveFilters includes sort !== 'popular' for complete filter awareness
+- [15-01]: Default sort changed from 'popular' to 'recent' (updatedAt descending) per Hashimoto
+- [15-01]: AdBannerCarousel uses i18n keys for all banner content (not hardcoded text)
+- [15-01]: FeaturedCarousel.tsx left in codebase for reference; not deleted
+- [15-01]: Tagline removed from user-mode card only; Character interface and mock data preserved
 
 ### Pending Todos
 
@@ -83,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16
-Stopped at: Completed 14-02-PLAN.md (TagChipBar + genre tab removal + URL state wiring)
-Resume file: Phase 14 complete. Next: Phase 15
+Last session: 2026-03-16T09:57:20.427Z
+Stopped at: Completed 15-01-PLAN.md
+Resume file: None

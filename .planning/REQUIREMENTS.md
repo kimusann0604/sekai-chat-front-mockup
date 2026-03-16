@@ -24,9 +24,9 @@
 ### Top Page
 
 - [x] **TOP-01**: 「最近のチャット」セクションがトップページから削除され、サイドメニューに格納
-- [ ] **TOP-02**: FeaturedCarouselが広告バナーカルーセルに置き換わり、自動スライド+ドットインジケーター付き
-- [ ] **TOP-03**: キャラカードからタグライン（自由テキスト）が削除され、サムネイル中心の表示
-- [ ] **TOP-04**: デフォルトのキャラ表示順が「最近更新順」に変更
+- [x] **TOP-02**: FeaturedCarouselが広告バナーカルーセルに置き換わり、自動スライド+ドットインジケーター付き
+- [x] **TOP-03**: キャラカードからタグライン（自由テキスト）が削除され、サムネイル中心の表示
+- [x] **TOP-04**: デフォルトのキャラ表示順が「最近更新順」に変更
 
 ### Chat Immersion
 
@@ -91,9 +91,9 @@
 | SRCH-03 | Phase 14 | Complete |
 | SRCH-04 | Phase 14 | Complete |
 | TOP-01 | Phase 13 | Complete |
-| TOP-02 | Phase 15 | Pending |
-| TOP-03 | Phase 15 | Pending |
-| TOP-04 | Phase 15 | Pending |
+| TOP-02 | Phase 15 | Complete |
+| TOP-03 | Phase 15 | Complete |
+| TOP-04 | Phase 15 | Complete |
 | CHAT-01 | Phase 16 | Pending |
 | CHAT-02 | Phase 16 | Pending |
 | CHAT-03 | Phase 16 | Pending |
