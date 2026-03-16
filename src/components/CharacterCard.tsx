@@ -174,17 +174,17 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
               </div>
             )}
 
-            {/* Played / Updated status badges */}
+            {/* Played / Updated status icons */}
             {(character.isPlayed || character.isUpdated) && (
               <div className="flex gap-1.5 mt-2">
                 {character.isPlayed && (
-                  <span className="bg-teal-100 text-teal-700 text-xs font-medium px-2 py-0.5 rounded-full">
-                    {t('browse.played')}
+                  <span className="text-teal-500" title={t('browse.played')}>
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                   </span>
                 )}
                 {character.isUpdated && (
-                  <span className="bg-pink-100 text-pink-700 text-xs font-medium px-2 py-0.5 rounded-full">
-                    {t('browse.updated')}
+                  <span className="text-pink-500" title={t('browse.updated')}>
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.87 5.87 0 016 12c0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
                   </span>
                 )}
               </div>
