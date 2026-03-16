@@ -1,8 +1,17 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, createContext, useContext, type ReactNode } from 'react';
 
 export type Locale = 'ja' | 'en';
+
+interface I18nContextValue {
+  locale: Locale;
+  setLocale: (locale: Locale) => void;
+  toggleLocale: () => void;
+  t: (key: string) => string;
+}
+
+const I18nContext = createContext<I18nContextValue | null>(null);
 
 const translations = {
   ja: {
@@ -1173,7 +1182,7 @@ const translations = {
 
 type TranslationValue = string | Record<string, unknown>;
 
-export function useI18n() {
+function useI18nInternal() {
   const [locale, setLocale] = useState<Locale>('ja');
 
   const toggleLocale = useCallback(() => {
@@ -1196,4 +1205,15 @@ export function useI18n() {
   }, [locale]);
 
   return { locale, setLocale, toggleLocale, t };
+}
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const value = useI18nInternal();
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n(): I18nContextValue {
+  const ctx = useContext(I18nContext);
+  if (!ctx) throw new Error('useI18n must be used within I18nProvider');
+  return ctx;
 }
