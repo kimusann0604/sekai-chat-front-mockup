@@ -1,3 +1,19 @@
+---
+gsd_state_version: 1.0
+milestone: v1.2
+milestone_name: Hashimoto Feedback v3
+status: executing
+stopped_at: Completed 13-02-PLAN.md (Homepage cleanup + auth-gated FAB)
+last_updated: "2026-03-16T08:31:32Z"
+last_activity: 2026-03-16 -- Completed 13-02 (Homepage cleanup + auth-gated FAB)
+progress:
+  total_phases: 6
+  completed_phases: 1
+  total_plans: 2
+  completed_plans: 2
+  percent: 100
+---
+
 # Project State
 
 ## Project Reference
@@ -5,23 +21,23 @@
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 13 - Layout Foundation (v1.2 Hashimoto Feedback v3)
+**Current focus:** Phase 13 - Layout Foundation COMPLETE (v1.2 Hashimoto Feedback v3)
 
 ## Current Position
 
-Phase: 13 of 18 (Layout Foundation)
-Plan: 1 of 2 in current phase
-Status: Executing
-Last activity: 2026-03-16 -- Completed 13-01 (AppShell + LeftSidebar + GlobalNav refactor)
+Phase: 13 of 18 (Layout Foundation) -- COMPLETE
+Plan: 2 of 2 in current phase (done)
+Status: Phase 13 complete, ready for Phase 14
+Last activity: 2026-03-16 -- Completed 13-02 (Homepage cleanup + auth-gated FAB)
 
-Progress: [#############-------] 65% (v1.0+v1.1 complete, v1.2 phase 13 plan 1/2 done)
+Progress: [#############-------] 67% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 29 (Phases 1-12 + 13-01)
-- Average duration: ~15 min
-- Total execution time: ~7 hours 6 min
+- Total plans completed: 30 (Phases 1-12 + 13-01 + 13-02)
+- Average duration: ~14 min
+- Total execution time: ~7 hours 8 min
 
 **By Milestone:**
 
@@ -29,7 +45,7 @@ Progress: [#############-------] 65% (v1.0+v1.1 complete, v1.2 phase 13 plan 1/2
 |-----------|--------|-------|--------|
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
-| v1.2 Hashimoto v3 | 13-18 | 1/TBD | In progress |
+| v1.2 Hashimoto v3 | 13-18 | 2/TBD | In progress |
 
 ## Accumulated Context
 
@@ -46,6 +62,8 @@ Recent decisions affecting current work:
 - [v1.2]: Add nuqs (URL search state) and lucide-react (icons) -- no other new packages
 - [13-01]: GlobalNav search bar is readOnly placeholder -- Phase 14/15 activates it
 - [13-01]: LeftSidebar z-index layering: desktop z-30, mobile backdrop z-40 + panel z-50
+- [13-02]: Recent Chats removed from homepage body -- sidebar is sole location now
+- [13-02]: CreateCharacterFAB auth-gated via useAuth().isLoggedIn early return
 
 ### Pending Todos
 
@@ -59,5 +77,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-16
-Stopped at: Completed 13-01-PLAN.md (AppShell layout foundation)
-Resume file: .planning/phases/13-layout-foundation/13-02-PLAN.md
+Stopped at: Completed 13-02-PLAN.md (Homepage cleanup + auth-gated FAB) -- Phase 13 COMPLETE
+Resume file: Next phase (14) planning needed

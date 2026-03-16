@@ -44,7 +44,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 ### v1.2 Hashimoto Feedback v3 (In Progress)
 
-- [ ] **Phase 13: Layout Foundation** - AppShell + LeftSidebar + GlobalNav utility bar + auth-gated FAB
+- [x] **Phase 13: Layout Foundation** - AppShell + LeftSidebar + GlobalNav utility bar + auth-gated FAB (completed 2026-03-16)
 - [ ] **Phase 14: Search Consolidation** - Unified search bar in GlobalNav + nuqs URL state + genre-to-tag migration
 - [ ] **Phase 15: Homepage Simplification** - Ad banner carousel + card cleanup + default sort + recent chats removal
 - [ ] **Phase 16: Chat Immersion** - Header removal + skeleton floating buttons + collapsible intro + comment toggle
@@ -63,7 +63,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The top GlobalNav shows only logo, search bar placeholder, and user avatar -- all former nav links have moved to the sidebar
   4. "Recent Chats" section no longer appears on the homepage body; it is accessible from the sidebar
   5. The character creation FAB is hidden when the user is not logged in
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
 - [ ] 13-01-PLAN.md -- AppShell + LeftSidebar + GlobalNav utility bar refactor
 - [ ] 13-02-PLAN.md -- Homepage Recent Chats removal + FAB auth gate
@@ -142,7 +142,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 10. Komine Feedback v2 | v1.1 | 2/2 | Complete | 2026-03-13 |
 | 11. Hashimoto Feedback v2 | v1.1 | 3/3 | Complete | 2026-03-13 |
 | 12. UX Review v2 (Saitou) | v1.1 | 2/2 | Complete | 2026-03-13 |
-| 13. Layout Foundation | 1/2 | In Progress|  | - |
+| 13. Layout Foundation | 2/2 | Complete   | 2026-03-16 | - |
 | 14. Search Consolidation | v1.2 | 0/0 | Not started | - |
 | 15. Homepage Simplification | v1.2 | 0/0 | Not started | - |
 | 16. Chat Immersion | v1.2 | 0/0 | Not started | - |

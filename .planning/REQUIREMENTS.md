@@ -12,7 +12,7 @@
 - [x] **NAV-03**: サイドメニューに「ホーム」「お気に入り」「履歴」「ランキング」「ショップ」「クリエイタースタジオ」の導線がある
 - [x] **NAV-04**: GlobalNavがユーティリティバー化され、ロゴ+検索バー+ユーザーアバターのみ表示
 - [x] **NAV-05**: MobileTabBarはそのまま維持し、サイドメニューはドロワーオーバーレイとして共存
-- [ ] **NAV-06**: 未ログインユーザーにはキャラ作成FABが表示されない
+- [x] **NAV-06**: 未ログインユーザーにはキャラ作成FABが表示されない
 
 ### Search
 
@@ -23,7 +23,7 @@
 
 ### Top Page
 
-- [ ] **TOP-01**: 「最近のチャット」セクションがトップページから削除され、サイドメニューに格納
+- [x] **TOP-01**: 「最近のチャット」セクションがトップページから削除され、サイドメニューに格納
 - [ ] **TOP-02**: FeaturedCarouselが広告バナーカルーセルに置き換わり、自動スライド+ドットインジケーター付き
 - [ ] **TOP-03**: キャラカードからタグライン（自由テキスト）が削除され、サムネイル中心の表示
 - [ ] **TOP-04**: デフォルトのキャラ表示順が「最近更新順」に変更
@@ -85,12 +85,12 @@
 | NAV-03 | Phase 13 | Complete |
 | NAV-04 | Phase 13 | Complete |
 | NAV-05 | Phase 13 | Complete |
-| NAV-06 | Phase 13 | Pending |
+| NAV-06 | Phase 13 | Complete |
 | SRCH-01 | Phase 14 | Pending |
 | SRCH-02 | Phase 14 | Pending |
 | SRCH-03 | Phase 14 | Pending |
 | SRCH-04 | Phase 14 | Pending |
-| TOP-01 | Phase 13 | Pending |
+| TOP-01 | Phase 13 | Complete |
 | TOP-02 | Phase 15 | Pending |
 | TOP-03 | Phase 15 | Pending |
 | TOP-04 | Phase 15 | Pending |
