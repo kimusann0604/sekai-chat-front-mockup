@@ -19,7 +19,7 @@
 - [x] **SRCH-01**: 検索バーがページ上部（GlobalNav内）に目立つ位置に配置されている
 - [x] **SRCH-02**: 1つの検索バーからキャラクター・クリエイター・タグを統合検索できる
 - [x] **SRCH-03**: 検索条件がURLクエリパラメータに反映され、ブックマーク・共有可能
-- [ ] **SRCH-04**: ジャンルタブが廃止され、タグチップが主要フィルタメカニズムとして機能する
+- [x] **SRCH-04**: ジャンルタブが廃止され、タグチップが主要フィルタメカニズムとして機能する
 
 ### Top Page
 
@@ -89,7 +89,7 @@
 | SRCH-01 | Phase 14 | Complete |
 | SRCH-02 | Phase 14 | Complete |
 | SRCH-03 | Phase 14 | Complete |
-| SRCH-04 | Phase 14 | Pending |
+| SRCH-04 | Phase 14 | Complete |
 | TOP-01 | Phase 13 | Complete |
 | TOP-02 | Phase 15 | Pending |
 | TOP-03 | Phase 15 | Pending |

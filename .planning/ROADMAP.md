@@ -45,7 +45,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 ### v1.2 Hashimoto Feedback v3 (In Progress)
 
 - [x] **Phase 13: Layout Foundation** - AppShell + LeftSidebar + GlobalNav utility bar + auth-gated FAB (completed 2026-03-16)
-- [ ] **Phase 14: Search Consolidation** - Unified search bar in GlobalNav + nuqs URL state + genre-to-tag migration (1/2 plans complete)
+- [x] **Phase 14: Search Consolidation** - Unified search bar in GlobalNav + nuqs URL state + genre-to-tag migration (completed 2026-03-16)
 - [ ] **Phase 15: Homepage Simplification** - Ad banner carousel + card cleanup + default sort + recent chats removal
 - [ ] **Phase 16: Chat Immersion** - Header removal + skeleton floating buttons + collapsible intro + comment toggle
 - [ ] **Phase 17: New Pages** - Profile page + creator public page + ranking page + creator follow
@@ -80,7 +80,7 @@ Plans:
 **Plans:** 2 plans
 Plans:
 - [x] 14-01-PLAN.md -- nuqs setup + GlobalNav search activation + SearchDropdown
-- [ ] 14-02-PLAN.md -- TagChipBar + genre tab removal + homepage URL state wiring
+- [x] 14-02-PLAN.md -- TagChipBar + genre tab removal + homepage URL state wiring
 
 ### Phase 15: Homepage Simplification
 **Goal**: The homepage content area is streamlined with an ad banner carousel, simplified character cards, and recently-updated characters as the default sort order
@@ -146,7 +146,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 11. Hashimoto Feedback v2 | v1.1 | 3/3 | Complete | 2026-03-13 |
 | 12. UX Review v2 (Saitou) | v1.1 | 2/2 | Complete | 2026-03-13 |
 | 13. Layout Foundation | v1.2 | 2/2 | Complete | 2026-03-16 |
-| 14. Search Consolidation | v1.2 | 1/2 | In progress | - |
+| 14. Search Consolidation | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 15. Homepage Simplification | v1.2 | 0/0 | Not started | - |
 | 16. Chat Immersion | v1.2 | 0/0 | Not started | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
