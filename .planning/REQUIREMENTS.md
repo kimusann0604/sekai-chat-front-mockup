@@ -1,4 +1,4 @@
-# Requirements: Sekai Chat v1.2 — Hashimoto Feedback v3
+# Requirements: Sekai Chat v1.2 -- Hashimoto Feedback v3
 
 **Defined:** 2026-03-16
 **Core Value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
@@ -80,42 +80,43 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NAV-01 | — | Pending |
-| NAV-02 | — | Pending |
-| NAV-03 | — | Pending |
-| NAV-04 | — | Pending |
-| NAV-05 | — | Pending |
-| NAV-06 | — | Pending |
-| SRCH-01 | — | Pending |
-| SRCH-02 | — | Pending |
-| SRCH-03 | — | Pending |
-| SRCH-04 | — | Pending |
-| TOP-01 | — | Pending |
-| TOP-02 | — | Pending |
-| TOP-03 | — | Pending |
-| TOP-04 | — | Pending |
-| CHAT-01 | — | Pending |
-| CHAT-02 | — | Pending |
-| CHAT-03 | — | Pending |
-| CHAT-04 | — | Pending |
-| PROF-01 | — | Pending |
-| PROF-02 | — | Pending |
-| PROF-03 | — | Pending |
-| PROF-04 | — | Pending |
-| PROF-05 | — | Pending |
-| PROF-06 | — | Pending |
-| PROF-07 | — | Pending |
-| PROF-08 | — | Pending |
-| PROF-09 | — | Pending |
-| CRTR-01 | — | Pending |
-| CRTR-02 | — | Pending |
-| CRTR-03 | — | Pending |
-| CRTR-04 | — | Pending |
-| CRTR-05 | — | Pending |
-| RANK-01 | — | Pending |
-| RANK-02 | — | Pending |
+| NAV-01 | Phase 13 | Pending |
+| NAV-02 | Phase 13 | Pending |
+| NAV-03 | Phase 13 | Pending |
+| NAV-04 | Phase 13 | Pending |
+| NAV-05 | Phase 13 | Pending |
+| NAV-06 | Phase 13 | Pending |
+| SRCH-01 | Phase 14 | Pending |
+| SRCH-02 | Phase 14 | Pending |
+| SRCH-03 | Phase 14 | Pending |
+| SRCH-04 | Phase 14 | Pending |
+| TOP-01 | Phase 13 | Pending |
+| TOP-02 | Phase 15 | Pending |
+| TOP-03 | Phase 15 | Pending |
+| TOP-04 | Phase 15 | Pending |
+| CHAT-01 | Phase 16 | Pending |
+| CHAT-02 | Phase 16 | Pending |
+| CHAT-03 | Phase 16 | Pending |
+| CHAT-04 | Phase 16 | Pending |
+| PROF-01 | Phase 17 | Pending |
+| PROF-02 | Phase 17 | Pending |
+| PROF-03 | Phase 17 | Pending |
+| PROF-04 | Phase 17 | Pending |
+| PROF-05 | Phase 17 | Pending |
+| PROF-06 | Phase 17 | Pending |
+| PROF-07 | Phase 17 | Pending |
+| PROF-08 | Phase 17 | Pending |
+| PROF-09 | Phase 17 | Pending |
+| CRTR-01 | Phase 17 | Pending |
+| CRTR-02 | Phase 17 | Pending |
+| CRTR-03 | Phase 17 | Pending |
+| CRTR-04 | Phase 17 | Pending |
+| CRTR-05 | Phase 17 | Pending |
+| RANK-01 | Phase 17 | Pending |
+| RANK-02 | Phase 17 | Pending |
 
-**Coverage:** 34 total | Mapped: 0 | Unmapped: 34
+**Coverage:** 34 total | Mapped: 34 | Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-16*
+*Traceability updated: 2026-03-16*
