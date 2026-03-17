@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.3
 milestone_name: ランキング・履歴・検索強化・プロフィール拡張
-status: complete
+status: completed
 stopped_at: Completed 23-02-PLAN.md
-last_updated: "2026-03-17T14:43:35Z"
+last_updated: "2026-03-17T14:50:10.635Z"
 last_activity: 2026-03-17 -- Phase 23 Plan 02 complete (PointsSection with service/loyalty points, history)
 progress:
   total_phases: 13
-  completed_phases: 13
+  completed_phases: 11
   total_plans: 20
   completed_plans: 20
   percent: 100
