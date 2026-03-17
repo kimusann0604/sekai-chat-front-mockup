@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.3
 milestone_name: ランキング・履歴・検索強化・プロフィール拡張
 status: executing
-stopped_at: Completed 22-02-PLAN.md
-last_updated: "2026-03-17T14:15:46.694Z"
-last_activity: 2026-03-17 -- Phase 22 Plan 02 complete (CreatorSettingsTab, ServiceUsageTab, all 5 profile tabs)
+stopped_at: Completed 23-01-PLAN.md
+last_updated: "2026-03-17T14:38:04Z"
+last_activity: 2026-03-17 -- Phase 23 Plan 01 complete (ChatHistoryTab, CommentsTab, PurchaseHistoryTab, 8-tab profile)
 progress:
   total_phases: 13
   completed_phases: 10
-  total_plans: 18
-  completed_plans: 18
+  total_plans: 20
+  completed_plans: 19
   percent: 100
 ---
 
@@ -21,21 +21,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-17)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 22 complete (all 5 profile tabs), ready for Phase 23 (profile activity/points)
+**Current focus:** Phase 23 in progress (activity tabs added, 1/2 plans complete)
 
 ## Current Position
 
-Phase: 22 of 23 (Profile Foundation) -- COMPLETE
-Plan: 02 complete (2/2 plans in phase)
-Status: In progress (phase 22 done, 23 remaining)
-Last activity: 2026-03-17 -- Phase 22 Plan 02 complete (CreatorSettingsTab, ServiceUsageTab, all 5 profile tabs)
+Phase: 23 of 23 (Profile Activity & Points)
+Plan: 01 complete (1/2 plans in phase)
+Status: In progress (phase 23 plan 01 done, plan 02 remaining)
+Last activity: 2026-03-17 -- Phase 23 Plan 01 complete (ChatHistoryTab, CommentsTab, PurchaseHistoryTab, 8-tab profile)
 
-Progress: [██████████] 100% (v1.3)
+Progress: [██████████] 98% (v1.3)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 46 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 7)
+- Total plans completed: 47 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 8)
 - Average duration: ~11 min
 - Total execution time: ~7.7 hours
 
@@ -46,7 +46,7 @@ Progress: [██████████] 100% (v1.3)
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
 | v1.2 Hashimoto v3 | 13-16.2 | 8 | Complete |
-| v1.3 Ranking etc. | 19-23 | 7/TBD | In progress |
+| v1.3 Ranking etc. | 19-23 | 8/TBD | In progress |
 
 ## Accumulated Context
 
@@ -55,6 +55,9 @@ Progress: [██████████] 100% (v1.3)
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
+- [Phase 23]: Filter pills use dark/light toggle pattern (bg-gray-800/bg-gray-100) matching TagChipBar convention
+- [Phase 23]: Status dots (green=completed, yellow=pending) for compact transaction status display
+- [Phase 23]: Activity tabs are not creatorOnly -- all users see chatHistory, comments, purchases
 - [Phase 22]: ServiceUsageTab uses Record<SubscriptionPlan, string> maps for plan-aware display
 - [Phase 22]: Creator mode toggle added as subtle dev tool for reviewer testing
 - [Phase 22]: Used myProfile.creator.* and myProfile.usage.* i18n namespace following Plan 01 convention
@@ -90,6 +93,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T14:09:57Z
-Stopped at: Completed 22-02-PLAN.md
-Resume file: .planning/phases/22-profile-foundation/22-02-SUMMARY.md
+Last session: 2026-03-17T14:38:04Z
+Stopped at: Completed 23-01-PLAN.md
+Resume file: .planning/phases/23-profile-activity-points/23-01-SUMMARY.md
