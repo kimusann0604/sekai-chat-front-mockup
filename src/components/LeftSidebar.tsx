@@ -39,14 +39,14 @@ interface FollowedCreator {
 
 const mainNavItems = [
   { key: 'home', href: '/', icon: Home, labelKey: 'nav.home' },
-  { key: 'history', href: '#', icon: Clock, labelKey: 'sidebar.history' },
+  { key: 'history', href: '/history', icon: Clock, labelKey: 'sidebar.history' },
   { key: 'ranking', href: '/ranking', icon: Trophy, labelKey: 'sidebar.ranking' },
   { key: 'shop', href: '/shop', icon: ShoppingBag, labelKey: 'nav.shop' },
   { key: 'creator', href: '/creator', icon: Palette, labelKey: 'nav.creatorStudio' },
 ];
 
 const mypageSubItems = [
-  { key: 'mypage-history', href: '#', icon: Clock, labelKey: 'sidebar.history' },
+  { key: 'mypage-history', href: '/history', icon: Clock, labelKey: 'sidebar.history' },
   { key: 'mypage-favorites', href: '/mypage#favorites', icon: Heart, labelKey: 'sidebar.favoritesList' },
   { key: 'mypage-liked', href: '#', icon: ThumbsUp, labelKey: 'sidebar.likedCharacters' },
 ];
@@ -116,6 +116,7 @@ export default function LeftSidebar({
 
   const isActive = (key: string) => {
     if (key === 'home') return pathname === '/' || pathname.startsWith('/user/');
+    if (key === 'history' || key === 'mypage-history') return pathname.startsWith('/history');
     if (key === 'ranking') return pathname.startsWith('/ranking');
     if (key === 'shop') return pathname.startsWith('/shop');
     if (key === 'creator') return pathname.startsWith('/creator');
