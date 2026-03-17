@@ -11,6 +11,7 @@ import { useSubscription } from '@/lib/subscription';
 import { usePurchaseHistory } from '@/lib/purchase';
 import AuthForm from '@/components/AuthForm';
 import ChatInterface from '@/components/ChatInterface';
+import SkeletonButton from '@/components/SkeletonButton';
 import { ArrowLeft, User, Heart, ThumbsUp, MessageCircle, Info, ShoppingBag, X } from 'lucide-react';
 
 type BottomPanelMode = 'none' | 'intro' | 'comments';
@@ -147,13 +148,12 @@ export default function ChatPage() {
       {/* Floating skeleton-style action buttons -- immersive overlay */}
 
       {/* Back button -- top-left */}
-      <Link
+      <SkeletonButton
         href="/"
-        className="fixed z-30 bg-black/20 backdrop-blur-md border border-white/30 text-white hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5"
+        icon={<ArrowLeft className="w-5 h-5" />}
+        className="fixed z-30"
         style={{ top: 'calc(env(safe-area-inset-top, 0px) + 1rem)', left: '1rem' }}
-      >
-        <ArrowLeft className="w-5 h-5" />
-      </Link>
+      />
 
       {/* Action buttons column -- top-right */}
       <div
@@ -161,66 +161,54 @@ export default function ChatPage() {
         style={{ top: 'calc(env(safe-area-inset-top, 0px) + 1rem)', right: '1rem' }}
       >
         {/* Profile */}
-        <button
+        <SkeletonButton
+          icon={<User className="w-5 h-5" />}
           onClick={() => setShowProfileModal(true)}
-          className="bg-black/20 backdrop-blur-md border border-white/30 text-white hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5"
           title={t('user.chat.profile')}
-        >
-          <User className="w-5 h-5" />
-        </button>
+        />
 
         {/* Favorite */}
-        <button
+        <SkeletonButton
+          icon={<Heart className="w-5 h-5" fill={isFavorited ? 'currentColor' : 'none'} />}
           onClick={() => { if (!isLoggedIn) { setShowAuthModal(true); return; } setIsFavorited(!isFavorited); }}
-          className={`bg-black/20 backdrop-blur-md border border-white/30 hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5 ${
-            isFavorited ? 'text-pink-400' : 'text-white'
-          }`}
+          active={isFavorited}
+          activeColor="text-pink-400"
           title={isFavorited ? t('user.chat.favorited') : t('user.chat.favorite')}
-        >
-          <Heart className="w-5 h-5" fill={isFavorited ? 'currentColor' : 'none'} />
-        </button>
+        />
 
         {/* Like */}
-        <button
+        <SkeletonButton
+          icon={<ThumbsUp className="w-5 h-5" fill={isLiked ? 'currentColor' : 'none'} />}
           onClick={() => { if (!isLoggedIn) { setShowAuthModal(true); return; } setIsLiked(!isLiked); }}
-          className={`bg-black/20 backdrop-blur-md border border-white/30 hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5 ${
-            isLiked ? 'text-teal-400' : 'text-white'
-          }`}
+          active={isLiked}
+          activeColor="text-teal-400"
           title={isLiked ? t('user.chat.liked') : t('user.chat.like')}
-        >
-          <ThumbsUp className="w-5 h-5" fill={isLiked ? 'currentColor' : 'none'} />
-        </button>
+        />
 
         {/* Comment toggle */}
-        <button
+        <SkeletonButton
+          icon={<MessageCircle className="w-5 h-5" />}
           onClick={() => togglePanel('comments')}
-          className={`backdrop-blur-md border border-white/30 hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5 ${
-            bottomPanel === 'comments' ? 'bg-white/40 text-teal-400' : 'bg-black/20 text-white'
-          }`}
+          active={bottomPanel === 'comments'}
+          activeColor="text-teal-400"
           title={t('user.chat.comment')}
-        >
-          <MessageCircle className="w-5 h-5" />
-        </button>
+        />
 
         {/* Info toggle */}
-        <button
+        <SkeletonButton
+          icon={<Info className="w-5 h-5" />}
           onClick={() => togglePanel('intro')}
-          className={`backdrop-blur-md border border-white/30 hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5 ${
-            bottomPanel === 'intro' ? 'bg-white/40 text-teal-400' : 'bg-black/20 text-white'
-          }`}
+          active={bottomPanel === 'intro'}
+          activeColor="text-teal-400"
           title={t('chat.characterInfo.title')}
-        >
-          <Info className="w-5 h-5" />
-        </button>
+        />
 
         {/* Shop */}
-        <Link
+        <SkeletonButton
           href="/shop"
-          className="bg-black/20 backdrop-blur-md border border-white/30 text-white hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5"
+          icon={<ShoppingBag className="w-5 h-5" />}
           title={t('user.chat.shop')}
-        >
-          <ShoppingBag className="w-5 h-5" />
-        </Link>
+        />
       </div>
 
       {/* Premium content banner - visible only for paid characters with unlockable tiers remaining */}
