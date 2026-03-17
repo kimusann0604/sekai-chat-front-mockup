@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: Hashimoto Feedback v3
 status: completed
-stopped_at: Completed 15-01-PLAN.md
-last_updated: "2026-03-16T10:00:35.935Z"
-last_activity: 2026-03-16 -- Completed 15-01 (AdBannerCarousel + recent sort default + tagline removal)
+stopped_at: Completed 16-01-PLAN.md
+last_updated: "2026-03-17T07:40:05.880Z"
+last_activity: 2026-03-17 -- Completed 16-01 (headerless immersive chat + floating skeleton buttons)
 progress:
   total_phases: 6
   completed_phases: 3
-  total_plans: 5
-  completed_plans: 5
-  percent: 83
+  total_plans: 7
+  completed_plans: 6
+  percent: 97
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 15 - Homepage Simplification (v1.2 Hashimoto Feedback v3)
+**Current focus:** Phase 16 - Chat Immersion (v1.2 Hashimoto Feedback v3)
 
 ## Current Position
 
-Phase: 15 of 18 (Homepage Simplification) -- Plan 15-01 COMPLETE
-Plan: 1 of 1 in current phase (15-01 done)
-Status: Phase 15 plan 01 complete
-Last activity: 2026-03-16 -- Completed 15-01 (AdBannerCarousel + recent sort default + tagline removal)
+Phase: 16 of 18 (Chat Immersion) -- Plan 16-01 COMPLETE
+Plan: 1 of 2 in current phase (16-01 done)
+Status: Phase 16 plan 01 complete
+Last activity: 2026-03-17 -- Completed 16-01 (headerless immersive chat + floating skeleton buttons)
 
-Progress: [################----] 83% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1)
+Progress: [##########] 97% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1, phase 16 done 1/2)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 33 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01)
+- Total plans completed: 34 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01 + 16-01)
 - Average duration: ~13 min
-- Total execution time: ~7 hours 17 min
+- Total execution time: ~7 hours 20 min
 
 **By Milestone:**
 
@@ -45,7 +45,7 @@ Progress: [################----] 83% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2
 |-----------|--------|-------|--------|
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
-| v1.2 Hashimoto v3 | 13-18 | 5/TBD | In progress |
+| v1.2 Hashimoto v3 | 13-18 | 6/TBD | In progress |
 
 ## Accumulated Context
 
@@ -75,6 +75,10 @@ Recent decisions affecting current work:
 - [15-01]: AdBannerCarousel uses i18n keys for all banner content (not hardcoded text)
 - [15-01]: FeaturedCarousel.tsx left in codebase for reference; not deleted
 - [15-01]: Tagline removed from user-mode card only; Character interface and mock data preserved
+- [16-01]: AppShell early return for chat routes (no layout.tsx per research anti-pattern guidance)
+- [16-01]: bg-black/20 skeleton buttons for contrast on both light and dark character backgrounds
+- [16-01]: z-30 floating buttons below modals (z-50/z-60) for proper stacking
+- [16-01]: showInfoSection placeholder state added for Plan 02 bottom panel wiring
 
 ### Pending Todos
 
@@ -87,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16T09:57:20.427Z
-Stopped at: Completed 15-01-PLAN.md
+Last session: 2026-03-17T07:40:05.877Z
+Stopped at: Completed 16-01-PLAN.md
 Resume file: None

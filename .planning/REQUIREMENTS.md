@@ -30,8 +30,8 @@
 
 ### Chat Immersion
 
-- [ ] **CHAT-01**: チャットページでヘッダーが非表示になり、没入感が向上
-- [ ] **CHAT-02**: いいね・お気に入り・プロフィール・戻る等のアクションがチャット空間上にスケルトンデザインのフローティングボタンとして配置
+- [x] **CHAT-01**: チャットページでヘッダーが非表示になり、没入感が向上
+- [x] **CHAT-02**: いいね・お気に入り・プロフィール・戻る等のアクションがチャット空間上にスケルトンデザインのフローティングボタンとして配置
 - [ ] **CHAT-03**: キャラクター紹介セクションが初期状態で折りたたまれ、ボタンクリックで展開
 - [ ] **CHAT-04**: コメントセクションがチャット下部に移動し、キャラ紹介と切り替え式（同時表示不可、どちらも非表示可）
 
@@ -94,8 +94,8 @@
 | TOP-02 | Phase 15 | Complete |
 | TOP-03 | Phase 15 | Complete |
 | TOP-04 | Phase 15 | Complete |
-| CHAT-01 | Phase 16 | Pending |
-| CHAT-02 | Phase 16 | Pending |
+| CHAT-01 | Phase 16 | Complete |
+| CHAT-02 | Phase 16 | Complete |
 | CHAT-03 | Phase 16 | Pending |
 | CHAT-04 | Phase 16 | Pending |
 | PROF-01 | Phase 17 | Pending |
