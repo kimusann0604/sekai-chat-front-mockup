@@ -259,7 +259,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 16.2 YouTube風UI改修 | v1.2 | 2/2 | Complete | 2026-03-17 |
 | ~~17. New Pages~~ | v1.2 | - | Superseded by v1.3 | - |
 | ~~18. Polish & Integration~~ | v1.2 | - | Superseded by v1.3 | - |
-| 19. Ranking Page | 1/1 | Complete   | 2026-03-17 | - |
+| 19. Ranking Page | 1/1 | Complete    | 2026-03-17 | - |
 | 20. Creator Page | v1.3 | 0/0 | Not started | - |
 | 21. History & Search Enhancement | v1.3 | 0/0 | Not started | - |
 | 22. Profile Foundation | v1.3 | 0/0 | Not started | - |
