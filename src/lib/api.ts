@@ -45,6 +45,9 @@ export interface Creator {
   slug: string;
   name: string;
   avatarUrl: string;
+  bannerUrl: string;
+  bio: string;
+  isVerified: boolean;
   characterCount: number;
   followerCount: number;
   totalViews: number;
@@ -256,6 +259,18 @@ const initialCharacters: Character[] = [
     totalConversations: 680,
   },
 ];
+
+// Mock creator bio data
+const creatorBios: Record<string, string> = {
+  '星野アトリエ': 'キャラクターデザイナー。学園系・癒し系キャラクターを中心に活動中。「あなたの日常に寄り添うキャラクター」をモットーに。',
+  '月影スタジオ': '個性的なキャラクターを生み出すスタジオ。ツンデレからお姉さんまで幅広いジャンルに対応。',
+  'ゆめ工房': '純情系・健気系キャラクターの専門工房。「守りたくなる可愛さ」をお届けします。',
+};
+
+/** Generate a URL-safe slug from a creator name (supports Japanese characters). */
+function generateCreatorSlug(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]+/g, '-').replace(/^-|-$/g, '');
+}
 
 // In-memory store
 let characters: Character[] = [...initialCharacters];
@@ -488,9 +503,12 @@ export const api = {
     }
 
     const creators: Creator[] = Array.from(creatorMap.entries()).map(([name, data]) => ({
-      slug: name.toLowerCase().replace(/[^a-z0-9\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]+/g, '-').replace(/^-|-$/g, ''),
+      slug: generateCreatorSlug(name),
       name,
       avatarUrl: data.chars[0].imageUrl,
+      bannerUrl: data.chars[0].imageUrl,
+      bio: creatorBios[name] || '',
+      isVerified: data.chars.some(c => c.isVerifiedCreator),
       characterCount: data.chars.length,
       followerCount: data.chars.reduce((sum, c) => sum + (c.likeCount ?? 0), 0),
       totalViews: data.chars.reduce((sum, c) => sum + (c.viewCount ?? 0), 0),
@@ -504,5 +522,42 @@ export const api = {
     });
 
     return sorted.slice(0, 20);
+  },
+
+  async getCreatorBySlug(slug: string): Promise<Creator | undefined> {
+    const published = characters.filter(c => c.isPublished);
+    const creatorMap: Record<string, Character[]> = {};
+
+    for (const c of published) {
+      const name = c.creatorName || 'Unknown';
+      if (!creatorMap[name]) {
+        creatorMap[name] = [];
+      }
+      creatorMap[name].push(c);
+    }
+
+    const entries = Object.entries(creatorMap);
+    for (let i = 0; i < entries.length; i++) {
+      const [name, chars] = entries[i];
+      if (generateCreatorSlug(name) === slug) {
+        return {
+          slug,
+          name,
+          avatarUrl: chars[0].imageUrl,
+          bannerUrl: chars[0].imageUrl,
+          bio: creatorBios[name] || '',
+          isVerified: chars.some((c: Character) => c.isVerifiedCreator),
+          characterCount: chars.length,
+          followerCount: chars.reduce((sum: number, c: Character) => sum + (c.likeCount ?? 0), 0),
+          totalViews: chars.reduce((sum: number, c: Character) => sum + (c.viewCount ?? 0), 0),
+        };
+      }
+    }
+
+    return undefined;
+  },
+
+  async getCharactersByCreator(creatorName: string): Promise<Character[]> {
+    return characters.filter(c => c.isPublished && c.creatorName === creatorName);
   },
 };
