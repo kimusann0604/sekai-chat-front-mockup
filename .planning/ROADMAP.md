@@ -263,7 +263,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | ~~17. New Pages~~ | v1.2 | - | Superseded by v1.3 | - |
 | ~~18. Polish & Integration~~ | v1.2 | - | Superseded by v1.3 | - |
 | 19. Ranking Page | 1/1 | Complete    | 2026-03-17 | - |
-| 20. Creator Page | 2/2 | Complete   | 2026-03-17 | - |
+| 20. Creator Page | 2/2 | Complete    | 2026-03-17 | - |
 | 21. History & Search Enhancement | v1.3 | 0/0 | Not started | - |
 | 22. Profile Foundation | v1.3 | 0/0 | Not started | - |
 | 23. Profile Activity & Points | v1.3 | 0/0 | Not started | - |
