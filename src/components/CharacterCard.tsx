@@ -72,6 +72,11 @@ function ShieldIcon() {
   );
 }
 
+/** Generate URL-safe slug from creator name (unicode-aware for Japanese) */
+function creatorSlug(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]+/g, '-').replace(/^-|-$/g, '');
+}
+
 export default function CharacterCard({ character, mode, onDelete, t, locale = 'ja' }: CharacterCardProps) {
   const [showCommentPreview, setShowCommentPreview] = useState(false);
 
@@ -129,22 +134,29 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
           </div>
         </Link>
 
+        {/* Creator name -- outside the chat Link to allow independent navigation to creator page */}
+        {character.creatorName && (
+          <div className="px-2.5 sm:px-4 pt-2.5 sm:pt-4">
+            <p className="text-xs text-gray-500 mb-0.5 flex items-center gap-1">
+              <Link
+                href={`/c/${creatorSlug(character.creatorName)}`}
+                className="hover:text-teal-600 hover:underline transition-colors"
+              >
+                by {character.creatorName}
+              </Link>
+              {character.isVerifiedCreator && (
+                <span className="inline-flex items-center gap-0.5 text-amber-600 font-medium">
+                  <ShieldIcon />
+                  <span>{t('browse.verified')}</span>
+                </span>
+              )}
+            </p>
+          </div>
+        )}
+
         {/* Info area -> click goes to chat */}
         <Link href={`/user/chat/${character.id}`} className="block hover:bg-gray-50 transition-colors">
-          <div className="p-2.5 sm:p-4">
-            {/* Creator name + IP certification inline */}
-            {character.creatorName && (
-              <p className="text-xs text-gray-500 mb-0.5 flex items-center gap-1">
-                <span>by {character.creatorName}</span>
-                {character.isVerifiedCreator && (
-                  <span className="inline-flex items-center gap-0.5 text-amber-600 font-medium">
-                    <ShieldIcon />
-                    <span>{t('browse.verified')}</span>
-                  </span>
-                )}
-              </p>
-            )}
-
+          <div className="p-2.5 sm:p-4 pt-0">
             {/* Character name */}
             <h3 className="text-sm sm:text-lg font-bold text-gray-900 truncate">{character.name}</h3>
 

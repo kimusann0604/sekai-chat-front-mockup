@@ -115,7 +115,12 @@ export default function CharacterInfoPage() {
             {/* Creator name + verified badge */}
             {character.creatorName && (
               <div className="flex items-center gap-1.5 mb-2">
-                <p className="text-xs text-gray-500">by {character.creatorName}</p>
+                <Link
+                  href={`/c/${character.creatorName.toLowerCase().replace(/[^a-z0-9\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]+/g, '-').replace(/^-|-$/g, '')}`}
+                  className="text-xs text-gray-500 hover:text-teal-600 hover:underline transition-colors"
+                >
+                  by {character.creatorName}
+                </Link>
                 {character.isVerifiedCreator && (
                   <span className="inline-flex items-center gap-0.5 text-amber-600">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">

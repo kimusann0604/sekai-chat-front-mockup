@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Character } from '@/lib/api';
 import { usePurchaseHistory } from '@/lib/purchase';
 
@@ -52,7 +53,14 @@ export default function CharacterPurchaseModal({ character, onClose, t }: Charac
               <div className="min-w-0">
                 <p className="font-bold text-gray-900 truncate">{character.name}</p>
                 {character.creatorName && (
-                  <p className="text-xs text-gray-500">by {character.creatorName}</p>
+                  <p className="text-xs text-gray-500">
+                    <Link
+                      href={`/c/${character.creatorName.toLowerCase().replace(/[^a-z0-9\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]+/g, '-').replace(/^-|-$/g, '')}`}
+                      className="hover:text-teal-600 hover:underline transition-colors"
+                    >
+                      by {character.creatorName}
+                    </Link>
+                  </p>
                 )}
               </div>
             </div>

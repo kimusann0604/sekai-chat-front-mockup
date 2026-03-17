@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { useSubscription, SubscriptionPlan } from '@/lib/subscription';
@@ -285,7 +286,14 @@ export default function ShopPage() {
                     <div className="p-4">
                       <p className="font-medium text-gray-900 text-sm truncate">{char.name}</p>
                       {char.creatorName && (
-                        <p className="text-xs text-gray-500 mb-2">by {char.creatorName}</p>
+                        <p className="text-xs text-gray-500 mb-2">
+                          <Link
+                            href={`/c/${char.creatorName.toLowerCase().replace(/[^a-z0-9\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]+/g, '-').replace(/^-|-$/g, '')}`}
+                            className="hover:text-teal-600 hover:underline transition-colors"
+                          >
+                            by {char.creatorName}
+                          </Link>
+                        </p>
                       )}
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-bold text-gray-900">&yen;{(char.price ?? 0).toLocaleString()}</span>

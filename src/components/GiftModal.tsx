@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { api, Character } from '@/lib/api';
 import { usePurchaseHistory } from '@/lib/purchase';
 
@@ -99,7 +100,15 @@ export default function GiftModal({ gift, t, onClose }: GiftModalProps) {
                     <div className="text-left min-w-0">
                       <p className="text-sm font-medium text-gray-900 truncate">{char.name}</p>
                       {char.creatorName && (
-                        <p className="text-xs text-gray-500">by {char.creatorName}</p>
+                        <p className="text-xs text-gray-500">
+                          <Link
+                            href={`/c/${char.creatorName.toLowerCase().replace(/[^a-z0-9\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]+/g, '-').replace(/^-|-$/g, '')}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="hover:text-teal-600 hover:underline transition-colors"
+                          >
+                            by {char.creatorName}
+                          </Link>
+                        </p>
                       )}
                     </div>
                     {selectedCharacter?.id === char.id && (
