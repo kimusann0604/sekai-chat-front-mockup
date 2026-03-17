@@ -29,13 +29,13 @@ export function BasicInfoTab() {
           <div className="w-20 h-20 rounded-full overflow-hidden bg-gray-100">
             <img
               src={mockProfile.avatarUrl}
-              alt={t('profile.basic.avatar')}
+              alt={t('myProfile.basic.avatar')}
               className="w-full h-full object-cover"
             />
           </div>
         </div>
         <button className="text-sm text-teal-600 hover:text-teal-700 font-medium transition-colors">
-          {t('profile.basic.changeAvatar')}
+          {t('myProfile.basic.changeAvatar')}
         </button>
       </div>
 
@@ -44,7 +44,7 @@ export function BasicInfoTab() {
         {/* Display Name */}
         <div>
           <label className="block text-xs font-medium text-gray-500 mb-1">
-            {t('profile.basic.displayName')}
+            {t('myProfile.basic.displayName')}
           </label>
           <input
             type="text"
@@ -57,7 +57,7 @@ export function BasicInfoTab() {
         {/* Username */}
         <div>
           <label className="block text-xs font-medium text-gray-500 mb-1">
-            {t('profile.basic.username')}
+            {t('myProfile.basic.username')}
           </label>
           <input
             type="text"
@@ -70,7 +70,7 @@ export function BasicInfoTab() {
         {/* Bio */}
         <div>
           <label className="block text-xs font-medium text-gray-500 mb-1">
-            {t('profile.basic.bio')}
+            {t('myProfile.basic.bio')}
           </label>
           <textarea
             value={bio}
@@ -90,7 +90,7 @@ export function BasicInfoTab() {
             : 'bg-gray-100 text-gray-400 cursor-not-allowed'
         }`}
       >
-        {hasChanges ? t('profile.basic.save') : t('profile.basic.noChanges')}
+        {hasChanges ? t('myProfile.basic.save') : t('myProfile.basic.noChanges')}
       </button>
     </div>
   );

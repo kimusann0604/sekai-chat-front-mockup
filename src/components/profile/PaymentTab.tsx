@@ -23,7 +23,7 @@ export function PaymentTab() {
       {/* Card list */}
       {mockCards.length === 0 ? (
         <p className="text-sm text-gray-500 text-center py-4">
-          {t('profile.payment.noCards')}
+          {t('myProfile.payment.noCards')}
         </p>
       ) : (
         <div className="space-y-3">
@@ -44,17 +44,17 @@ export function PaymentTab() {
                     </span>
                     {card.isDefault && (
                       <span className="text-[10px] font-medium text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">
-                        {t('profile.payment.default')}
+                        {t('myProfile.payment.default')}
                       </span>
                     )}
                   </div>
                   <span className="text-xs text-gray-400">
-                    {t('profile.payment.expires')} {card.expiry}
+                    {t('myProfile.payment.expires')} {card.expiry}
                   </span>
                 </div>
               </div>
               <button className="text-xs text-red-500 hover:text-red-600 font-medium transition-colors">
-                {t('profile.payment.delete')}
+                {t('myProfile.payment.delete')}
               </button>
             </div>
           ))}
@@ -66,7 +66,7 @@ export function PaymentTab() {
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
         </svg>
-        {t('profile.payment.addCard')}
+        {t('myProfile.payment.addCard')}
       </button>
     </div>
   );

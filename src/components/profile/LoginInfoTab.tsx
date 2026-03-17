@@ -23,12 +23,12 @@ export function LoginInfoTab() {
       {/* Email section */}
       <div>
         <label className="block text-xs font-medium text-gray-500 mb-1">
-          {t('profile.login.email')}
+          {t('myProfile.login.email')}
         </label>
         <div className="flex items-center justify-between">
           <span className="text-sm text-gray-900">{mockEmail}</span>
           <button className="text-xs text-teal-600 hover:text-teal-700 font-medium transition-colors">
-            {t('profile.login.changeEmail')}
+            {t('myProfile.login.changeEmail')}
           </button>
         </div>
       </div>
@@ -38,12 +38,12 @@ export function LoginInfoTab() {
       {/* Password section */}
       <div>
         <label className="block text-xs font-medium text-gray-500 mb-1">
-          {t('profile.login.password')}
+          {t('myProfile.login.password')}
         </label>
         <div className="flex items-center justify-between">
           <span className="text-sm text-gray-400 tracking-widest">********</span>
           <button className="px-4 py-1.5 border border-teal-500 text-teal-600 text-xs font-medium rounded-lg hover:bg-teal-50 transition-colors">
-            {t('profile.login.changePassword')}
+            {t('myProfile.login.changePassword')}
           </button>
         </div>
       </div>
@@ -53,7 +53,7 @@ export function LoginInfoTab() {
       {/* Social accounts section */}
       <div>
         <h3 className="text-xs font-medium text-gray-500 mb-3">
-          {t('profile.login.socialAccounts')}
+          {t('myProfile.login.socialAccounts')}
         </h3>
         <div className="space-y-3">
           {socialAccounts.map((account) => (
@@ -68,11 +68,11 @@ export function LoginInfoTab() {
               </div>
               {account.linked ? (
                 <span className="text-xs font-medium text-green-600 bg-green-50 px-2.5 py-1 rounded-full">
-                  {t('profile.login.linked')}
+                  {t('myProfile.login.linked')}
                 </span>
               ) : (
                 <button className="px-3 py-1 border border-gray-200 text-gray-600 text-xs font-medium rounded-lg hover:bg-gray-50 transition-colors">
-                  {t('profile.login.link')}
+                  {t('myProfile.login.link')}
                 </button>
               )}
             </div>

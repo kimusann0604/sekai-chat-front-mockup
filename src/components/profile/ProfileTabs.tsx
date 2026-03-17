@@ -15,11 +15,11 @@ interface TabDef {
 }
 
 const tabs: TabDef[] = [
-  { id: 'basic', labelKey: 'profile.tabs.basicInfo' },
-  { id: 'login', labelKey: 'profile.tabs.loginInfo' },
-  { id: 'payment', labelKey: 'profile.tabs.payment' },
-  { id: 'creator', labelKey: 'profile.tabs.creatorSettings', creatorOnly: true },
-  { id: 'usage', labelKey: 'profile.tabs.serviceUsage' },
+  { id: 'basic', labelKey: 'myProfile.tabs.basicInfo' },
+  { id: 'login', labelKey: 'myProfile.tabs.loginInfo' },
+  { id: 'payment', labelKey: 'myProfile.tabs.payment' },
+  { id: 'creator', labelKey: 'myProfile.tabs.creatorSettings', creatorOnly: true },
+  { id: 'usage', labelKey: 'myProfile.tabs.serviceUsage' },
 ];
 
 export function ProfileTabs({ activeTab, onTabChange, isCreator }: ProfileTabsProps) {
