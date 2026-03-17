@@ -318,6 +318,9 @@ const translations = {
       },
     },
     myProfile: {
+      settings: {
+        title: 'アカウント設定',
+      },
       tabs: {
         basicInfo: '基本情報',
         loginInfo: 'ログイン情報',
@@ -1137,6 +1140,9 @@ const translations = {
       },
     },
     myProfile: {
+      settings: {
+        title: 'Account Settings',
+      },
       tabs: {
         basicInfo: 'Basic Info',
         loginInfo: 'Login Info',
