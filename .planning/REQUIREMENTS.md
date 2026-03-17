@@ -50,8 +50,8 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 - [x] **PROF-07**: チャット履歴セクション（全チャットセッション一覧、検索可能）がある
 - [x] **PROF-08**: コメント履歴セクション（投稿したコメント一覧）がある
 - [x] **PROF-09**: 購入履歴セクション（全取引一覧、タイプ別フィルタ）がある
-- [ ] **PROF-10**: サービスポイント残高がプロフィールに表示される
-- [ ] **PROF-11**: ロイヤリティポイント（Tポイント的）残高と履歴がプロフィールに表示される
+- [x] **PROF-10**: サービスポイント残高がプロフィールに表示される
+- [x] **PROF-11**: ロイヤリティポイント（Tポイント的）残高と履歴がプロフィールに表示される
 
 ### Ranking（ランキング）
 
@@ -149,8 +149,8 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 | PROF-07 | Phase 23 | Complete |
 | PROF-08 | Phase 23 | Complete |
 | PROF-09 | Phase 23 | Complete |
-| PROF-10 | Phase 23 | Pending |
-| PROF-11 | Phase 23 | Pending |
+| PROF-10 | Phase 23 | Complete |
+| PROF-11 | Phase 23 | Complete |
 
 **Coverage:**
 - v1.2 requirements: 18 total (Complete)

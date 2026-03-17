@@ -63,7 +63,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 20: Creator Page** - 公開クリエイターページ: プロフィール、キャラグリッド、フォロー機能、カードからのリンク (completed 2026-03-17)
 - [x] **Phase 21: History & Search Enhancement** - 履歴YouTube風UI、検索追加フィルター、検索条件保存、チャットボタン統一 (completed 2026-03-17)
 - [x] **Phase 22: Profile Foundation** - プロフィールタブレイアウト、基本情報/ログイン/カード/クリエイター設定/サービス利用 (completed 2026-03-17)
-- [ ] **Phase 23: Profile Activity & Points** - チャット/コメント/購入履歴タブ、サービスポイント、ロイヤリティポイント
+- [x] **Phase 23: Profile Activity & Points** - チャット/コメント/購入履歴タブ、サービスポイント、ロイヤリティポイント (completed 2026-03-17)
 
 ## Phase Details
 
@@ -239,7 +239,7 @@ Plans:
   4. Service point balance is displayed prominently in the profile header or a dedicated section, showing current balance
   5. Loyalty point (T-point style) balance and recent earn/spend history are displayed in a dedicated section with clear labeling
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
 - [ ] 23-01-PLAN.md -- ChatHistoryTab + CommentsTab + PurchaseHistoryTab (activity history tabs)
 - [ ] 23-02-PLAN.md -- PointsSection (service points + loyalty points with history)
@@ -275,4 +275,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 20. Creator Page | v1.3 | 2/2 | Complete | 2026-03-17 |
 | 21. History & Search Enhancement | v1.3 | 2/2 | Complete | 2026-03-17 |
 | 22. Profile Foundation | v1.3 | 2/2 | Complete | 2026-03-17 |
-| 23. Profile Activity & Points | 1/2 | In Progress|  | - |
+| 23. Profile Activity & Points | 2/2 | Complete   | 2026-03-17 | - |

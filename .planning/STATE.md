@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.3
 milestone_name: ランキング・履歴・検索強化・プロフィール拡張
-status: executing
-stopped_at: Completed 23-01-PLAN.md
-last_updated: "2026-03-17T14:38:04Z"
-last_activity: 2026-03-17 -- Phase 23 Plan 01 complete (ChatHistoryTab, CommentsTab, PurchaseHistoryTab, 8-tab profile)
+status: complete
+stopped_at: Completed 23-02-PLAN.md
+last_updated: "2026-03-17T14:43:35Z"
+last_activity: 2026-03-17 -- Phase 23 Plan 02 complete (PointsSection with service/loyalty points, history)
 progress:
   total_phases: 13
-  completed_phases: 10
+  completed_phases: 13
   total_plans: 20
-  completed_plans: 19
+  completed_plans: 20
   percent: 100
 ---
 
@@ -21,21 +21,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-17)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 23 in progress (activity tabs added, 1/2 plans complete)
+**Current focus:** All phases complete -- v1.3 milestone finished
 
 ## Current Position
 
 Phase: 23 of 23 (Profile Activity & Points)
-Plan: 01 complete (1/2 plans in phase)
-Status: In progress (phase 23 plan 01 done, plan 02 remaining)
-Last activity: 2026-03-17 -- Phase 23 Plan 01 complete (ChatHistoryTab, CommentsTab, PurchaseHistoryTab, 8-tab profile)
+Plan: 02 complete (2/2 plans in phase)
+Status: Complete (all phases and plans finished)
+Last activity: 2026-03-17 -- Phase 23 Plan 02 complete (PointsSection with service/loyalty points, history)
 
-Progress: [██████████] 98% (v1.3)
+Progress: [██████████] 100% (v1.3)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 47 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 8)
+- Total plans completed: 48 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 9)
 - Average duration: ~11 min
 - Total execution time: ~7.7 hours
 
@@ -46,7 +46,7 @@ Progress: [██████████] 98% (v1.3)
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
 | v1.2 Hashimoto v3 | 13-16.2 | 8 | Complete |
-| v1.3 Ranking etc. | 19-23 | 8/TBD | In progress |
+| v1.3 Ranking etc. | 19-23 | 9 | Complete |
 
 ## Accumulated Context
 
@@ -55,6 +55,9 @@ Progress: [██████████] 98% (v1.3)
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
+- [Phase 23]: Points section placed between profile header and tab bar for prominent visibility (not hidden in tab)
+- [Phase 23]: Teal gradient for service points, amber gradient for loyalty points -- distinct visual identity
+- [Phase 23]: Bilingual mock transaction descriptions (ja/en) for accurate locale switching in history
 - [Phase 23]: Filter pills use dark/light toggle pattern (bg-gray-800/bg-gray-100) matching TagChipBar convention
 - [Phase 23]: Status dots (green=completed, yellow=pending) for compact transaction status display
 - [Phase 23]: Activity tabs are not creatorOnly -- all users see chatHistory, comments, purchases
@@ -93,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T14:38:04Z
-Stopped at: Completed 23-01-PLAN.md
-Resume file: .planning/phases/23-profile-activity-points/23-01-SUMMARY.md
+Last session: 2026-03-17T14:43:35Z
+Stopped at: Completed 23-02-PLAN.md
+Resume file: .planning/phases/23-profile-activity-points/23-02-SUMMARY.md
