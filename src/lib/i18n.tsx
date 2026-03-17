@@ -325,6 +325,8 @@ const translations = {
         creatorSettings: 'クリエイター設定',
         serviceUsage: 'サービス利用状況',
         chatHistory: 'チャット履歴',
+        favorites: 'お気に入り',
+        liked: 'いいね',
         comments: 'コメント',
         purchases: '購入履歴',
       },
@@ -399,6 +401,14 @@ const translations = {
         noResults: '該当するチャットが見つかりません',
         empty: 'チャット履歴はまだありません',
         messages: 'メッセージ',
+      },
+      favorites: {
+        title: 'お気に入りキャラクター',
+        empty: 'お気に入りはまだありません',
+      },
+      liked: {
+        title: 'いいねしたキャラクター',
+        empty: 'いいねしたキャラクターはまだいません',
       },
       comments: {
         title: 'コメント',
@@ -1134,6 +1144,8 @@ const translations = {
         creatorSettings: 'Creator Settings',
         serviceUsage: 'Service Usage',
         chatHistory: 'Chat History',
+        favorites: 'Favorites',
+        liked: 'Liked',
         comments: 'Comments',
         purchases: 'Purchases',
       },
@@ -1208,6 +1220,14 @@ const translations = {
         noResults: 'No chats found',
         empty: 'No chat history yet',
         messages: 'messages',
+      },
+      favorites: {
+        title: 'Favorite Characters',
+        empty: 'No favorites yet',
+      },
+      liked: {
+        title: 'Liked Characters',
+        empty: 'No liked characters yet',
       },
       comments: {
         title: 'Comments',
