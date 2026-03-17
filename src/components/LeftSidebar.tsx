@@ -15,9 +15,7 @@ import {
   ChevronRight,
   X,
   User,
-  Bookmark,
   ThumbsUp,
-  PlaySquare,
 } from 'lucide-react';
 
 interface LeftSidebarProps {
@@ -30,13 +28,13 @@ interface LeftSidebarProps {
 interface RecentChat {
   characterId: string;
   characterName: string;
-  avatarUrl: string;
+  characterImage: string;
 }
 
 const mainNavItems = [
   { key: 'home', href: '/', icon: Home, labelKey: 'nav.home' },
   { key: 'history', href: '#', icon: Clock, labelKey: 'sidebar.history' },
-  { key: 'ranking', href: '#', icon: Trophy, labelKey: 'sidebar.ranking' },
+  { key: 'ranking', href: '/ranking', icon: Trophy, labelKey: 'sidebar.ranking' },
   { key: 'shop', href: '/shop', icon: ShoppingBag, labelKey: 'nav.shop' },
   { key: 'creator', href: '/creator', icon: Palette, labelKey: 'nav.creatorStudio' },
 ];
@@ -44,9 +42,7 @@ const mainNavItems = [
 const mypageSubItems = [
   { key: 'mypage-history', href: '#', icon: Clock, labelKey: 'sidebar.history' },
   { key: 'mypage-favorites', href: '/mypage#favorites', icon: Heart, labelKey: 'sidebar.favoritesList' },
-  { key: 'mypage-watchlater', href: '#', icon: Bookmark, labelKey: 'sidebar.watchLater' },
   { key: 'mypage-liked', href: '#', icon: ThumbsUp, labelKey: 'sidebar.likedCharacters' },
-  { key: 'mypage-created', href: '/creator', icon: PlaySquare, labelKey: 'sidebar.createdCharacters' },
 ];
 
 export default function LeftSidebar({
@@ -86,8 +82,9 @@ export default function LeftSidebar({
 
   const isActive = (key: string) => {
     if (key === 'home') return pathname === '/' || pathname.startsWith('/user/');
+    if (key === 'ranking') return pathname.startsWith('/ranking');
     if (key === 'shop') return pathname.startsWith('/shop');
-    if (key === 'creator' || key === 'mypage-created') return pathname.startsWith('/creator');
+    if (key === 'creator') return pathname.startsWith('/creator');
     if (key === 'mypage') return pathname === '/mypage';
     if (key === 'mypage-favorites') return pathname === '/mypage';
     return false;
@@ -180,7 +177,7 @@ export default function LeftSidebar({
               className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-gray-50 transition-colors"
             >
               <img
-                src={chat.avatarUrl}
+                src={chat.characterImage}
                 alt={chat.characterName}
                 className="w-8 h-8 rounded-full object-cover bg-gray-100 shrink-0"
               />

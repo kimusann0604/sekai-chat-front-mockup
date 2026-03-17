@@ -41,6 +41,15 @@ export interface Character {
   totalConversations?: number;
 }
 
+export interface Creator {
+  slug: string;
+  name: string;
+  avatarUrl: string;
+  characterCount: number;
+  followerCount: number;
+  totalViews: number;
+}
+
 export interface TrendingSearchItem {
   text: string;
   type: 'tag' | 'keyword';
@@ -453,5 +462,47 @@ export const api = {
       : ['Hehe, really?♡', 'Tell me more♡', 'Yeah, I\'m listening♡', 'And then? I\'m curious♡'];
 
     return defaults[Math.floor(Math.random() * defaults.length)];
+  },
+
+  async getRankedCharacters(period: 'weekly' | 'monthly'): Promise<Character[]> {
+    const published = characters.filter(c => c.isPublished);
+    const sorted = [...published].sort((a, b) => {
+      if (period === 'weekly') {
+        return (b.viewCount ?? 0) - (a.viewCount ?? 0);
+      }
+      return (b.likeCount ?? 0) - (a.likeCount ?? 0);
+    });
+    return sorted.slice(0, 20);
+  },
+
+  async getRankedCreators(period: 'weekly' | 'monthly'): Promise<Creator[]> {
+    const published = characters.filter(c => c.isPublished);
+    const creatorMap = new Map<string, { chars: Character[] }>();
+
+    for (const c of published) {
+      const name = c.creatorName || 'Unknown';
+      if (!creatorMap.has(name)) {
+        creatorMap.set(name, { chars: [] });
+      }
+      creatorMap.get(name)!.chars.push(c);
+    }
+
+    const creators: Creator[] = Array.from(creatorMap.entries()).map(([name, data]) => ({
+      slug: name.toLowerCase().replace(/[^a-z0-9\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]+/g, '-').replace(/^-|-$/g, ''),
+      name,
+      avatarUrl: data.chars[0].imageUrl,
+      characterCount: data.chars.length,
+      followerCount: data.chars.reduce((sum, c) => sum + (c.likeCount ?? 0), 0),
+      totalViews: data.chars.reduce((sum, c) => sum + (c.viewCount ?? 0), 0),
+    }));
+
+    const sorted = creators.sort((a, b) => {
+      if (period === 'weekly') {
+        return b.totalViews - a.totalViews;
+      }
+      return b.followerCount - a.followerCount;
+    });
+
+    return sorted.slice(0, 20);
   },
 };
