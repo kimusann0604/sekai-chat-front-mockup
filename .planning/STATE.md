@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: Hashimoto Feedback v3
 status: in_progress
-stopped_at: Completed 16.1-01-PLAN.md
-last_updated: "2026-03-17T08:31:23Z"
-last_activity: 2026-03-17 -- Completed 16.1-01 (character card status badges to thumbnail overlay)
+stopped_at: Completed 16.1-02-PLAN.md
+last_updated: "2026-03-17T08:37:16Z"
+last_activity: 2026-03-17 -- Completed 16.1-02 (gift merit explanations, payment disclaimers, enhanced legal footer)
 progress:
   total_phases: 7
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 9
-  completed_plans: 8
+  completed_plans: 9
   percent: 100
 ---
 
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 16.1 - Komine v3 Feedback (v1.2 Hashimoto Feedback v3)
+**Current focus:** Phase 16.1 complete -- Komine v3 Feedback (v1.2 Hashimoto Feedback v3)
 
 ## Current Position
 
-Phase: 16.1 of 18 (Komine v3 Feedback) -- In progress
-Plan: 1 of 2 in current phase (16.1-01 done)
-Status: Phase 16.1 in progress
-Last activity: 2026-03-17 -- Completed 16.1-01 (character card status badges to thumbnail overlay)
+Phase: 16.1 of 18 (Komine v3 Feedback) -- Complete
+Plan: 2 of 2 in current phase (16.1-02 done)
+Status: Phase 16.1 complete
+Last activity: 2026-03-17 -- Completed 16.1-02 (gift merit explanations, payment disclaimers, enhanced legal footer)
 
-Progress: [##########] 97% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1, phase 16 done 2/2, phase 16.1 done 1/2)
+Progress: [##########] 100% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1, phase 16 done 2/2, phase 16.1 done 2/2)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 36 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01 + 16-01 + 16-02 + 16.1-01)
+- Total plans completed: 37 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01 + 16-01 + 16-02 + 16.1-01 + 16.1-02)
 - Average duration: ~13 min
-- Total execution time: ~7 hours 25 min
+- Total execution time: ~7 hours 28 min
 
 **By Milestone:**
 
@@ -85,6 +85,9 @@ Recent decisions affecting current work:
 - [16-02]: z-20 panel layer below floating buttons (z-30) and modals (z-50)
 - [16.1-01]: Icon-only pill badges (no text labels) for status -- text only in title tooltip per Komine
 - [16.1-01]: Semi-transparent bg (bg-teal-500/90, bg-pink-500/90) for visibility on any thumbnail
+- [16.1-02]: paymentDisclaimer keys separate from paymentNotice (page-level vs modal-level notices)
+- [16.1-02]: Gift merit displayed in two places: shop page header callout and GiftModal confirm step
+- [16.1-02]: Legal footer upgraded to text-sm with underlines and teal hover for better visibility
 
 ### Pending Todos
 
@@ -101,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T08:31:23Z
-Stopped at: Completed 16.1-01-PLAN.md
+Last session: 2026-03-17T08:37:16Z
+Stopped at: Completed 16.1-02-PLAN.md (Phase 16.1 complete)
 Resume file: None

@@ -119,7 +119,7 @@ Plans:
   3. The GiftModal confirm step shows benefit descriptions before payment notices
   4. A comprehensive payment disclaimer section appears on the shop page with all Komine-specified items (minors, refunds, expiry, auto-renewal, etc.)
   5. The legal footer on the shop page has enhanced visibility with heading and underlined links
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 16.1-01-PLAN.md -- Character card status badges (thumbnail overlay)
@@ -171,6 +171,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 14. Search Consolidation | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 15. Homepage Simplification | v1.2 | 1/1 | Complete | 2026-03-16 |
 | 16. Chat Immersion | v1.2 | 2/2 | Complete | 2026-03-17 |
-| 16.1 Komine v3 Feedback | 1/2 | In Progress|  | - |
+| 16.1 Komine v3 Feedback | 2/2 | Complete   | 2026-03-17 | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
 | 18. Polish & Integration | v1.2 | 0/0 | Not started | - |
