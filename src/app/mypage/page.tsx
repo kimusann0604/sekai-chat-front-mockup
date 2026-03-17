@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import AuthForm from '@/components/AuthForm';
-import { ProfileTabs } from '@/components/profile/ProfileTabs';
+import { ContentTabs } from '@/components/profile/ContentTabs';
+import { SettingsList } from '@/components/profile/SettingsList';
 import { BasicInfoTab } from '@/components/profile/BasicInfoTab';
 import { LoginInfoTab } from '@/components/profile/LoginInfoTab';
 import { PaymentTab } from '@/components/profile/PaymentTab';
@@ -37,8 +38,11 @@ export default function MyPage() {
   const { isLoggedIn, login, logout } = useAuth();
   const router = useRouter();
 
-  // Tab state
-  const [activeTab, setActiveTab] = useState('basic');
+  // Content tab state (default: chatHistory -- content-first)
+  const [activeTab, setActiveTab] = useState('chatHistory');
+
+  // Settings tab state (null = no settings tab open)
+  const [activeSettingsTab, setActiveSettingsTab] = useState<string | null>(null);
 
   // Delete account dialog
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -46,6 +50,15 @@ export default function MyPage() {
   const handleLogout = () => {
     logout();
     router.push('/login');
+  };
+
+  const handleContentTabChange = (tab: string) => {
+    setActiveTab(tab);
+    setActiveSettingsTab(null); // Close any open settings when switching content
+  };
+
+  const handleSettingsTabChange = (tab: string | null) => {
+    setActiveSettingsTab(tab);
   };
 
   const memberSinceFormatted = new Date(mockUser.memberSince).toLocaleDateString(
@@ -108,26 +121,41 @@ export default function MyPage() {
         {/* ====== Points Section (prominently above tabs) ====== */}
         <PointsSection />
 
-        {/* ====== Tab Bar ====== */}
-        <ProfileTabs
+        {/* ====== Content Tabs (YouTube-style pills) ====== */}
+        <ContentTabs
           activeTab={activeTab}
-          onTabChange={setActiveTab}
-          isCreator={isCreator}
+          onTabChange={handleContentTabChange}
         />
 
-        {/* ====== Tab Content ====== */}
+        {/* ====== Content Area ====== */}
         <div>
-          {activeTab === 'basic' && <BasicInfoTab />}
-          {activeTab === 'login' && <LoginInfoTab />}
-          {activeTab === 'payment' && <PaymentTab />}
-          {activeTab === 'creator' && isCreator && <CreatorSettingsTab />}
-          {activeTab === 'usage' && <ServiceUsageTab />}
-          {activeTab === 'chatHistory' && <ChatHistoryTab />}
-          {activeTab === 'favorites' && <FavoritesTab />}
-          {activeTab === 'liked' && <LikedTab />}
-          {activeTab === 'comments' && <CommentsTab />}
-          {activeTab === 'purchases' && <PurchaseHistoryTab />}
+          {activeSettingsTab === null ? (
+            <>
+              {/* Content tab views */}
+              {activeTab === 'chatHistory' && <ChatHistoryTab />}
+              {activeTab === 'favorites' && <FavoritesTab />}
+              {activeTab === 'liked' && <LikedTab />}
+            </>
+          ) : (
+            <>
+              {/* Settings tab views */}
+              {activeSettingsTab === 'basic' && <BasicInfoTab />}
+              {activeSettingsTab === 'login' && <LoginInfoTab />}
+              {activeSettingsTab === 'payment' && <PaymentTab />}
+              {activeSettingsTab === 'creator' && isCreator && <CreatorSettingsTab />}
+              {activeSettingsTab === 'usage' && <ServiceUsageTab />}
+              {activeSettingsTab === 'comments' && <CommentsTab />}
+              {activeSettingsTab === 'purchases' && <PurchaseHistoryTab />}
+            </>
+          )}
         </div>
+
+        {/* ====== Settings List (collapsible accordion) ====== */}
+        <SettingsList
+          activeSettingsTab={activeSettingsTab}
+          onSettingsTabChange={handleSettingsTabChange}
+          isCreator={isCreator}
+        />
 
         {/* ====== Account Footer ====== */}
         <section className="card p-6">
@@ -189,9 +217,9 @@ export default function MyPage() {
         <p
           onClick={() => {
             setIsCreator((prev) => !prev);
-            // If currently on creator tab and toggling off, switch to basic
-            if (isCreator && activeTab === 'creator') {
-              setActiveTab('basic');
+            // If currently viewing creator settings and toggling off, close it
+            if (isCreator && activeSettingsTab === 'creator') {
+              setActiveSettingsTab(null);
             }
           }}
           className="text-xs text-gray-400 hover:text-gray-600 cursor-pointer mt-4 text-center select-none"
