@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.3
 milestone_name: ランキング・履歴・検索強化・プロフィール拡張
 status: in-progress
-stopped_at: Completed 21-01-PLAN.md
-last_updated: "2026-03-17T13:28:27Z"
-last_activity: 2026-03-17 -- Phase 21 Plan 01 complete (history page with horizontal scroll)
+stopped_at: Completed 21-02-PLAN.md
+last_updated: "2026-03-17T13:38:35Z"
+last_activity: 2026-03-17 -- Phase 21 Plan 02 complete (saved searches, SkeletonButton, search refinement UI)
 progress:
   total_phases: 13
   completed_phases: 8
@@ -26,16 +26,16 @@ See: .planning/PROJECT.md (updated 2026-03-17)
 ## Current Position
 
 Phase: 21 of 23 (History & Search Enhancement)
-Plan: 01 complete (1/? plans in phase)
-Status: Phase 21 in progress
-Last activity: 2026-03-17 -- Phase 21 Plan 01 complete (history page with horizontal scroll)
+Plan: 02 complete (2/2 plans in phase)
+Status: Phase 21 complete
+Last activity: 2026-03-17 -- Phase 21 Plan 02 complete (saved searches, SkeletonButton, search refinement UI)
 
 Progress: [██████████] 98% (v1.3)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 43 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 4)
+- Total plans completed: 44 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 5)
 - Average duration: ~11 min
 - Total execution time: ~7.7 hours
 
@@ -46,7 +46,7 @@ Progress: [██████████] 98% (v1.3)
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
 | v1.2 Hashimoto v3 | 13-16.2 | 8 | Complete |
-| v1.3 Ranking etc. | 19-23 | 4/TBD | In progress |
+| v1.3 Ranking etc. | 19-23 | 5/TBD | In progress |
 
 ## Accumulated Context
 
@@ -55,6 +55,8 @@ Progress: [██████████] 98% (v1.3)
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
+- [Phase 21]: SkeletonButton uses Link vs button rendering based on href prop presence
+- [Phase 21]: Saved searches threaded through GlobalNav via props (following existing pattern, not new context)
 - [Phase 21]: Extracted useScrollArrows as reusable hook for cross-component scroll arrow logic
 - [Phase 21]: HistoryCard uses aspect-video thumbnail ratio for YouTube-style layout
 - [Phase 21]: Added isActive handler for history route sidebar highlighting
@@ -82,6 +84,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T13:28:27Z
-Stopped at: Completed 21-01-PLAN.md
-Resume file: .planning/phases/21-history-search-enhancement/21-01-SUMMARY.md
+Last session: 2026-03-17T13:38:35Z
+Stopped at: Completed 21-02-PLAN.md
+Resume file: .planning/phases/21-history-search-enhancement/21-02-SUMMARY.md

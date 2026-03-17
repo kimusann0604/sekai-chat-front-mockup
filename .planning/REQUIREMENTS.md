@@ -72,8 +72,8 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 
 ### Search（検索強化）
 
-- [ ] **SRCH-05**: 検索結果画面で追加の絞り込みフィルターを適用できる
-- [ ] **SRCH-06**: 検索条件をURLに保存し、ブックマーク/お気に入り的に再利用できる
+- [x] **SRCH-05**: 検索結果画面で追加の絞り込みフィルターを適用できる
+- [x] **SRCH-06**: 検索条件をURLに保存し、ブックマーク/お気に入り的に再利用できる
 
 ### History（履歴）
 
@@ -83,7 +83,7 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 
 ### Chat（チャット改善）
 
-- [ ] **CHAT-05**: チャット画面のスケルトンボタンデザインが全ボタンで統一されている
+- [x] **CHAT-05**: チャット画面のスケルトンボタンデザインが全ボタンで統一されている
 
 ## v2+ Requirements (Deferred)
 
@@ -137,9 +137,9 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 | HIST-01 | Phase 21 | Complete |
 | HIST-02 | Phase 21 | Complete |
 | HIST-03 | Phase 21 | Complete |
-| SRCH-05 | Phase 21 | Pending |
-| SRCH-06 | Phase 21 | Pending |
-| CHAT-05 | Phase 21 | Pending |
+| SRCH-05 | Phase 21 | Complete |
+| SRCH-06 | Phase 21 | Complete |
+| CHAT-05 | Phase 21 | Complete |
 | PROF-01 | Phase 22 | Pending |
 | PROF-02 | Phase 22 | Pending |
 | PROF-03 | Phase 22 | Pending |
