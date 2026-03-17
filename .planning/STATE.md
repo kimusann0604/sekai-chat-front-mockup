@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: Hashimoto Feedback v3
-status: in-progress
-stopped_at: Completed 16.2-01-PLAN.md
-last_updated: "2026-03-17T09:51:48.257Z"
-last_activity: 2026-03-17 -- Completed 16.2-01 (search suggestions with history and trending)
+status: completed
+stopped_at: Completed 16.2-02-PLAN.md
+last_updated: "2026-03-17T09:58:43.518Z"
+last_activity: 2026-03-17 -- Completed 16.2-02 (TagChipBar rewrite + MyPage cleanup)
 progress:
   total_phases: 8
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 11
-  completed_plans: 10
-  percent: 97
+  completed_plans: 11
+  percent: 100
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 16.2 in progress -- YouTube UI (v1.2 Hashimoto Feedback v3)
+**Current focus:** Phase 16.2 complete -- YouTube UI (v1.2 Hashimoto Feedback v3)
 
 ## Current Position
 
-Phase: 16.2 of 18 (YouTube UI) -- In Progress
-Plan: 1 of 2 in current phase (16.2-01 done)
-Status: Phase 16.2 plan 01 complete
-Last activity: 2026-03-17 -- Completed 16.2-01 (search suggestions with history and trending)
+Phase: 16.2 of 18 (YouTube UI) -- Complete
+Plan: 2 of 2 in current phase (all done)
+Status: Phase 16.2 complete
+Last activity: 2026-03-17 -- Completed 16.2-02 (TagChipBar rewrite + MyPage cleanup)
 
-Progress: [##########] 97% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1, phase 16 done 2/2, phase 16.1 done 2/2, phase 16.2 done 1/2)
+Progress: [##########] 100% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1, phase 16 done 2/2, phase 16.1 done 2/2, phase 16.2 done 2/2)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 38 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01 + 16-01 + 16-02 + 16.1-01 + 16.1-02 + 16.2-01)
-- Average duration: ~13 min
-- Total execution time: ~7 hours 28 min
+- Total plans completed: 39 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01 + 16-01 + 16-02 + 16.1-01 + 16.1-02 + 16.2-01 + 16.2-02)
+- Average duration: ~12 min
+- Total execution time: ~7 hours 32 min
 
 **By Milestone:**
 
@@ -46,6 +46,7 @@ Progress: [##########] 97% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
 | v1.2 Hashimoto v3 | 13-18 | 6/TBD | In progress |
+| Phase 16.2 P02 | 4min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -93,6 +94,10 @@ Recent decisions affecting current work:
 - [16.2-01]: useSearchHistory uses useState + useCallback with localStorage sync (no external state library)
 - [16.2-01]: Two-mode SearchDropdown: default view (history+trending) when empty, search results when typing
 - [16.2-01]: onHistoryClick populates search bar AND adds to history for consistent UX
+- [Phase 16.2]: TagChipBar uses useScrollArrows inline hook with ResizeObserver for responsive scroll arrow visibility
+- [Phase 16.2]: Single sticky container on homepage combines TagChipBar row and sort/price row to avoid double-sticky
+- [Phase 16.2]: MyPage redundant sticky header replaced with non-sticky h1 (AppShell provides GlobalNav)
+- [Phase 16.2]: Creator Link simplified to text link with ChevronRight icon instead of gradient CTA block
 
 ### Pending Todos
 
@@ -116,6 +121,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T09:51:48.255Z
-Stopped at: Completed 16.2-01-PLAN.md
-Resume file: .planning/phases/16.2-youtube-ui/16.2-02-PLAN.md
+Last session: 2026-03-17T09:58:40.307Z
+Stopped at: Completed 16.2-02-PLAN.md
+Resume file: None

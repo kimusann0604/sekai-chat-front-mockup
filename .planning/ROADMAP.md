@@ -121,7 +121,7 @@ Plans:
   5. TagChipBar is integrated into the sticky filter bar below GlobalNav as a unified container
   6. MyPage has no "Recent Chats" section and the Creator Studio link is a simple text link
   7. MyPage has no redundant sticky header (AppShell provides GlobalNav)
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 16.2-01-PLAN.md -- Search focus-state enhancement (useSearchHistory hook + SearchDropdown two-mode + GlobalNav wiring)
@@ -191,6 +191,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 15. Homepage Simplification | v1.2 | 1/1 | Complete | 2026-03-16 |
 | 16. Chat Immersion | v1.2 | 2/2 | Complete | 2026-03-17 |
 | 16.1 Komine v3 Feedback | v1.2 | 2/2 | Complete | 2026-03-17 |
-| 16.2 YouTube風UI改修 | 1/2 | In Progress|  | - |
+| 16.2 YouTube風UI改修 | 2/2 | Complete   | 2026-03-17 | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
 | 18. Polish & Integration | v1.2 | 0/0 | Not started | - |
