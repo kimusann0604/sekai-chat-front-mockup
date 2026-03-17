@@ -8,21 +8,16 @@ A frontend mockup/prototype for a C2C NSFW webapp where illustrators upload cert
 
 A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform — covering both creator and user experiences end-to-end.
 
-## Current Milestone: v1.2 Hashimoto Feedback v3
+## Current Milestone: v1.3 ランキング・履歴・検索強化・プロフィール拡張
 
-**Goal:** 橋本v3フィードバックに基づく大規模UI/UX改修 — トップページ左サイドメニュー化・検索バー統合・チャット没入感強化・プロフィール充実化・クリエイターページ新設
+**Goal:** ランキングページ新設、履歴ページYouTube風表示、検索条件URL保存、プロフィール拡張（コメント/購入履歴、ポイントシステム）
 
 **Target features:**
-- トップページ: 検索バー上部配置（YouTube式）、統合検索（キャラ+クリエイター+タグ）
-- トップページ: 左サイドメニュー追加（お気に入り・履歴・ランキング）
-- トップページ: ランキング専用ページ移動、広告バナー枠、ジャンル→タグ化
-- トップページ: キャラカード簡素化（自由テキスト削除）、最近更新優先表示
-- トップページ: 未ログイン時のFAB非表示
-- チャット: ヘッダー非表示、ボタンスケルトンデザイン化
-- チャット: キャラ紹介初期折りたたみ、コメント下部移動、切り替え式表示
-- プロフィール: 包括的情報画面（基本情報〜購入履歴）
-- クリエイターページ新設（FANZA/同人サークルページ参考）
-- クリエイターお気に入り登録
+- ランキングページ: クリエイター/キャラクター切替タブ、週間/月間トップ、TOP1-3大カード＋TOP4-20リスト、フィルター切替
+- 履歴ページ: YouTube風横スクロールカード表示、すべて表示ボタン、左右ナビ
+- 検索強化: 検索結果からの追加絞り込み、検索条件のURL保存（お気に入り登録的）
+- チャットボタン: スケルトンデザイン統一
+- プロフィール拡張: コメント履歴、購入履歴、サービスポイント残高、ロイヤリティポイント（Tポイント的）
 
 ## Requirements
 
@@ -44,25 +39,30 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 - [x] キャラ情報画面、お気に入り強調、ショップ導線
 - [x] ジャンルタブ、最近のチャット、マイページ名称変更
 
+**v1.2 (shipped):**
+- [x] 左サイドメニュー（YouTube/FANZA/candy.ai風）
+- [x] 統合検索バー上部配置・検索サジェスト
+- [x] ジャンルタブ廃止→タグ化（TagChipBar横スクロール）
+- [x] 広告バナーカルーセル
+- [x] チャットヘッダー非表示・スケルトンボタン・BottomPanel切替
+- [x] キャラカード簡素化（自由テキスト削除・最近更新優先）
+- [x] 未ログイン時FAB非表示
+- [x] キャラカードYouTube風ステータスバッジ
+
 ### Active
 
-**v1.2 Hashimoto Feedback v3:**
-- [ ] 検索バー上部配置・統合検索（キャラ+クリエイター+タグ）
-- [ ] 左サイドメニュー（お気に入り・履歴・ランキング）
-- [ ] ランキング専用ページ
-- [ ] 広告バナー枠（自動スライド）
-- [ ] ジャンルタブ廃止→タグ化
-- [ ] 「最近のチャット」左メニューへ格納
-- [ ] キャラカード自由テキスト削除
-- [ ] 最近更新キャラ優先表示
-- [ ] 未ログイン時FAB非表示
-- [ ] チャットヘッダー非表示
-- [ ] チャットボタンスケルトンデザイン化
-- [ ] キャラ紹介初期折りたたみ
-- [ ] コメント下部移動・キャラ紹介と切り替え式
-- [ ] プロフィール画面充実化
-- [ ] クリエイターお気に入り登録
-- [ ] クリエイターページ新設
+**v1.3 ランキング・履歴・検索強化・プロフィール拡張:**
+- [ ] ランキングページ（クリエイター/キャラクタータブ切替）
+- [ ] ランキングTOP1-3フィーチャーカード＋TOP4-20リスト
+- [ ] ランキング週間/月間トップ・フィルター切替
+- [ ] 履歴ページ（YouTube風横スクロール）
+- [ ] 検索結果からの追加絞り込み機能
+- [ ] 検索条件のURL保存（お気に入り登録）
+- [ ] チャットボタンスケルトンデザイン統一
+- [ ] プロフィール：コメント履歴タブ
+- [ ] プロフィール：購入履歴タブ
+- [ ] プロフィール：サービスポイント残高表示
+- [ ] プロフィール：ロイヤリティポイント表示
 
 ### Out of Scope
 
@@ -107,5 +107,9 @@ A complete, polished frontend mockup that a dev agency can reference to build th
 | Chat header removal | 没入感向上、ボタンはチャット空間上にスケルトンデザイン | — Pending |
 | Genre → Tag | ジャンルタブ廃止、タグに統合（hashimoto v3） | — Pending |
 
+| Ranking page (chub.ai reference) | クリエイター/キャラクタータブ切替、TOP1-3大カード＋リスト、フィルター | — Pending |
+| Search URL bookmarking | 検索条件をURLに保存し、お気に入り登録的に使える | — Pending |
+| Points system | サービスポイント＋ロイヤリティポイント（Tポイント的） | — Pending |
+
 ---
-*Last updated: 2026-03-16 after v1.2 milestone start (Hashimoto v3 feedback)*
+*Last updated: 2026-03-17 after v1.3 milestone start*
