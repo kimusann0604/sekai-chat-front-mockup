@@ -179,7 +179,9 @@ Plans:
   3. Users can switch between "weekly" and "monthly" ranking periods, and the displayed rankings update accordingly
   4. Users can switch between "creator" and "character" tabs, each showing its own ranked list with appropriate card formats
   5. Users can apply category filters to narrow rankings within a specific genre/tag
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 19-01-PLAN.md -- Data layer + ranking page UI (featured cards, list, tabs, filters)
 
 ### Phase 20: Creator Page
 **Goal**: Users can view a public creator profile page with bio, follower count, and a grid of all their characters, and can follow creators from anywhere in the app
@@ -257,7 +259,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 16.2 YouTube風UI改修 | v1.2 | 2/2 | Complete | 2026-03-17 |
 | ~~17. New Pages~~ | v1.2 | - | Superseded by v1.3 | - |
 | ~~18. Polish & Integration~~ | v1.2 | - | Superseded by v1.3 | - |
-| 19. Ranking Page | v1.3 | 0/0 | Not started | - |
+| 19. Ranking Page | v1.3 | 0/1 | Planning | - |
 | 20. Creator Page | v1.3 | 0/0 | Not started | - |
 | 21. History & Search Enhancement | v1.3 | 0/0 | Not started | - |
 | 22. Profile Foundation | v1.3 | 0/0 | Not started | - |
