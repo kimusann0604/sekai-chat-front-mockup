@@ -1,48 +1,15 @@
 'use client';
 
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
+import { useScrollArrows } from '@/hooks/useScrollArrows';
 
 interface TagChipBarProps {
   allTags: string[];
   selectedTags: string[];
   onToggleTag: (tag: string) => void;
   onClearAll: () => void;
-}
-
-function useScrollArrows(containerRef: React.RefObject<HTMLDivElement | null>) {
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
-
-  const checkScroll = useCallback(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 0);
-    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
-  }, [containerRef]);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    checkScroll();
-    el.addEventListener('scroll', checkScroll, { passive: true });
-    const ro = new ResizeObserver(checkScroll);
-    ro.observe(el);
-    return () => {
-      el.removeEventListener('scroll', checkScroll);
-      ro.disconnect();
-    };
-  }, [checkScroll, containerRef]);
-
-  const scrollBy = useCallback((direction: 'left' | 'right') => {
-    containerRef.current?.scrollBy({
-      left: direction === 'left' ? -200 : 200,
-      behavior: 'smooth',
-    });
-  }, [containerRef]);
-
-  return { canScrollLeft, canScrollRight, scrollBy };
 }
 
 export default function TagChipBar({ allTags, selectedTags, onToggleTag, onClearAll }: TagChipBarProps) {
@@ -74,7 +41,7 @@ export default function TagChipBar({ allTags, selectedTags, onToggleTag, onClear
         {/* "All" button -- always first */}
         <button
           onClick={onClearAll}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+          className={`rounded-lg h-8 px-3 text-sm font-medium whitespace-nowrap transition-colors ${
             selectedTags.length === 0
               ? 'bg-gray-900 text-white'
               : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -90,7 +57,7 @@ export default function TagChipBar({ allTags, selectedTags, onToggleTag, onClear
             <button
               key={tag}
               onClick={() => onToggleTag(tag)}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+              className={`rounded-lg h-8 px-3 text-sm font-medium whitespace-nowrap transition-colors ${
                 isActive
                   ? 'bg-gray-900 text-white'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'

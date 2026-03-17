@@ -53,6 +53,15 @@ export interface Creator {
   totalViews: number;
 }
 
+export interface ChatHistoryItem {
+  characterId: number;
+  characterName: string;
+  thumbnailUrl: string;
+  creatorName: string;
+  lastChatAt: string;
+  lastMessage: string;
+}
+
 export interface TrendingSearchItem {
   text: string;
   type: 'tag' | 'keyword';
@@ -559,5 +568,114 @@ export const api = {
 
   async getCharactersByCreator(creatorName: string): Promise<Character[]> {
     return characters.filter(c => c.isPublished && c.creatorName === creatorName);
+  },
+
+  async getChatHistory(): Promise<ChatHistoryItem[]> {
+    const now = Date.now();
+    const hour = 3600000;
+    const day = 86400000;
+
+    const mockMessages = [
+      'ありがとう！また話そうね',
+      '今日はどんな一日だった？',
+      'おやすみなさい...',
+      'えへへ、嬉しい♡',
+      'もっと一緒にいたいな...',
+      'ふふ、秘密だよ♡',
+      'また明日ね！待ってるから',
+      '今日も楽しかったね♡',
+      '...ばか、そんなこと言わないで',
+      'ねぇ、次はいつ会える？',
+    ];
+
+    const historyItems: ChatHistoryItem[] = [
+      // Today items
+      {
+        characterId: 1,
+        characterName: '蒼井セイラ（Seira）',
+        thumbnailUrl: '/characters/1-1.蒼井-セイラ-nomal.png',
+        creatorName: '星野アトリエ',
+        lastChatAt: new Date(now - 2 * hour).toISOString(),
+        lastMessage: mockMessages[0],
+      },
+      {
+        characterId: 5,
+        characterName: '蒼井セイラ（Seira） - Shy',
+        thumbnailUrl: '/characters/1-5.蒼井-セイラ-embarrassed.png',
+        creatorName: 'ゆめ工房',
+        lastChatAt: new Date(now - 5 * hour).toISOString(),
+        lastMessage: mockMessages[3],
+      },
+      {
+        characterId: 3,
+        characterName: '蒼井セイラ（Seira） - Fierce',
+        thumbnailUrl: '/characters/1-3.蒼井-セイラ-angry.png',
+        creatorName: '月影スタジオ',
+        lastChatAt: new Date(now - 8 * hour).toISOString(),
+        lastMessage: mockMessages[8],
+      },
+      // This week items
+      {
+        characterId: 2,
+        characterName: '蒼井セイラ（Seira） - Smile',
+        thumbnailUrl: '/characters/1-2.蒼井-セイラ-smile.png',
+        creatorName: '星野アトリエ',
+        lastChatAt: new Date(now - 2 * day).toISOString(),
+        lastMessage: mockMessages[1],
+      },
+      {
+        characterId: 6,
+        characterName: '蒼井セイラ（Seira） - Playful',
+        thumbnailUrl: '/characters/1-6.蒼井-セイラ-grin.png',
+        creatorName: '月影スタジオ',
+        lastChatAt: new Date(now - 3 * day).toISOString(),
+        lastMessage: mockMessages[5],
+      },
+      {
+        characterId: 4,
+        characterName: '蒼井セイラ（Seira） - Melancholy',
+        thumbnailUrl: '/characters/1-4.蒼井-セイラ-sad.png',
+        creatorName: '星野アトリエ',
+        lastChatAt: new Date(now - 5 * day).toISOString(),
+        lastMessage: mockMessages[4],
+      },
+      {
+        characterId: 1,
+        characterName: '蒼井セイラ（Seira）',
+        thumbnailUrl: '/characters/1-1.蒼井-セイラ-nomal.png',
+        creatorName: '星野アトリエ',
+        lastChatAt: new Date(now - 6 * day).toISOString(),
+        lastMessage: mockMessages[6],
+      },
+      // Older items
+      {
+        characterId: 5,
+        characterName: '蒼井セイラ（Seira） - Shy',
+        thumbnailUrl: '/characters/1-5.蒼井-セイラ-embarrassed.png',
+        creatorName: 'ゆめ工房',
+        lastChatAt: new Date(now - 10 * day).toISOString(),
+        lastMessage: mockMessages[7],
+      },
+      {
+        characterId: 3,
+        characterName: '蒼井セイラ（Seira） - Fierce',
+        thumbnailUrl: '/characters/1-3.蒼井-セイラ-angry.png',
+        creatorName: '月影スタジオ',
+        lastChatAt: new Date(now - 15 * day).toISOString(),
+        lastMessage: mockMessages[2],
+      },
+      {
+        characterId: 2,
+        characterName: '蒼井セイラ（Seira） - Smile',
+        thumbnailUrl: '/characters/1-2.蒼井-セイラ-smile.png',
+        creatorName: '星野アトリエ',
+        lastChatAt: new Date(now - 22 * day).toISOString(),
+        lastMessage: mockMessages[9],
+      },
+    ];
+
+    return historyItems.sort(
+      (a, b) => new Date(b.lastChatAt).getTime() - new Date(a.lastChatAt).getTime()
+    );
   },
 };

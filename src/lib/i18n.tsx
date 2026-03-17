@@ -674,6 +674,15 @@ const translations = {
     fab: {
       createCharacter: 'キャラを作成',
     },
+    history: {
+      title: '履歴',
+      today: '今日',
+      thisWeek: '今週',
+      older: 'それ以前',
+      showAll: 'すべて表示',
+      showLess: '折りたたむ',
+      empty: 'チャット履歴がありません',
+    },
     ranking: {
       pageTitle: 'ランキング',
       tabCharacter: 'キャラクター',
@@ -1350,6 +1359,15 @@ const translations = {
       banner3Title: 'Creator Program',
       banner3Subtitle: 'Start earning with your characters',
       banner3Cta: 'Apply Now',
+    },
+    history: {
+      title: 'History',
+      today: 'Today',
+      thisWeek: 'This Week',
+      older: 'Older',
+      showAll: 'Show All',
+      showLess: 'Show Less',
+      empty: 'No chat history',
     },
     ranking: {
       pageTitle: 'Ranking',
