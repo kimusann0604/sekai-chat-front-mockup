@@ -2,12 +2,14 @@
 
 import { useEffect, useState, useMemo, useRef } from 'react';
 import Link from 'next/link';
+import { Bookmark, Check } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { api, Character } from '@/lib/api';
 import CharacterCard from '@/components/CharacterCard';
 import AdBannerCarousel from '@/components/AdBannerCarousel';
 import TagChipBar from '@/components/TagChipBar';
 import { useSearchState, type SortBy, type PriceFilter } from '@/hooks/useSearchState';
+import { useSavedSearches } from '@/hooks/useSavedSearches';
 
 export default function HomePage() {
   const { locale, t } = useI18n();
@@ -16,6 +18,10 @@ export default function HomePage() {
 
   // URL-synced filter/sort state
   const [{ q, tags, sort, price }, setSearchState] = useSearchState();
+
+  // Saved searches
+  const { save: saveSearch } = useSavedSearches();
+  const [showSavedFeedback, setShowSavedFeedback] = useState(false);
 
   // Responsive detection for display limit
   const [isMobile, setIsMobile] = useState(false);
@@ -129,11 +135,45 @@ export default function HomePage() {
     { value: 'paid', labelKey: 'browse.filterPaid' },
   ];
 
+  const handleSaveSearch = () => {
+    const params = new URLSearchParams();
+    if (q.trim()) params.set('q', q.trim());
+    if (tags.length > 0) params.set('tags', tags.join(','));
+    if (sort !== 'recent') params.set('sort', sort);
+    if (price !== 'all') params.set('price', price);
+    const url = `/?${params.toString()}`;
+    const name = q.trim().slice(0, 30) || tags.join(', ').slice(0, 30);
+    saveSearch(name, url);
+    setShowSavedFeedback(true);
+    setTimeout(() => setShowSavedFeedback(false), 2000);
+  };
+
+  const isSearchActive = q.trim() !== '';
+
   return (
     <div className="min-h-screen bg-gray-50 pb-20 md:pb-8">
+      {/* YouTube-style tag chip bar -- sticky right below GlobalNav */}
+      {!loading && allTags.length > 0 && (
+        <div className="sticky top-16 z-30 bg-white border-b border-gray-200 px-4">
+          <div className="max-w-7xl mx-auto py-2">
+            <TagChipBar
+              allTags={[
+                ...allTags.slice(0, 7),
+                t('browse.chipRecentUploads'),
+                t('browse.chipPlayed'),
+                t('browse.chipDiscover'),
+              ]}
+              selectedTags={tags}
+              onToggleTag={handleTagToggle}
+              onClearAll={() => setSearchState({ tags: null })}
+            />
+          </div>
+        </div>
+      )}
+
       {/* Ad banner carousel -- full width */}
       {!loading && (
-        <div className="w-full px-4 md:px-6 mb-6">
+        <div className="w-full px-4 md:px-6 mb-6 mt-4">
           <AdBannerCarousel t={t} />
         </div>
       )}
@@ -193,21 +233,35 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* Sticky filter/sort controls bar */}
-        <div className="sticky top-16 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 -mx-4 px-4 mb-4 sm:mb-6">
-          {/* Row 1: YouTube-style tag chips */}
-          {!loading && allTags.length > 0 && (
-            <div className="py-2 border-b border-gray-50">
-              <TagChipBar
-                allTags={allTags}
-                selectedTags={tags}
-                onToggleTag={handleTagToggle}
-                onClearAll={() => setSearchState({ tags: null })}
-              />
+        {/* Search results header when query is active */}
+        {isSearchActive && (
+          <div className="bg-teal-50 rounded-lg p-3 mb-4 border border-teal-100">
+            <div className="flex items-center justify-between mb-2">
+              <p className="text-sm text-teal-700">
+                {t('search.resultsFor').replace('{query}', q.trim())}
+              </p>
+              <button
+                onClick={handleSaveSearch}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-teal-200 text-teal-600 hover:bg-teal-50 transition-colors"
+              >
+                {showSavedFeedback ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    {t('search.saved')}
+                  </>
+                ) : (
+                  <>
+                    <Bookmark className="w-3.5 h-3.5" />
+                    {t('search.saveSearch')}
+                  </>
+                )}
+              </button>
             </div>
-          )}
-          {/* Row 2: Sort + Price + Clear filters */}
-          <div className="flex flex-wrap gap-2 sm:gap-3 items-center py-2 sm:py-3">
+          </div>
+        )}
+
+        {/* Sort/price controls */}
+        <div className="flex flex-wrap gap-2 sm:gap-3 items-center py-2 sm:py-3 mb-4 sm:mb-6">
             {/* Sort dropdown */}
             <div className="relative">
               <select
@@ -263,7 +317,6 @@ export default function HomePage() {
               </button>
             )}
           </div>
-        </div>
 
         {/* Character grid */}
         {loading ? (

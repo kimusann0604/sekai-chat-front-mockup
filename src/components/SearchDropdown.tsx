@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, User, Hash, Clock, TrendingUp, X } from 'lucide-react';
+import { Search, User, Hash, Clock, TrendingUp, Bookmark, X } from 'lucide-react';
 import { api, Character, TrendingSearchItem } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
+import type { SavedSearch } from '@/hooks/useSavedSearches';
 
 interface SearchDropdownProps {
   query: string;
@@ -15,6 +16,10 @@ interface SearchDropdownProps {
   onRemoveHistory: (term: string) => void;
   onClearHistory: () => void;
   onHistoryClick: (term: string) => void;
+  // Saved searches
+  savedSearches?: SavedSearch[];
+  onRemoveSavedSearch?: (id: string) => void;
+  onSavedSearchClick?: (url: string) => void;
 }
 
 export default function SearchDropdown({
@@ -25,6 +30,9 @@ export default function SearchDropdown({
   onRemoveHistory,
   onClearHistory,
   onHistoryClick,
+  savedSearches = [],
+  onRemoveSavedSearch,
+  onSavedSearchClick,
 }: SearchDropdownProps) {
   const router = useRouter();
   const { t } = useI18n();
@@ -154,9 +162,45 @@ export default function SearchDropdown({
           </div>
         )}
 
+        {/* Saved Searches section */}
+        {savedSearches.length > 0 && (
+          <div className={`p-2 ${searchHistory.length > 0 ? 'border-t border-gray-100' : ''}`}>
+            <div className="flex items-center gap-1.5 px-2 py-1.5">
+              <Bookmark className="w-3.5 h-3.5 text-gray-400" />
+              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+                {t('search.savedSearches')}
+              </span>
+            </div>
+            {savedSearches.map((saved) => (
+              <div
+                key={saved.id}
+                className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors group"
+              >
+                <Bookmark className="w-4 h-4 text-gray-300 flex-shrink-0" />
+                <button
+                  onClick={() => onSavedSearchClick?.(saved.url)}
+                  className="flex-1 min-w-0 text-left"
+                >
+                  <span className="text-sm text-gray-700 truncate block">{saved.name}</span>
+                  <span className="text-xs text-gray-400 truncate block">{saved.url}</span>
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRemoveSavedSearch?.(saved.id);
+                  }}
+                  className="p-1 text-gray-300 hover:text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Trending Searches section */}
         {trending.length > 0 && (
-          <div className={`p-2 ${searchHistory.length > 0 ? 'border-t border-gray-100' : ''}`}>
+          <div className={`p-2 ${searchHistory.length > 0 || savedSearches.length > 0 ? 'border-t border-gray-100' : ''}`}>
             <div className="flex items-center gap-1.5 px-2 py-1.5">
               <TrendingUp className="w-3.5 h-3.5 text-gray-400" />
               <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">

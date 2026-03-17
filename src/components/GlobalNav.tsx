@@ -7,6 +7,7 @@ import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { useSearchState } from '@/hooks/useSearchState';
 import { useSearchHistory } from '@/hooks/useSearchHistory';
+import { useSavedSearches } from '@/hooks/useSavedSearches';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import SearchDropdown from '@/components/SearchDropdown';
 import { Menu, Search, X } from 'lucide-react';
@@ -22,6 +23,7 @@ export default function GlobalNav({ onHamburgerClick }: GlobalNavProps) {
 
   const [{ q, tags }, setSearchState] = useSearchState();
   const { history, addEntry, removeEntry, clearAll } = useSearchHistory();
+  const { searches: savedSearches, remove: removeSavedSearch } = useSavedSearches();
   const [localQuery, setLocalQuery] = useState(q);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -133,6 +135,12 @@ export default function GlobalNav({ onHamburgerClick }: GlobalNavProps) {
               }}
               onClose={handleCloseDropdown}
               onTagClick={handleTagClick}
+              savedSearches={savedSearches}
+              onRemoveSavedSearch={removeSavedSearch}
+              onSavedSearchClick={(url) => {
+                router.push(url);
+                setDropdownOpen(false);
+              }}
             />
           )}
         </div>

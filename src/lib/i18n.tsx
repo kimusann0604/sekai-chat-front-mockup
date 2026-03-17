@@ -406,6 +406,11 @@ const translations = {
       trendingSearches: '人気の検索',
       clearHistory: '履歴をすべて削除',
       noRecentSearches: '最近の検索はありません',
+      savedSearches: '保存した検索',
+      resultsFor: '「{query}」の検索結果',
+      saveSearch: '検索を保存',
+      saved: '保存しました',
+      noSavedSearches: '保存した検索はありません',
     },
     profile: {
       title: 'キャラクタープロフィール',
@@ -456,6 +461,7 @@ const translations = {
         premiumBanner: 'プレミアム機能を解放',
         price: '料金',
       },
+      skeletonButton: 'アクション',
     },
     characterInfo: {
       pageTitle: 'キャラクター情報',
@@ -1095,6 +1101,11 @@ const translations = {
       trendingSearches: 'Trending Searches',
       clearHistory: 'Clear all',
       noRecentSearches: 'No recent searches',
+      savedSearches: 'Saved Searches',
+      resultsFor: "Results for '{query}'",
+      saveSearch: 'Save Search',
+      saved: 'Saved!',
+      noSavedSearches: 'No saved searches',
     },
     profile: {
       title: 'Character Profile',
@@ -1145,6 +1156,7 @@ const translations = {
         premiumBanner: 'Unlock Premium Features',
         price: 'Price',
       },
+      skeletonButton: 'Action',
     },
     characterInfo: {
       pageTitle: 'Character Info',
