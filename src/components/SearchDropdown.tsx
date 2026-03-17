@@ -2,25 +2,44 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, User, Hash } from 'lucide-react';
-import { api, Character } from '@/lib/api';
+import { Search, User, Hash, Clock, TrendingUp, X } from 'lucide-react';
+import { api, Character, TrendingSearchItem } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 
 interface SearchDropdownProps {
   query: string;
   onClose: () => void;
   onTagClick: (tag: string) => void;
+  // New props for focus-state default view
+  searchHistory: string[];
+  onRemoveHistory: (term: string) => void;
+  onClearHistory: () => void;
+  onHistoryClick: (term: string) => void;
 }
 
-export default function SearchDropdown({ query, onClose, onTagClick }: SearchDropdownProps) {
+export default function SearchDropdown({
+  query,
+  onClose,
+  onTagClick,
+  searchHistory,
+  onRemoveHistory,
+  onClearHistory,
+  onHistoryClick,
+}: SearchDropdownProps) {
   const router = useRouter();
   const { t } = useI18n();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [characters, setCharacters] = useState<Character[]>([]);
+  const [trending, setTrending] = useState<TrendingSearchItem[]>([]);
 
   // Load characters once
   useEffect(() => {
     api.getCharacters().then(setCharacters);
+  }, []);
+
+  // Load trending data
+  useEffect(() => {
+    api.getTrendingSearches().then(setTrending);
   }, []);
 
   // Close on click outside
@@ -46,6 +65,7 @@ export default function SearchDropdown({ query, onClose, onTagClick }: SearchDro
   }, [onClose]);
 
   const q = query.toLowerCase();
+  const isDefaultView = !query.trim();
 
   // Filter characters
   const matchedCharacters = useMemo(() => {
@@ -84,6 +104,86 @@ export default function SearchDropdown({ query, onClose, onTagClick }: SearchDro
 
   const hasResults = matchedCharacters.length > 0 || matchedCreators.length > 0 || matchedTags.length > 0;
 
+  // Default view: recent searches + trending searches
+  if (isDefaultView) {
+    return (
+      <div
+        ref={dropdownRef}
+        className="absolute top-full left-0 right-0 mt-1 z-50 bg-white rounded-xl shadow-lg border border-gray-200 max-h-[400px] overflow-y-auto"
+      >
+        {/* Recent Searches section */}
+        {searchHistory.length > 0 && (
+          <div className="p-2">
+            <div className="flex items-center justify-between px-2 py-1.5">
+              <div className="flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-gray-400" />
+                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+                  {t('search.recentSearches')}
+                </span>
+              </div>
+              <button
+                onClick={onClearHistory}
+                className="text-xs text-teal-500 hover:text-teal-600 font-medium transition-colors"
+              >
+                {t('search.clearHistory')}
+              </button>
+            </div>
+            {searchHistory.map((term) => (
+              <div
+                key={term}
+                className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors group"
+              >
+                <Clock className="w-4 h-4 text-gray-300 flex-shrink-0" />
+                <button
+                  onClick={() => onHistoryClick(term)}
+                  className="flex-1 text-sm text-gray-700 text-left truncate"
+                >
+                  {term}
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRemoveHistory(term);
+                  }}
+                  className="p-1 text-gray-300 hover:text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Trending Searches section */}
+        {trending.length > 0 && (
+          <div className={`p-2 ${searchHistory.length > 0 ? 'border-t border-gray-100' : ''}`}>
+            <div className="flex items-center gap-1.5 px-2 py-1.5">
+              <TrendingUp className="w-3.5 h-3.5 text-gray-400" />
+              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+                {t('search.trendingSearches')}
+              </span>
+            </div>
+            {trending.map((item) => (
+              <button
+                key={item.text}
+                onClick={() => onHistoryClick(item.text)}
+                className="w-full flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors text-left"
+              >
+                {item.type === 'tag' ? (
+                  <Hash className="w-4 h-4 text-gray-300 flex-shrink-0" />
+                ) : (
+                  <Search className="w-4 h-4 text-gray-300 flex-shrink-0" />
+                )}
+                <span className="text-sm text-gray-700 truncate">{item.text}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // Search results view (existing behavior)
   return (
     <div
       ref={dropdownRef}

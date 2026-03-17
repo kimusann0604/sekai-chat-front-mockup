@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { useSearchState } from '@/hooks/useSearchState';
+import { useSearchHistory } from '@/hooks/useSearchHistory';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import SearchDropdown from '@/components/SearchDropdown';
 import { Menu, Search, X } from 'lucide-react';
@@ -20,6 +21,7 @@ export default function GlobalNav({ onHamburgerClick }: GlobalNavProps) {
   const { isLoggedIn, user, logout } = useAuth();
 
   const [{ q, tags }, setSearchState] = useSearchState();
+  const { history, addEntry, removeEntry, clearAll } = useSearchHistory();
   const [localQuery, setLocalQuery] = useState(q);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -98,15 +100,13 @@ export default function GlobalNav({ onHamburgerClick }: GlobalNavProps) {
             value={localQuery}
             onChange={(e) => {
               setLocalQuery(e.target.value);
-              if (e.target.value.length > 0) {
-                setDropdownOpen(true);
-              } else {
-                setDropdownOpen(false);
-              }
+              setDropdownOpen(true);
             }}
-            onFocus={() => {
-              if (localQuery.length > 0) {
-                setDropdownOpen(true);
+            onFocus={() => setDropdownOpen(true)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && localQuery.trim()) {
+                addEntry(localQuery.trim());
+                setDropdownOpen(false);
               }
             }}
             placeholder={t('browse.searchPlaceholder')}
@@ -120,9 +120,17 @@ export default function GlobalNav({ onHamburgerClick }: GlobalNavProps) {
               <X className="w-4 h-4" />
             </button>
           )}
-          {dropdownOpen && localQuery.length > 0 && (
+          {dropdownOpen && (
             <SearchDropdown
               query={localQuery}
+              searchHistory={history}
+              onRemoveHistory={removeEntry}
+              onClearHistory={clearAll}
+              onHistoryClick={(term) => {
+                setLocalQuery(term);
+                addEntry(term);
+                setDropdownOpen(true);
+              }}
               onClose={handleCloseDropdown}
               onTagClick={handleTagClick}
             />
