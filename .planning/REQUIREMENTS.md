@@ -55,12 +55,12 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 
 ### Ranking（ランキング）
 
-- [ ] **RANK-01**: ランキング専用ページ（/ranking）が存在し、フルランキングリストが表示される
-- [ ] **RANK-02**: サイドメニューからランキングページにアクセスできる
-- [ ] **RANK-03**: TOP1-3がフィーチャー大カードで表示され、TOP4-20がリスト表示される
-- [ ] **RANK-04**: 週間/月間トップの期間切替ができる
-- [ ] **RANK-05**: クリエイター/キャラクタータブで切替ができる
-- [ ] **RANK-06**: カテゴリ別フィルター切替ができる
+- [x] **RANK-01**: ランキング専用ページ（/ranking）が存在し、フルランキングリストが表示される
+- [x] **RANK-02**: サイドメニューからランキングページにアクセスできる
+- [x] **RANK-03**: TOP1-3がフィーチャー大カードで表示され、TOP4-20がリスト表示される
+- [x] **RANK-04**: 週間/月間トップの期間切替ができる
+- [x] **RANK-05**: クリエイター/キャラクタータブで切替ができる
+- [x] **RANK-06**: カテゴリ別フィルター切替ができる
 
 ### Creator Page（クリエイターページ）
 
@@ -123,12 +123,12 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 | CHAT-02 | Phase 16 | Complete |
 | CHAT-03 | Phase 16 | Complete |
 | CHAT-04 | Phase 16 | Complete |
-| RANK-01 | Phase 19 | Pending |
-| RANK-02 | Phase 19 | Pending |
-| RANK-03 | Phase 19 | Pending |
-| RANK-04 | Phase 19 | Pending |
-| RANK-05 | Phase 19 | Pending |
-| RANK-06 | Phase 19 | Pending |
+| RANK-01 | Phase 19 | Complete |
+| RANK-02 | Phase 19 | Complete |
+| RANK-03 | Phase 19 | Complete |
+| RANK-04 | Phase 19 | Complete |
+| RANK-05 | Phase 19 | Complete |
+| RANK-06 | Phase 19 | Complete |
 | CRTR-01 | Phase 20 | Pending |
 | CRTR-02 | Phase 20 | Pending |
 | CRTR-03 | Phase 20 | Pending |
