@@ -41,6 +41,11 @@ export interface Character {
   totalConversations?: number;
 }
 
+export interface TrendingSearchItem {
+  text: string;
+  type: 'tag' | 'keyword';
+}
+
 export interface Conversation {
   user: string;
   character: string;
@@ -281,6 +286,21 @@ const conversations: Record<number, { ja: Conversation[]; en: Conversation[] }> 
 };
 
 export const api = {
+  async getTrendingSearches(): Promise<TrendingSearchItem[]> {
+    return [
+      { text: 'ツンデレ', type: 'tag' },
+      { text: '幼なじみ', type: 'tag' },
+      { text: 'お姉さん', type: 'tag' },
+      { text: 'メイド', type: 'tag' },
+      { text: '学園', type: 'tag' },
+      { text: 'ファンタジー', type: 'tag' },
+      { text: '蒼井セイラ', type: 'keyword' },
+      { text: '新キャラ', type: 'keyword' },
+      { text: '人気急上昇', type: 'keyword' },
+      { text: 'おすすめ', type: 'keyword' },
+    ];
+  },
+
   async getCharacters(): Promise<Character[]> {
     try {
       const res = await fetch(`${API_URL}/api/characters`);

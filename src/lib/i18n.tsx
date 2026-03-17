@@ -386,6 +386,12 @@ const translations = {
       favorited: 'お気に入り',
       shopLink: 'ショップ',
     },
+    search: {
+      recentSearches: '最近の検索',
+      trendingSearches: '人気の検索',
+      clearHistory: '履歴をすべて削除',
+      noRecentSearches: '最近の検索はありません',
+    },
     profile: {
       title: 'キャラクタープロフィール',
       personality: '性格',
@@ -1023,6 +1029,12 @@ const translations = {
       updated: 'Updated',
       favorited: 'Favorited',
       shopLink: 'Shop',
+    },
+    search: {
+      recentSearches: 'Recent Searches',
+      trendingSearches: 'Trending Searches',
+      clearHistory: 'Clear all',
+      noRecentSearches: 'No recent searches',
     },
     profile: {
       title: 'Character Profile',
