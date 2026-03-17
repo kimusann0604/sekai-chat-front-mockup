@@ -9,6 +9,8 @@ import { ProfileTabs } from '@/components/profile/ProfileTabs';
 import { BasicInfoTab } from '@/components/profile/BasicInfoTab';
 import { LoginInfoTab } from '@/components/profile/LoginInfoTab';
 import { PaymentTab } from '@/components/profile/PaymentTab';
+import { CreatorSettingsTab } from '@/components/profile/CreatorSettingsTab';
+import { ServiceUsageTab } from '@/components/profile/ServiceUsageTab';
 
 /* ------------------------------------------------------------------ */
 /* Constants & mock data                                                */
@@ -45,8 +47,8 @@ export default function MyPage() {
     { year: 'numeric', month: 'long', day: 'numeric' }
   );
 
-  // Mock: hardcoded as creator for now
-  const isCreator = true;
+  // Mock: toggleable creator mode for demo/review
+  const [isCreator, setIsCreator] = useState(true);
 
   return (
     <div className="min-h-screen bg-gray-50 relative">
@@ -109,16 +111,8 @@ export default function MyPage() {
           {activeTab === 'basic' && <BasicInfoTab />}
           {activeTab === 'login' && <LoginInfoTab />}
           {activeTab === 'payment' && <PaymentTab />}
-          {activeTab === 'creator' && (
-            <div className="card p-6 text-center text-sm text-gray-400">
-              Creator Settings (Plan 02)
-            </div>
-          )}
-          {activeTab === 'usage' && (
-            <div className="card p-6 text-center text-sm text-gray-400">
-              Service Usage (Plan 02)
-            </div>
-          )}
+          {activeTab === 'creator' && isCreator && <CreatorSettingsTab />}
+          {activeTab === 'usage' && <ServiceUsageTab />}
         </div>
 
         {/* ====== Account Footer ====== */}
@@ -176,6 +170,20 @@ export default function MyPage() {
             {t('mypage.account.deleteAccount')}
           </button>
         </section>
+
+        {/* Dev tool: toggle creator mode for reviewers */}
+        <p
+          onClick={() => {
+            setIsCreator((prev) => !prev);
+            // If currently on creator tab and toggling off, switch to basic
+            if (isCreator && activeTab === 'creator') {
+              setActiveTab('basic');
+            }
+          }}
+          className="text-xs text-gray-400 hover:text-gray-600 cursor-pointer mt-4 text-center select-none"
+        >
+          Toggle creator mode {isCreator ? '(ON)' : '(OFF)'}
+        </p>
       </main>
 
       {/* Delete account confirmation dialog */}
