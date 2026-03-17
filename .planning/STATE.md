@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: Hashimoto Feedback v3
 status: completed
-stopped_at: Completed 16-01-PLAN.md
-last_updated: "2026-03-17T07:40:05.880Z"
-last_activity: 2026-03-17 -- Completed 16-01 (headerless immersive chat + floating skeleton buttons)
+stopped_at: Completed 16-02-PLAN.md
+last_updated: "2026-03-17T07:58:45Z"
+last_activity: 2026-03-17 -- Completed 16-02 (bottom panel toggle with character intro + comments mutual exclusion)
 progress:
   total_phases: 6
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 7
-  completed_plans: 6
-  percent: 97
+  completed_plans: 7
+  percent: 100
 ---
 
 # Project State
@@ -25,19 +25,19 @@ See: .planning/PROJECT.md (updated 2026-03-16)
 
 ## Current Position
 
-Phase: 16 of 18 (Chat Immersion) -- Plan 16-01 COMPLETE
-Plan: 1 of 2 in current phase (16-01 done)
-Status: Phase 16 plan 01 complete
-Last activity: 2026-03-17 -- Completed 16-01 (headerless immersive chat + floating skeleton buttons)
+Phase: 16 of 18 (Chat Immersion) -- Phase 16 COMPLETE
+Plan: 2 of 2 in current phase (16-01, 16-02 done)
+Status: Phase 16 complete
+Last activity: 2026-03-17 -- Completed 16-02 (bottom panel toggle with character intro + comments mutual exclusion)
 
-Progress: [##########] 97% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1, phase 16 done 1/2)
+Progress: [##########] 100% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1, phase 16 done 2/2)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 34 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01 + 16-01)
+- Total plans completed: 35 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01 + 16-01 + 16-02)
 - Average duration: ~13 min
-- Total execution time: ~7 hours 20 min
+- Total execution time: ~7 hours 25 min
 
 **By Milestone:**
 
@@ -79,6 +79,10 @@ Recent decisions affecting current work:
 - [16-01]: bg-black/20 skeleton buttons for contrast on both light and dark character backgrounds
 - [16-01]: z-30 floating buttons below modals (z-50/z-60) for proper stacking
 - [16-01]: showInfoSection placeholder state added for Plan 02 bottom panel wiring
+- [16-02]: BottomPanelMode type replaces separate showInfoSection/showCommentSection booleans
+- [16-02]: Fixed positioning with max-h-[60vh] for bottom panel overlay to avoid scroll jumps
+- [16-02]: Conditional mount/unmount (no height animation) per research anti-pattern guidance
+- [16-02]: z-20 panel layer below floating buttons (z-30) and modals (z-50)
 
 ### Pending Todos
 
@@ -91,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T07:40:05.877Z
-Stopped at: Completed 16-01-PLAN.md
+Last session: 2026-03-17T07:58:45Z
+Stopped at: Completed 16-02-PLAN.md
 Resume file: None

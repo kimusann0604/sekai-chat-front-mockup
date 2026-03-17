@@ -47,7 +47,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 13: Layout Foundation** - AppShell + LeftSidebar + GlobalNav utility bar + auth-gated FAB (completed 2026-03-16)
 - [x] **Phase 14: Search Consolidation** - Unified search bar in GlobalNav + nuqs URL state + genre-to-tag migration (completed 2026-03-16)
 - [x] **Phase 15: Homepage Simplification** - Ad banner carousel + card cleanup + default sort + recent chats removal (completed 2026-03-16)
-- [ ] **Phase 16: Chat Immersion** - Header removal + skeleton floating buttons + collapsible intro + comment toggle
+- [x] **Phase 16: Chat Immersion** - Header removal + skeleton floating buttons + collapsible intro + comment toggle (completed 2026-03-17)
 - [ ] **Phase 17: New Pages** - Profile page + creator public page + ranking page + creator follow
 - [ ] **Phase 18: Polish & Integration** - Responsive QA, edge cases, sidebar-content width verification
 
@@ -103,10 +103,10 @@ Plans:
   2. Actions (back, profile, favorite, like, comment, shop) appear as translucent floating skeleton-style buttons overlaid on the chat area
   3. Character introduction is collapsed by default; tapping a button expands it below the chat viewport
   4. Comments section appears below the chat and is toggled mutually exclusively with character intro (only one visible at a time, both can be hidden)
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
-- [ ] 16-01-PLAN.md -- Shell hiding + header removal + floating skeleton-style action buttons
-- [ ] 16-02-PLAN.md -- Collapsible character intro panel + comments bottom panel + mutual exclusion toggle
+- [x] 16-01-PLAN.md -- Shell hiding + header removal + floating skeleton-style action buttons
+- [x] 16-02-PLAN.md -- Collapsible character intro panel + comments bottom panel + mutual exclusion toggle
 
 ### Phase 17: New Pages
 **Goal**: Users can access a comprehensive tabbed profile page, browse a public creator page with character grid and follow functionality, and view full rankings on a dedicated page
@@ -153,6 +153,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 13. Layout Foundation | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Search Consolidation | v1.2 | Complete    | 2026-03-16 | 2026-03-16 |
 | 15. Homepage Simplification | 1/1 | Complete    | 2026-03-16 | - |
-| 16. Chat Immersion | 1/2 | In Progress|  | - |
+| 16. Chat Immersion | v1.2 | 2/2 | Complete | 2026-03-17 |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
 | 18. Polish & Integration | v1.2 | 0/0 | Not started | - |
