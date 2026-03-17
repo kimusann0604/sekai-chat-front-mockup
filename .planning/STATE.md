@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.3
 milestone_name: ランキング・履歴・検索強化・プロフィール拡張
 status: in-progress
-stopped_at: Completed 22-01-PLAN.md
-last_updated: "2026-03-17T14:03:28Z"
-last_activity: 2026-03-17 -- Phase 22 Plan 01 complete (tabbed MyPage, BasicInfoTab, LoginInfoTab, PaymentTab)
+stopped_at: Completed 22-02-PLAN.md
+last_updated: "2026-03-17T14:09:57Z"
+last_activity: 2026-03-17 -- Phase 22 Plan 02 complete (CreatorSettingsTab, ServiceUsageTab, all 5 profile tabs done)
 progress:
   total_phases: 13
-  completed_phases: 9
+  completed_phases: 10
   total_plans: 18
-  completed_plans: 17
-  percent: 98
+  completed_plans: 18
+  percent: 100
 ---
 
 # Project State
@@ -21,21 +21,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-17)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 22 Plan 01 complete, ready for Plan 02 (CreatorSettingsTab, ServiceUsageTab)
+**Current focus:** Phase 22 complete (all 5 profile tabs), ready for Phase 23 (profile activity/points)
 
 ## Current Position
 
-Phase: 22 of 23 (Profile Foundation)
-Plan: 01 complete (1/2 plans in phase)
-Status: In progress
-Last activity: 2026-03-17 -- Phase 22 Plan 01 complete (tabbed MyPage, BasicInfoTab, LoginInfoTab, PaymentTab)
+Phase: 22 of 23 (Profile Foundation) -- COMPLETE
+Plan: 02 complete (2/2 plans in phase)
+Status: In progress (phase 22 done, 23 remaining)
+Last activity: 2026-03-17 -- Phase 22 Plan 02 complete (CreatorSettingsTab, ServiceUsageTab, all 5 profile tabs)
 
-Progress: [██████████] 98% (v1.3)
+Progress: [██████████] 100% (v1.3)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 45 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 6)
+- Total plans completed: 46 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 7)
 - Average duration: ~11 min
 - Total execution time: ~7.7 hours
 
@@ -46,7 +46,7 @@ Progress: [██████████] 98% (v1.3)
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
 | v1.2 Hashimoto v3 | 13-16.2 | 8 | Complete |
-| v1.3 Ranking etc. | 19-23 | 6/TBD | In progress |
+| v1.3 Ranking etc. | 19-23 | 7/TBD | In progress |
 
 ## Accumulated Context
 
@@ -55,9 +55,12 @@ Progress: [██████████] 98% (v1.3)
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
+- [Phase 22]: ServiceUsageTab uses Record<SubscriptionPlan, string> maps for plan-aware display
+- [Phase 22]: Creator mode toggle added as subtle dev tool for reviewer testing
+- [Phase 22]: Used myProfile.creator.* and myProfile.usage.* i18n namespace following Plan 01 convention
 - [Phase 22]: Used myProfile i18n namespace to avoid collision with existing character profile namespace
 - [Phase 22]: Language toggle folded into account footer after Settings section removal
-- [Phase 22]: isCreator hardcoded true for mockup; ProfileTabs conditionally shows creator tab
+- [Phase 22]: isCreator now toggleable state (was hardcoded true); ProfileTabs conditionally shows creator tab
 - [Phase 21]: SkeletonButton uses Link vs button rendering based on href prop presence
 - [Phase 21]: Saved searches threaded through GlobalNav via props (following existing pattern, not new context)
 - [Phase 21]: Extracted useScrollArrows as reusable hook for cross-component scroll arrow logic
@@ -87,6 +90,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T14:03:28Z
-Stopped at: Completed 22-01-PLAN.md
-Resume file: .planning/phases/22-profile-foundation/22-01-SUMMARY.md
+Last session: 2026-03-17T14:09:57Z
+Stopped at: Completed 22-02-PLAN.md
+Resume file: .planning/phases/22-profile-foundation/22-02-SUMMARY.md

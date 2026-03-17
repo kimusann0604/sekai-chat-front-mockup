@@ -62,7 +62,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 19: Ranking Page** - ランキング専用ページ: TOP1-3フィーチャーカード、TOP4-20リスト、期間/カテゴリ切替 (completed 2026-03-17)
 - [x] **Phase 20: Creator Page** - 公開クリエイターページ: プロフィール、キャラグリッド、フォロー機能、カードからのリンク (completed 2026-03-17)
 - [x] **Phase 21: History & Search Enhancement** - 履歴YouTube風UI、検索追加フィルター、検索条件保存、チャットボタン統一 (completed 2026-03-17)
-- [ ] **Phase 22: Profile Foundation** - プロフィールタブレイアウト、基本情報/ログイン/カード/クリエイター設定/サービス利用
+- [x] **Phase 22: Profile Foundation** - プロフィールタブレイアウト、基本情報/ログイン/カード/クリエイター設定/サービス利用 (completed 2026-03-17)
 - [ ] **Phase 23: Profile Activity & Points** - チャット/コメント/購入履歴タブ、サービスポイント、ロイヤリティポイント
 
 ## Phase Details
@@ -223,7 +223,7 @@ Plans:
   4. A "Payment" tab displays registered credit cards in a list with an "add card" button
   5. A "Creator Settings" tab is visible only when the user has a creator account, showing bank account info and creator display name
   6. A "Service Usage" tab shows subscription status, next billing date, and usage limits
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 Plans:
 - [x] 22-01-PLAN.md -- Tab infrastructure + BasicInfoTab + LoginInfoTab + PaymentTab
 - [ ] 22-02-PLAN.md -- CreatorSettingsTab + ServiceUsageTab + wiring completion
@@ -271,5 +271,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 19. Ranking Page | v1.3 | 1/1 | Complete | 2026-03-17 |
 | 20. Creator Page | v1.3 | 2/2 | Complete | 2026-03-17 |
 | 21. History & Search Enhancement | v1.3 | 2/2 | Complete | 2026-03-17 |
-| 22. Profile Foundation | v1.3 | 1/2 | In progress | - |
+| 22. Profile Foundation | 2/2 | Complete   | 2026-03-17 | - |
 | 23. Profile Activity & Points | v1.3 | 0/0 | Not started | - |
