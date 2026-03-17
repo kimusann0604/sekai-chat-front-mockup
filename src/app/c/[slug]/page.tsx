@@ -52,6 +52,7 @@ export default function CreatorProfilePage() {
   const [isFollowing, setIsFollowing] = useState(false);
   const [bioExpanded, setBioExpanded] = useState(false);
 
+  // Load creator data and check follow state
   useEffect(() => {
     window.scrollTo(0, 0);
 
@@ -64,6 +65,15 @@ export default function CreatorProfilePage() {
         return;
       }
       setCreator(creatorData);
+
+      // Check if user follows this creator
+      try {
+        const stored = localStorage.getItem('sekai_followed_creators');
+        if (stored) {
+          const followed = JSON.parse(stored) as { slug: string }[];
+          setIsFollowing(followed.some((f) => f.slug === decodeURIComponent(slug)));
+        }
+      } catch { /* ignore */ }
 
       const chars = await api.getCharactersByCreator(creatorData.name);
       setCharacters(chars);
@@ -196,7 +206,28 @@ export default function CreatorProfilePage() {
         {/* Follow button */}
         <div className="mt-4 flex justify-center">
           <button
-            onClick={() => setIsFollowing(!isFollowing)}
+            onClick={() => {
+              const newFollowing = !isFollowing;
+              setIsFollowing(newFollowing);
+
+              try {
+                const stored = localStorage.getItem('sekai_followed_creators');
+                let list: { slug: string; name: string; avatarUrl: string }[] = stored ? JSON.parse(stored) : [];
+
+                if (newFollowing && creator) {
+                  // Add to followed list (avoid duplicates)
+                  if (!list.some((f) => f.slug === creator.slug)) {
+                    list.push({ slug: creator.slug, name: creator.name, avatarUrl: creator.avatarUrl });
+                  }
+                } else if (creator) {
+                  // Remove from followed list
+                  list = list.filter((f) => f.slug !== creator.slug);
+                }
+
+                localStorage.setItem('sekai_followed_creators', JSON.stringify(list));
+                window.dispatchEvent(new Event('sekai_follow_update'));
+              } catch { /* ignore */ }
+            }}
             className={`w-full md:w-auto md:min-w-[200px] px-8 py-2.5 rounded-full font-medium text-sm transition-all ${
               isFollowing
                 ? 'border-2 border-gray-300 text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-400'

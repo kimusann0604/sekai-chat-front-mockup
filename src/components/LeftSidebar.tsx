@@ -31,6 +31,12 @@ interface RecentChat {
   characterImage: string;
 }
 
+interface FollowedCreator {
+  slug: string;
+  name: string;
+  avatarUrl: string;
+}
+
 const mainNavItems = [
   { key: 'home', href: '/', icon: Home, labelKey: 'nav.home' },
   { key: 'history', href: '#', icon: Clock, labelKey: 'sidebar.history' },
@@ -54,6 +60,7 @@ export default function LeftSidebar({
   const pathname = usePathname();
   const { t } = useI18n();
   const [recentChats, setRecentChats] = useState<RecentChat[]>([]);
+  const [followedCreators, setFollowedCreators] = useState<FollowedCreator[]>([]);
 
   // Load recent chats from localStorage
   useEffect(() => {
@@ -66,6 +73,33 @@ export default function LeftSidebar({
     } catch {
       // Ignore parse errors
     }
+  }, []);
+
+  // Load followed creators from localStorage
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('sekai_followed_creators');
+      if (stored) {
+        setFollowedCreators(JSON.parse(stored));
+      }
+    } catch {
+      // Ignore parse errors
+    }
+  }, []);
+
+  // Listen for follow/unfollow events to update in real-time
+  useEffect(() => {
+    const handler = () => {
+      try {
+        const stored = localStorage.getItem('sekai_followed_creators');
+        if (stored) setFollowedCreators(JSON.parse(stored));
+        else setFollowedCreators([]);
+      } catch {
+        // Ignore parse errors
+      }
+    };
+    window.addEventListener('sekai_follow_update', handler);
+    return () => window.removeEventListener('sekai_follow_update', handler);
   }, []);
 
   // Body scroll lock when mobile drawer is open
@@ -161,6 +195,34 @@ export default function LeftSidebar({
     </nav>
   );
 
+  const FollowedCreatorsSection = () => {
+    if (followedCreators.length === 0) return null;
+    return (
+      <div className="mt-6 px-4">
+        <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
+          {t('sidebar.followedCreators')}
+        </h3>
+        <div className="flex flex-col gap-2">
+          {followedCreators.map((creator) => (
+            <Link
+              key={creator.slug}
+              href={`/c/${creator.slug}`}
+              onClick={mobileOpen ? onMobileClose : undefined}
+              className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-gray-50 transition-colors"
+            >
+              <img
+                src={creator.avatarUrl}
+                alt={creator.name}
+                className="w-8 h-8 rounded-full object-cover bg-gray-100 shrink-0"
+              />
+              <span className="text-sm text-gray-700 truncate">{creator.name}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   const RecentChatsSection = () => {
     if (recentChats.length === 0) return null;
     return (
@@ -216,6 +278,9 @@ export default function LeftSidebar({
         <div className="flex-1 overflow-y-auto">
           <NavItems showLabels={!collapsed} />
 
+          {/* Followed Creators (only when expanded) */}
+          {!collapsed && <FollowedCreatorsSection />}
+
           {/* Recent Chats (only when expanded) */}
           {!collapsed && <RecentChatsSection />}
         </div>
@@ -246,6 +311,7 @@ export default function LeftSidebar({
             {/* Nav Items (always expanded with labels) */}
             <div className="pt-3 flex-1 overflow-y-auto">
               <NavItems showLabels={true} />
+              <FollowedCreatorsSection />
               <RecentChatsSection />
             </div>
           </div>

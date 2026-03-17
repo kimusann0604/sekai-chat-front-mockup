@@ -654,6 +654,7 @@ const translations = {
       watchLater: '後で見る',
       likedCharacters: 'いいねしたキャラ',
       createdCharacters: '作成したキャラ',
+      followedCreators: 'フォロー中のクリエイター',
     },
     browseCharacters: {
       title: 'クリエイターを探す',
@@ -1333,6 +1334,7 @@ const translations = {
       watchLater: 'Watch Later',
       likedCharacters: 'Liked Characters',
       createdCharacters: 'My Characters',
+      followedCreators: 'Followed Creators',
     },
     browseCharacters: {
       title: 'Browse Characters',
