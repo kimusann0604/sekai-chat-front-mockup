@@ -179,18 +179,6 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Tag chip bar (replaces genre tabs) */}
-      {!loading && (
-        <div className="max-w-7xl mx-auto px-4 mb-4">
-          <TagChipBar
-            allTags={allTags}
-            selectedTags={tags}
-            onToggleTag={handleTagToggle}
-            onClearAll={() => setSearchState({ tags: null })}
-          />
-        </div>
-      )}
-
       <div className="max-w-7xl mx-auto px-4">
         {/* Result count */}
         {!loading && (
@@ -206,8 +194,20 @@ export default function HomePage() {
         )}
 
         {/* Sticky filter/sort controls bar */}
-        <div className="sticky top-16 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 py-2 sm:py-3 -mx-4 px-4 mb-4 sm:mb-6">
-          <div className="flex flex-wrap gap-2 sm:gap-3 items-center">
+        <div className="sticky top-16 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 -mx-4 px-4 mb-4 sm:mb-6">
+          {/* Row 1: YouTube-style tag chips */}
+          {!loading && allTags.length > 0 && (
+            <div className="py-2 border-b border-gray-50">
+              <TagChipBar
+                allTags={allTags}
+                selectedTags={tags}
+                onToggleTag={handleTagToggle}
+                onClearAll={() => setSearchState({ tags: null })}
+              />
+            </div>
+          )}
+          {/* Row 2: Sort + Price + Clear filters */}
+          <div className="flex flex-wrap gap-2 sm:gap-3 items-center py-2 sm:py-3">
             {/* Sort dropdown */}
             <div className="relative">
               <select

@@ -1,7 +1,8 @@
 'use client';
 
+import { useRef, useState, useEffect, useCallback } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { Tag, X } from 'lucide-react';
 
 interface TagChipBarProps {
   allTags: string[];
@@ -10,37 +11,89 @@ interface TagChipBarProps {
   onClearAll: () => void;
 }
 
+function useScrollArrows(containerRef: React.RefObject<HTMLDivElement | null>) {
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const checkScroll = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 0);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+  }, [containerRef]);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    checkScroll();
+    el.addEventListener('scroll', checkScroll, { passive: true });
+    const ro = new ResizeObserver(checkScroll);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', checkScroll);
+      ro.disconnect();
+    };
+  }, [checkScroll, containerRef]);
+
+  const scrollBy = useCallback((direction: 'left' | 'right') => {
+    containerRef.current?.scrollBy({
+      left: direction === 'left' ? -200 : 200,
+      behavior: 'smooth',
+    });
+  }, [containerRef]);
+
+  return { canScrollLeft, canScrollRight, scrollBy };
+}
+
 export default function TagChipBar({ allTags, selectedTags, onToggleTag, onClearAll }: TagChipBarProps) {
   const { t } = useI18n();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const { canScrollLeft, canScrollRight, scrollBy } = useScrollArrows(scrollRef);
 
   if (allTags.length === 0) return null;
 
   return (
-    <div>
-      <div className="flex items-center gap-1.5 mb-2">
-        <Tag className="w-3.5 h-3.5 text-gray-400" />
-        <span className="text-xs font-medium text-gray-500">{t('browse.filterTags')}</span>
-      </div>
-      <div className="flex gap-2 overflow-x-auto md:flex-wrap scrollbar-hide pb-1">
-        {selectedTags.length > 0 && (
-          <button
-            onClick={onClearAll}
-            className="text-xs text-gray-500 hover:text-red-500 flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 border border-gray-200 bg-white transition-colors"
-          >
-            <X className="w-3 h-3" />
-            {t('browse.clearFilters')}
-          </button>
-        )}
+    <div className="relative flex items-center">
+      {/* Left arrow -- desktop only, shown when canScrollLeft */}
+      {canScrollLeft && (
+        <button
+          onClick={() => scrollBy('left')}
+          className="hidden md:flex absolute left-0 z-10 w-8 h-8 items-center justify-center bg-white shadow-md rounded-full hover:bg-gray-50 transition-colors"
+        >
+          <ChevronLeft className="w-4 h-4 text-gray-600" />
+        </button>
+      )}
+
+      {/* Scroll container */}
+      <div
+        ref={scrollRef}
+        className={`flex items-center gap-2 overflow-x-auto scrollbar-hide px-1 py-1 ${
+          canScrollLeft ? 'md:pl-10' : ''
+        } ${canScrollRight ? 'md:pr-10' : ''}`}
+      >
+        {/* "All" button -- always first */}
+        <button
+          onClick={onClearAll}
+          className={`rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+            selectedTags.length === 0
+              ? 'bg-gray-900 text-white'
+              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          }`}
+        >
+          {t('browse.tagAll')}
+        </button>
+
+        {/* Tag chips */}
         {allTags.map((tag) => {
           const isActive = selectedTags.includes(tag);
           return (
             <button
               key={tag}
               onClick={() => onToggleTag(tag)}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap ${
+              className={`rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
                 isActive
-                  ? 'border-teal-500 bg-teal-500 text-white'
-                  : 'border-gray-200 bg-white text-gray-600 hover:border-teal-400 hover:bg-teal-50'
+                  ? 'bg-gray-900 text-white'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
               {tag}
@@ -48,6 +101,16 @@ export default function TagChipBar({ allTags, selectedTags, onToggleTag, onClear
           );
         })}
       </div>
+
+      {/* Right arrow -- desktop only, shown when canScrollRight */}
+      {canScrollRight && (
+        <button
+          onClick={() => scrollBy('right')}
+          className="hidden md:flex absolute right-0 z-10 w-8 h-8 items-center justify-center bg-white shadow-md rounded-full hover:bg-gray-50 transition-colors"
+        >
+          <ChevronRight className="w-4 h-4 text-gray-600" />
+        </button>
+      )}
     </div>
   );
 }
