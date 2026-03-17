@@ -181,7 +181,7 @@ Plans:
   5. Users can apply category filters to narrow rankings within a specific genre/tag
 **Plans:** 1/1 plans complete
 Plans:
-- [ ] 19-01-PLAN.md -- Data layer + ranking page UI (featured cards, list, tabs, filters)
+- [x] 19-01-PLAN.md -- Data layer + ranking page UI (featured cards, list, tabs, filters)
 
 ### Phase 20: Creator Page
 **Goal**: Users can view a public creator profile page with bio, follower count, and a grid of all their characters, and can follow creators from anywhere in the app
@@ -194,8 +194,8 @@ Plans:
   4. The "by CreatorName" text on character cards throughout the app is a clickable link that navigates to that creator's public page
 **Plans:** 2/2 plans complete
 Plans:
-- [ ] 20-01-PLAN.md -- Creator data model + /c/[slug] page with FANZA layout + character grid
-- [ ] 20-02-PLAN.md -- "by CreatorName" clickable links + follow system + sidebar integration
+- [x] 20-01-PLAN.md -- Creator data model + /c/[slug] page with FANZA layout + character grid
+- [x] 20-02-PLAN.md -- "by CreatorName" clickable links + follow system + sidebar integration
 
 ### Phase 21: History & Search Enhancement
 **Goal**: Users can browse their chat history in a YouTube-style horizontal scroll layout, apply additional filters to search results, save search conditions for reuse, and see consistent skeleton-style chat buttons across all contexts
@@ -209,8 +209,8 @@ Plans:
   5. Users can save the current search URL as a named bookmark/favorite from within the search results, and access saved searches from a visible location
 **Plans:** 2/2 plans complete
 Plans:
-- [ ] 21-01-PLAN.md -- History page with YouTube-style horizontal scroll, time-period grouping, useScrollArrows extraction
-- [ ] 21-02-PLAN.md -- Search refinement enhancement, saved searches, SkeletonButton unification
+- [x] 21-01-PLAN.md -- History page with YouTube-style horizontal scroll, time-period grouping, useScrollArrows extraction
+- [x] 21-02-PLAN.md -- Search refinement enhancement, saved searches, SkeletonButton unification
 
 ### Phase 22: Profile Foundation
 **Goal**: Users can access a redesigned profile page with a tabbed layout covering account settings, payment methods, creator-specific configuration, and service usage information
@@ -223,7 +223,10 @@ Plans:
   4. A "Payment" tab displays registered credit cards in a list with an "add card" button
   5. A "Creator Settings" tab is visible only when the user has a creator account, showing bank account info and creator display name
   6. A "Service Usage" tab shows subscription status, next billing date, and usage limits
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 22-01-PLAN.md -- Tab infrastructure + BasicInfoTab + LoginInfoTab + PaymentTab
+- [ ] 22-02-PLAN.md -- CreatorSettingsTab + ServiceUsageTab + wiring completion
 
 ### Phase 23: Profile Activity & Points
 **Goal**: Users can review their activity history (chats, comments, purchases) and view their point balances (service points and loyalty points) from within the profile page
@@ -265,8 +268,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 16.2 YouTube風UI改修 | v1.2 | 2/2 | Complete | 2026-03-17 |
 | ~~17. New Pages~~ | v1.2 | - | Superseded by v1.3 | - |
 | ~~18. Polish & Integration~~ | v1.2 | - | Superseded by v1.3 | - |
-| 19. Ranking Page | 1/1 | Complete    | 2026-03-17 | - |
-| 20. Creator Page | 2/2 | Complete    | 2026-03-17 | - |
-| 21. History & Search Enhancement | 2/2 | Complete    | 2026-03-17 | - |
-| 22. Profile Foundation | v1.3 | 0/0 | Not started | - |
+| 19. Ranking Page | v1.3 | 1/1 | Complete | 2026-03-17 |
+| 20. Creator Page | v1.3 | 2/2 | Complete | 2026-03-17 |
+| 21. History & Search Enhancement | v1.3 | 2/2 | Complete | 2026-03-17 |
+| 22. Profile Foundation | v1.3 | 0/2 | Not started | - |
 | 23. Profile Activity & Points | v1.3 | 0/0 | Not started | - |
