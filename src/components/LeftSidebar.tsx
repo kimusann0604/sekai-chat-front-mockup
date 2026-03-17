@@ -14,6 +14,10 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
+  User,
+  Bookmark,
+  ThumbsUp,
+  PlaySquare,
 } from 'lucide-react';
 
 interface LeftSidebarProps {
@@ -29,13 +33,20 @@ interface RecentChat {
   avatarUrl: string;
 }
 
-const sidebarNavItems = [
+const mainNavItems = [
   { key: 'home', href: '/', icon: Home, labelKey: 'nav.home' },
-  { key: 'favorites', href: '/mypage#favorites', icon: Heart, labelKey: 'sidebar.favorites' },
   { key: 'history', href: '#', icon: Clock, labelKey: 'sidebar.history' },
   { key: 'ranking', href: '#', icon: Trophy, labelKey: 'sidebar.ranking' },
   { key: 'shop', href: '/shop', icon: ShoppingBag, labelKey: 'nav.shop' },
   { key: 'creator', href: '/creator', icon: Palette, labelKey: 'nav.creatorStudio' },
+];
+
+const mypageSubItems = [
+  { key: 'mypage-history', href: '#', icon: Clock, labelKey: 'sidebar.history' },
+  { key: 'mypage-favorites', href: '/mypage#favorites', icon: Heart, labelKey: 'sidebar.favoritesList' },
+  { key: 'mypage-watchlater', href: '#', icon: Bookmark, labelKey: 'sidebar.watchLater' },
+  { key: 'mypage-liked', href: '#', icon: ThumbsUp, labelKey: 'sidebar.likedCharacters' },
+  { key: 'mypage-created', href: '/creator', icon: PlaySquare, labelKey: 'sidebar.createdCharacters' },
 ];
 
 export default function LeftSidebar({
@@ -73,18 +84,20 @@ export default function LeftSidebar({
     };
   }, [mobileOpen]);
 
-  const isActive = (href: string, key: string) => {
+  const isActive = (key: string) => {
     if (key === 'home') return pathname === '/' || pathname.startsWith('/user/');
     if (key === 'shop') return pathname.startsWith('/shop');
-    if (key === 'creator') return pathname.startsWith('/creator');
-    if (key === 'favorites') return pathname === '/mypage';
+    if (key === 'creator' || key === 'mypage-created') return pathname.startsWith('/creator');
+    if (key === 'mypage') return pathname === '/mypage';
+    if (key === 'mypage-favorites') return pathname === '/mypage';
     return false;
   };
 
   const NavItems = ({ showLabels }: { showLabels: boolean }) => (
     <nav className="flex flex-col gap-1 px-2">
-      {sidebarNavItems.map((item) => {
-        const active = isActive(item.href, item.key);
+      {/* Main nav */}
+      {mainNavItems.map((item) => {
+        const active = isActive(item.key);
         const Icon = item.icon;
         return (
           <Link
@@ -103,6 +116,51 @@ export default function LeftSidebar({
           </Link>
         );
       })}
+
+      {/* Divider */}
+      <div className="border-t border-gray-200 my-2" />
+
+      {/* My Page header */}
+      <Link
+        href="/mypage"
+        onClick={mobileOpen ? onMobileClose : undefined}
+        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 ${
+          isActive('mypage')
+            ? 'bg-teal-50 text-teal-600'
+            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+        } ${!showLabels ? 'justify-center' : ''}`}
+        title={!showLabels ? t('sidebar.mypage') : undefined}
+      >
+        <User className="w-5 h-5 shrink-0" />
+        {showLabels && (
+          <>
+            <span className="flex-1">{t('sidebar.mypage')}</span>
+            <ChevronRight className="w-4 h-4 text-gray-400" />
+          </>
+        )}
+      </Link>
+
+      {/* My Page sub-items */}
+      {showLabels &&
+        mypageSubItems.map((item) => {
+          const active = isActive(item.key);
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.key}
+              href={item.href}
+              onClick={mobileOpen ? onMobileClose : undefined}
+              className={`flex items-center gap-3 rounded-lg pl-6 pr-3 py-2 text-sm transition-colors duration-200 ${
+                active
+                  ? 'bg-teal-50 text-teal-600'
+                  : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+              }`}
+            >
+              <Icon className="w-5 h-5 shrink-0" />
+              <span>{t(item.labelKey)}</span>
+            </Link>
+          );
+        })}
     </nav>
   );
 
@@ -157,11 +215,13 @@ export default function LeftSidebar({
           </button>
         </div>
 
-        {/* Nav Items */}
-        <NavItems showLabels={!collapsed} />
+        {/* Scrollable content area */}
+        <div className="flex-1 overflow-y-auto">
+          <NavItems showLabels={!collapsed} />
 
-        {/* Recent Chats (only when expanded) */}
-        {!collapsed && <RecentChatsSection />}
+          {/* Recent Chats (only when expanded) */}
+          {!collapsed && <RecentChatsSection />}
+        </div>
       </aside>
 
       {/* Mobile Drawer */}
