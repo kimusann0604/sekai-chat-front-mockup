@@ -1,25 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { useSubscription, SubscriptionPlan } from '@/lib/subscription';
-import { api, Character } from '@/lib/api';
+import { ChevronRight } from 'lucide-react';
 import AuthForm from '@/components/AuthForm';
 
 /* ------------------------------------------------------------------ */
 /* Types                                                                */
 /* ------------------------------------------------------------------ */
-interface RecentChat {
-  characterId: number;
-  characterName: string;
-  characterImage: string;
-  lastMessage: string;
-  timestamp: number;
-}
-
 interface FanRank {
   nameKey: string;
   threshold: number;
@@ -64,20 +56,6 @@ const planBadgeColors: Record<SubscriptionPlan, string> = {
   premium: 'bg-teal-100 text-teal-700',
   vip: 'bg-amber-100 text-amber-700',
 };
-
-/* ------------------------------------------------------------------ */
-/* Helpers                                                              */
-/* ------------------------------------------------------------------ */
-function formatTimeAgo(timestamp: number, locale: string): string {
-  const diff = Date.now() - timestamp;
-  const minutes = Math.floor(diff / 60000);
-  if (minutes < 1) return locale === 'ja' ? '\u305F\u3063\u305F\u4ECA' : 'Just now';
-  if (minutes < 60) return locale === 'ja' ? `${minutes}\u5206\u524D` : `${minutes}m ago`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return locale === 'ja' ? `${hours}\u6642\u9593\u524D` : `${hours}h ago`;
-  const days = Math.floor(hours / 24);
-  return locale === 'ja' ? `${days}\u65E5\u524D` : `${days}d ago`;
-}
 
 /* ------------------------------------------------------------------ */
 /* Inline components                                                    */
@@ -128,36 +106,6 @@ export default function MyPage() {
   // Delete account dialog
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
-  // Recent chats
-  const [recentChats, setRecentChats] = useState<RecentChat[]>([]);
-  const [characters, setCharacters] = useState<Character[]>([]);
-
-  useEffect(() => {
-    api.getCharacters().then(setCharacters);
-  }, []);
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem('sekai_recent_chats');
-      if (stored) {
-        const parsed: RecentChat[] = JSON.parse(stored);
-        setRecentChats(parsed.sort((a, b) => b.timestamp - a.timestamp).slice(0, 5));
-      } else if (characters.length > 0) {
-        const mockRecent: RecentChat[] = characters.slice(0, 3).map((c, i) => ({
-          characterId: c.id,
-          characterName: c.name,
-          characterImage: c.thumbnailUrl || c.imageUrl,
-          lastMessage: c.tagline || '\u3053\u3093\u306B\u3061\u306F\uFF01',
-          timestamp: Date.now() - (i * 3600000),
-        }));
-        localStorage.setItem('sekai_recent_chats', JSON.stringify(mockRecent));
-        setRecentChats(mockRecent);
-      }
-    } catch {
-      // ignore parse errors
-    }
-  }, [characters]);
-
   // Fan rank calculation (same as shop page)
   const currentRankIndex = fanRanks.findIndex((r) => MOCK_CONVERSATION_COUNT < r.threshold);
   const activeRankIndex = currentRankIndex === -1 ? fanRanks.length - 1 : Math.max(0, currentRankIndex - 1);
@@ -202,14 +150,10 @@ export default function MyPage() {
         </div>
       )}
 
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center">
-          <h1 className="text-xl font-bold text-gray-900">{t('mypage.title')}</h1>
-        </div>
-      </header>
-
       <main className={`max-w-4xl mx-auto px-4 py-8 pb-28 space-y-6 ${!isLoggedIn ? 'blur-md pointer-events-none select-none' : ''}`}>
+
+        {/* Page title (non-sticky -- AppShell provides GlobalNav) */}
+        <h1 className="text-xl font-bold text-gray-900 mb-2">{t('mypage.title')}</h1>
 
         {/* ====== 1. Profile Section (enhanced) ====== */}
         <section className="card p-6">
@@ -275,38 +219,7 @@ export default function MyPage() {
           </div>
         </section>
 
-        {/* ====== 3. Recent Chats ====== */}
-        <section className="card p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">{t('mypage.recentChats.title')}</h2>
-          {recentChats.length === 0 ? (
-            <p className="text-gray-500 text-sm">{t('mypage.recentChats.empty')}</p>
-          ) : (
-            <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-1">
-              {recentChats.map((chat) => (
-                <Link
-                  key={chat.characterId}
-                  href={`/user/chat/${chat.characterId}`}
-                  className="flex-shrink-0 w-64 bg-gray-50 rounded-xl border border-gray-100 p-3 hover:shadow-md transition-shadow flex items-center gap-3"
-                >
-                  <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
-                    <img
-                      src={chat.characterImage}
-                      alt={chat.characterName}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-gray-900 truncate">{chat.characterName}</p>
-                    <p className="text-xs text-gray-500 truncate">{chat.lastMessage}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{formatTimeAgo(chat.timestamp, locale)}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {/* ====== 4. Favorite Characters (existing) ====== */}
+        {/* ====== 3. Favorite Characters ====== */}
         <section className="card p-6">
           <h2 className="text-lg font-bold text-gray-900 mb-4">{t('mypage.favorites')}</h2>
           {mockFavorites.length === 0 ? (
@@ -335,7 +248,7 @@ export default function MyPage() {
           )}
         </section>
 
-        {/* ====== 5. Chat Statistics ====== */}
+        {/* ====== 4. Chat Statistics ====== */}
         <section className="card p-6">
           <h2 className="text-lg font-bold text-gray-900 mb-4">{t('mypage.stats.title')}</h2>
 
@@ -392,28 +305,18 @@ export default function MyPage() {
           </div>
         </section>
 
-        {/* ====== 6. Creator Link ====== */}
-        <section className="rounded-2xl overflow-hidden">
-          <Link
-            href="/creator"
-            className="block bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 p-6 hover:from-purple-600 hover:via-pink-600 hover:to-rose-600 transition-all"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-bold text-white">{t('mypage.creatorLink.title')}</h2>
-                <p className="text-sm text-white/80 mt-1">{t('mypage.creatorLink.description')}</p>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <span className="text-sm font-semibold">{t('mypage.creatorLink.goToStudio')}</span>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </div>
-          </Link>
+        {/* ====== 5. Creator Link ====== */}
+        <section className="card p-4">
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-gray-600">{t('mypage.creatorLink.title')}</span>
+            <Link href="/creator" className="text-sm text-teal-600 hover:text-teal-700 font-medium flex items-center gap-1">
+              {t('mypage.creatorLink.goToStudio')}
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
         </section>
 
-        {/* ====== 7. Settings ====== */}
+        {/* ====== 6. Settings ====== */}
         <section className="card p-6">
           <h2 className="text-lg font-bold text-gray-900 mb-5">{t('mypage.settings.title')}</h2>
 
@@ -466,7 +369,7 @@ export default function MyPage() {
           </div>
         </section>
 
-        {/* ====== 8. Account ====== */}
+        {/* ====== 7. Account ====== */}
         <section className="card p-6">
           <h2 className="text-lg font-bold text-gray-900 mb-4">{t('mypage.account.title')}</h2>
 
