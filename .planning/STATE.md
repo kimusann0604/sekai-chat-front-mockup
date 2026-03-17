@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.3
 milestone_name: ランキング・履歴・検索強化・プロフィール拡張
-status: completed
-stopped_at: Completed 19-01-PLAN.md
-last_updated: "2026-03-17T12:20:02.719Z"
-last_activity: 2026-03-17 -- Phase 19 Plan 01 complete (ranking page)
+status: in-progress
+stopped_at: Completed 20-01-PLAN.md
+last_updated: "2026-03-17T12:48:52Z"
+last_activity: 2026-03-17 -- Phase 20 Plan 01 complete (creator profile page)
 progress:
   total_phases: 13
-  completed_phases: 7
+  completed_phases: 8
   total_plans: 12
-  completed_plans: 12
-  percent: 8
+  completed_plans: 13
+  percent: 16
 ---
 
 # Project State
@@ -21,21 +21,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-17)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 19: Ranking Page (v1.3 ランキング・履歴・検索強化・プロフィール拡張)
+**Current focus:** Phase 20: Creator Page (v1.3 ランキング・履歴・検索強化・プロフィール拡張)
 
 ## Current Position
 
-Phase: 19 of 23 (Ranking Page) -- first phase of v1.3
+Phase: 20 of 23 (Creator Page)
 Plan: 01 complete (1/1 plans in phase)
-Status: Phase 19 complete
-Last activity: 2026-03-17 -- Phase 19 Plan 01 complete (ranking page)
+Status: Phase 20 complete
+Last activity: 2026-03-17 -- Phase 20 Plan 01 complete (creator profile page)
 
-Progress: [=.........] 8% (v1.3)
+Progress: [==........] 16% (v1.3)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 40 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 1)
+- Total plans completed: 41 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 2)
 - Average duration: ~12 min
 - Total execution time: ~7.5 hours
 
@@ -46,7 +46,7 @@ Progress: [=.........] 8% (v1.3)
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
 | v1.2 Hashimoto v3 | 13-16.2 | 8 | Complete |
-| v1.3 Ranking etc. | 19-23 | 1/TBD | In progress |
+| v1.3 Ranking etc. | 19-23 | 2/TBD | In progress |
 
 ## Accumulated Context
 
@@ -55,6 +55,9 @@ Progress: [=.........] 8% (v1.3)
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
+- [Phase 20]: Object.entries over Map.entries for TypeScript downlevelIteration compatibility
+- [Phase 20]: Banner image reuses first character image as mock data
+- [Phase 20]: Follow button uses local useState only (no persistence yet)
 - [Phase 19]: Single-tag filter for ranking (parseAsString vs multi-tag parseAsArrayOf)
 - [Phase 19]: Creator slug unicode-aware regex for Japanese names
 - [Phase 19]: Show all creators when tag filter active (no direct creator-tag mapping in mock)
@@ -74,6 +77,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T12:12:16Z
-Stopped at: Completed 19-01-PLAN.md
-Resume file: .planning/phases/19-ranking-page/19-01-SUMMARY.md
+Last session: 2026-03-17T12:48:52Z
+Stopped at: Completed 20-01-PLAN.md
+Resume file: .planning/phases/20-creator-page/20-01-SUMMARY.md

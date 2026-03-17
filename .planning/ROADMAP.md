@@ -192,7 +192,7 @@ Plans:
   2. The creator page displays a grid of all characters by that creator, reusing the existing CharacterCard component
   3. A "Follow" button on the creator page toggles follow state, and followed creators appear in the left sidebar's dedicated section
   4. The "by CreatorName" text on character cards throughout the app is a clickable link that navigates to that creator's public page
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 Plans:
 - [ ] 20-01-PLAN.md -- Creator data model + /c/[slug] page with FANZA layout + character grid
 - [ ] 20-02-PLAN.md -- "by CreatorName" clickable links + follow system + sidebar integration
@@ -263,7 +263,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | ~~17. New Pages~~ | v1.2 | - | Superseded by v1.3 | - |
 | ~~18. Polish & Integration~~ | v1.2 | - | Superseded by v1.3 | - |
 | 19. Ranking Page | 1/1 | Complete    | 2026-03-17 | - |
-| 20. Creator Page | v1.3 | 0/2 | Not started | - |
+| 20. Creator Page | 1/2 | In Progress|  | - |
 | 21. History & Search Enhancement | v1.3 | 0/0 | Not started | - |
 | 22. Profile Foundation | v1.3 | 0/0 | Not started | - |
 | 23. Profile Activity & Points | v1.3 | 0/0 | Not started | - |

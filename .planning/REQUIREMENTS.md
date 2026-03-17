@@ -64,9 +64,9 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 
 ### Creator Page（クリエイターページ）
 
-- [ ] **CRTR-01**: 公開クリエイターページ（/c/[slug]）が存在し、FANZA/同人サークルページ的構成
-- [ ] **CRTR-02**: クリエイターページにアバター、バナー、名前、自己紹介、フォロワー数、フォローボタンがある
-- [ ] **CRTR-03**: クリエイターページにそのクリエイターの全キャラクターがグリッド表示される
+- [x] **CRTR-01**: 公開クリエイターページ（/c/[slug]）が存在し、FANZA/同人サークルページ的構成
+- [x] **CRTR-02**: クリエイターページにアバター、バナー、名前、自己紹介、フォロワー数、フォローボタンがある
+- [x] **CRTR-03**: クリエイターページにそのクリエイターの全キャラクターがグリッド表示される
 - [ ] **CRTR-04**: キャラカードの「by クリエイター名」がクリエイターページへのリンクになる
 - [ ] **CRTR-05**: ユーザーがクリエイターをフォロー登録でき、サイドメニューに表示される
 
@@ -129,9 +129,9 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 | RANK-04 | Phase 19 | Complete |
 | RANK-05 | Phase 19 | Complete |
 | RANK-06 | Phase 19 | Complete |
-| CRTR-01 | Phase 20 | Pending |
-| CRTR-02 | Phase 20 | Pending |
-| CRTR-03 | Phase 20 | Pending |
+| CRTR-01 | Phase 20 | Complete |
+| CRTR-02 | Phase 20 | Complete |
+| CRTR-03 | Phase 20 | Complete |
 | CRTR-04 | Phase 20 | Pending |
 | CRTR-05 | Phase 20 | Pending |
 | HIST-01 | Phase 21 | Pending |
