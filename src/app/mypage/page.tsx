@@ -11,6 +11,9 @@ import { LoginInfoTab } from '@/components/profile/LoginInfoTab';
 import { PaymentTab } from '@/components/profile/PaymentTab';
 import { CreatorSettingsTab } from '@/components/profile/CreatorSettingsTab';
 import { ServiceUsageTab } from '@/components/profile/ServiceUsageTab';
+import { ChatHistoryTab } from '@/components/profile/ChatHistoryTab';
+import { CommentsTab } from '@/components/profile/CommentsTab';
+import { PurchaseHistoryTab } from '@/components/profile/PurchaseHistoryTab';
 
 /* ------------------------------------------------------------------ */
 /* Constants & mock data                                                */
@@ -113,6 +116,9 @@ export default function MyPage() {
           {activeTab === 'payment' && <PaymentTab />}
           {activeTab === 'creator' && isCreator && <CreatorSettingsTab />}
           {activeTab === 'usage' && <ServiceUsageTab />}
+          {activeTab === 'chatHistory' && <ChatHistoryTab />}
+          {activeTab === 'comments' && <CommentsTab />}
+          {activeTab === 'purchases' && <PurchaseHistoryTab />}
         </div>
 
         {/* ====== Account Footer ====== */}

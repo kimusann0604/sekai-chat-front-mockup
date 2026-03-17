@@ -20,6 +20,9 @@ const tabs: TabDef[] = [
   { id: 'payment', labelKey: 'myProfile.tabs.payment' },
   { id: 'creator', labelKey: 'myProfile.tabs.creatorSettings', creatorOnly: true },
   { id: 'usage', labelKey: 'myProfile.tabs.serviceUsage' },
+  { id: 'chatHistory', labelKey: 'myProfile.tabs.chatHistory' },
+  { id: 'comments', labelKey: 'myProfile.tabs.comments' },
+  { id: 'purchases', labelKey: 'myProfile.tabs.purchases' },
 ];
 
 export function ProfileTabs({ activeTab, onTabChange, isCreator }: ProfileTabsProps) {
