@@ -225,7 +225,7 @@ Plans:
   6. A "Service Usage" tab shows subscription status, next billing date, and usage limits
 **Plans:** 2 plans
 Plans:
-- [ ] 22-01-PLAN.md -- Tab infrastructure + BasicInfoTab + LoginInfoTab + PaymentTab
+- [x] 22-01-PLAN.md -- Tab infrastructure + BasicInfoTab + LoginInfoTab + PaymentTab
 - [ ] 22-02-PLAN.md -- CreatorSettingsTab + ServiceUsageTab + wiring completion
 
 ### Phase 23: Profile Activity & Points
@@ -271,5 +271,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 19. Ranking Page | v1.3 | 1/1 | Complete | 2026-03-17 |
 | 20. Creator Page | v1.3 | 2/2 | Complete | 2026-03-17 |
 | 21. History & Search Enhancement | v1.3 | 2/2 | Complete | 2026-03-17 |
-| 22. Profile Foundation | v1.3 | 0/2 | Not started | - |
+| 22. Profile Foundation | v1.3 | 1/2 | In progress | - |
 | 23. Profile Activity & Points | v1.3 | 0/0 | Not started | - |
