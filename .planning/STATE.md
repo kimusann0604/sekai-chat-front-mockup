@@ -4,8 +4,8 @@ milestone: v1.2
 milestone_name: Hashimoto Feedback v3
 status: completed
 stopped_at: Completed 16.2-02-PLAN.md
-last_updated: "2026-03-17T09:58:43.518Z"
-last_activity: 2026-03-17 -- Completed 16.2-02 (TagChipBar rewrite + MyPage cleanup)
+last_updated: "2026-03-17T11:04:00Z"
+last_activity: 2026-03-17 -- Completed quick-16 (LeftSidebar desktop scroll fix)
 progress:
   total_phases: 8
   completed_phases: 6
@@ -113,6 +113,7 @@ None yet.
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 15 | キャラクターカードのステータスバッジをYouTube風UIに変更 | 2026-03-17 | c0d0458 | [15-youtube-ui](./quick/15-youtube-ui/) |
+| 16 | LeftSidebar desktop scroll fix -- RecentChats visibility restored | 2026-03-17 | a5b71e8 | [16-fix-leftsidebar-restore-recentchats-visi](./quick/16-fix-leftsidebar-restore-recentchats-visi/) |
 
 ### Blockers/Concerns
 
@@ -121,6 +122,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T09:58:40.307Z
-Stopped at: Completed 16.2-02-PLAN.md
+Last session: 2026-03-17T11:04:00Z
+Stopped at: Completed quick-16 (LeftSidebar desktop scroll fix)
 Resume file: None
