@@ -113,24 +113,18 @@ export default function CharacterCard({ character, mode, onDelete, t, locale = '
               </span>
             )}
 
-            {/* Status badges - thumbnail overlay (KV3-01) */}
-            {(character.isPlayed || character.isUpdated) && (
-              <div className="absolute bottom-2 left-2 flex gap-1">
-                {character.isPlayed && (
-                  <span className="bg-teal-500/90 text-white text-[10px] px-1.5 py-0.5 rounded-full flex items-center gap-0.5" title={t('browse.played')}>
-                    <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                    </svg>
-                  </span>
-                )}
-                {character.isUpdated && (
-                  <span className="bg-pink-500/90 text-white text-[10px] px-1.5 py-0.5 rounded-full flex items-center gap-0.5" title={t('browse.updated')}>
-                    <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.87 5.87 0 016 12c0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/>
-                    </svg>
-                  </span>
-                )}
+            {/* isPlayed -- YouTube watched-bar style progress bar */}
+            {character.isPlayed && (
+              <div className="absolute bottom-0 left-0 right-0 z-10">
+                <div className="h-1 w-3/4 bg-teal-500" />
               </div>
+            )}
+
+            {/* isUpdated -- NEW badge */}
+            {character.isUpdated && (
+              <span className={`absolute top-2 ${character.isFavorited ? 'right-9' : 'right-2'} bg-white text-gray-900 text-[10px] font-bold px-1.5 py-0.5 rounded-sm shadow-sm z-10`}>
+                NEW
+              </span>
             )}
           </div>
         </Link>
