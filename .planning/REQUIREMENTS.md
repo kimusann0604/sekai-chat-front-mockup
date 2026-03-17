@@ -123,42 +123,43 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 | CHAT-02 | Phase 16 | Complete |
 | CHAT-03 | Phase 16 | Complete |
 | CHAT-04 | Phase 16 | Complete |
-| PROF-01 | — | Pending |
-| PROF-02 | — | Pending |
-| PROF-03 | — | Pending |
-| PROF-04 | — | Pending |
-| PROF-05 | — | Pending |
-| PROF-06 | — | Pending |
-| PROF-07 | — | Pending |
-| PROF-08 | — | Pending |
-| PROF-09 | — | Pending |
-| PROF-10 | — | Pending |
-| PROF-11 | — | Pending |
-| RANK-01 | — | Pending |
-| RANK-02 | — | Pending |
-| RANK-03 | — | Pending |
-| RANK-04 | — | Pending |
-| RANK-05 | — | Pending |
-| RANK-06 | — | Pending |
-| CRTR-01 | — | Pending |
-| CRTR-02 | — | Pending |
-| CRTR-03 | — | Pending |
-| CRTR-04 | — | Pending |
-| CRTR-05 | — | Pending |
-| SRCH-05 | — | Pending |
-| SRCH-06 | — | Pending |
-| HIST-01 | — | Pending |
-| HIST-02 | — | Pending |
-| HIST-03 | — | Pending |
-| CHAT-05 | — | Pending |
+| RANK-01 | Phase 19 | Pending |
+| RANK-02 | Phase 19 | Pending |
+| RANK-03 | Phase 19 | Pending |
+| RANK-04 | Phase 19 | Pending |
+| RANK-05 | Phase 19 | Pending |
+| RANK-06 | Phase 19 | Pending |
+| CRTR-01 | Phase 20 | Pending |
+| CRTR-02 | Phase 20 | Pending |
+| CRTR-03 | Phase 20 | Pending |
+| CRTR-04 | Phase 20 | Pending |
+| CRTR-05 | Phase 20 | Pending |
+| HIST-01 | Phase 21 | Pending |
+| HIST-02 | Phase 21 | Pending |
+| HIST-03 | Phase 21 | Pending |
+| SRCH-05 | Phase 21 | Pending |
+| SRCH-06 | Phase 21 | Pending |
+| CHAT-05 | Phase 21 | Pending |
+| PROF-01 | Phase 22 | Pending |
+| PROF-02 | Phase 22 | Pending |
+| PROF-03 | Phase 22 | Pending |
+| PROF-04 | Phase 22 | Pending |
+| PROF-05 | Phase 22 | Pending |
+| PROF-06 | Phase 22 | Pending |
+| PROF-07 | Phase 23 | Pending |
+| PROF-08 | Phase 23 | Pending |
+| PROF-09 | Phase 23 | Pending |
+| PROF-10 | Phase 23 | Pending |
+| PROF-11 | Phase 23 | Pending |
 
 **Coverage:**
 - v1.2 requirements: 18 total (Complete)
 - v1.3 requirements: 28 total
-- Mapped to phases: 0
-- Unmapped: 28 ⚠️
+- Mapped to phases: 28/28
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-16*
 *v1.3 requirements added: 2026-03-17*
-*Last updated: 2026-03-17 after v1.3 milestone requirements definition*
+*v1.3 traceability mapped: 2026-03-17*
+*Last updated: 2026-03-17 after v1.3 roadmap creation*
