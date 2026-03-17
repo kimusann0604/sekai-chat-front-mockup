@@ -14,6 +14,7 @@ import { ServiceUsageTab } from '@/components/profile/ServiceUsageTab';
 import { ChatHistoryTab } from '@/components/profile/ChatHistoryTab';
 import { CommentsTab } from '@/components/profile/CommentsTab';
 import { PurchaseHistoryTab } from '@/components/profile/PurchaseHistoryTab';
+import { PointsSection } from '@/components/profile/PointsSection';
 
 /* ------------------------------------------------------------------ */
 /* Constants & mock data                                                */
@@ -101,6 +102,9 @@ export default function MyPage() {
             </div>
           </div>
         </section>
+
+        {/* ====== Points Section (prominently above tabs) ====== */}
+        <PointsSection />
 
         {/* ====== Tab Bar ====== */}
         <ProfileTabs
