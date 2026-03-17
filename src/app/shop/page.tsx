@@ -220,6 +220,25 @@ export default function ShopPage() {
           <h2 className="text-xl font-bold text-gray-900 mb-2">{t('shop.gifts.title')}</h2>
           <p className="text-gray-500 mb-6">{t('shop.gifts.subtitle')}</p>
 
+          {/* Gift merit summary (KV3-02) */}
+          <div className="bg-teal-50 rounded-xl p-4 mb-6">
+            <p className="text-sm font-medium text-teal-800 mb-2">{t('shop.giftMerit.sectionTitle')}</p>
+            <ul className="space-y-1 text-sm text-teal-700">
+              <li className="flex items-center gap-2">
+                <span className="text-teal-500">&#x2714;</span>
+                {t('shop.giftMerit.relationship')}
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-teal-500">&#x2714;</span>
+                {t('shop.giftMerit.specialReactions')}
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-teal-500">&#x2714;</span>
+                {t('shop.giftMerit.fanRankBoost')}
+              </li>
+            </ul>
+          </div>
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {giftItems.map((gift) => (
               <div
@@ -388,13 +407,30 @@ export default function ShopPage() {
           )}
         </section>
 
-        {/* ---- Legal Footer ---- */}
+        {/* ---- Payment Disclaimers (KV3-04) ---- */}
+        <section className="mb-14">
+          <h2 className="text-xl font-bold text-gray-900 mb-4">{t('shop.paymentDisclaimer.title')}</h2>
+          <div className="bg-gray-50 rounded-xl p-6 space-y-3 text-sm text-gray-600">
+            <p>{t('shop.paymentDisclaimer.minorConsent')}</p>
+            <p>{t('shop.paymentDisclaimer.vatIncluded')}</p>
+            <p>{t('shop.paymentDisclaimer.noSubjectiveRefund')}</p>
+            <p>{t('shop.paymentDisclaimer.refundWindow')}</p>
+            <p>{t('shop.paymentDisclaimer.productExpiry')}</p>
+            <p>{t('shop.paymentDisclaimer.membershipRefund')}</p>
+            <p>{t('shop.paymentDisclaimer.autoRenewal')}</p>
+            <p>{t('shop.paymentDisclaimer.renewalPolicy')}</p>
+            <p>{t('shop.paymentDisclaimer.contactSupport')}</p>
+          </div>
+        </section>
+
+        {/* ---- Legal Footer (KV3-03 enhanced) ---- */}
         <footer className="border-t border-gray-200 pt-6 pb-4">
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-gray-400">
-            <a href="/terms" className="hover:text-gray-600 transition-colors">{t('shop.legal.terms')}</a>
-            <a href="/tokushoho" className="hover:text-gray-600 transition-colors">{t('shop.legal.tokushoho')}</a>
-            <a href="/payment-notice" className="hover:text-gray-600 transition-colors">{t('shop.legal.paymentNotice')}</a>
-            <a href="/privacy" className="hover:text-gray-600 transition-colors">{t('shop.legal.privacy')}</a>
+          <p className="text-xs font-medium text-gray-500 text-center mb-3">{t('shop.legal.sectionTitle')}</p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-500">
+            <a href="/terms" className="hover:text-teal-600 underline underline-offset-2 transition-colors">{t('shop.legal.terms')}</a>
+            <a href="/tokushoho" className="hover:text-teal-600 underline underline-offset-2 transition-colors">{t('shop.legal.tokushoho')}</a>
+            <a href="/payment-notice" className="hover:text-teal-600 underline underline-offset-2 transition-colors">{t('shop.legal.paymentNotice')}</a>
+            <a href="/privacy" className="hover:text-teal-600 underline underline-offset-2 transition-colors">{t('shop.legal.privacy')}</a>
           </div>
         </footer>
       </div>

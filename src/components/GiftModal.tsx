@@ -149,6 +149,15 @@ export default function GiftModal({ gift, t, onClose }: GiftModalProps) {
                 <span className="text-lg font-bold text-gray-900">&yen;{gift.price.toLocaleString()}</span>
               </div>
             </div>
+            {/* Gift benefit description (KV3-02) */}
+            <div className="bg-teal-50 rounded-lg p-3 mb-4">
+              <p className="text-xs font-medium text-teal-800 mb-1.5">{t('shop.giftMerit.sectionTitle')}</p>
+              <ul className="space-y-0.5 text-xs text-teal-700">
+                <li>&#x2714; {t('shop.giftMerit.relationship')}</li>
+                <li>&#x2714; {t('shop.giftMerit.specialReactions')}</li>
+                <li>&#x2714; {t('shop.giftMerit.fanRankBoost')}</li>
+              </ul>
+            </div>
             {/* Payment notice */}
             <div className="text-xs text-gray-400 mb-4 space-y-1">
               <p>{t('shop.paymentNotice.refundPolicy')}</p>
