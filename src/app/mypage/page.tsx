@@ -14,6 +14,8 @@ import { ServiceUsageTab } from '@/components/profile/ServiceUsageTab';
 import { ChatHistoryTab } from '@/components/profile/ChatHistoryTab';
 import { CommentsTab } from '@/components/profile/CommentsTab';
 import { PurchaseHistoryTab } from '@/components/profile/PurchaseHistoryTab';
+import { FavoritesTab } from '@/components/profile/FavoritesTab';
+import { LikedTab } from '@/components/profile/LikedTab';
 import { PointsSection } from '@/components/profile/PointsSection';
 
 /* ------------------------------------------------------------------ */
@@ -121,6 +123,8 @@ export default function MyPage() {
           {activeTab === 'creator' && isCreator && <CreatorSettingsTab />}
           {activeTab === 'usage' && <ServiceUsageTab />}
           {activeTab === 'chatHistory' && <ChatHistoryTab />}
+          {activeTab === 'favorites' && <FavoritesTab />}
+          {activeTab === 'liked' && <LikedTab />}
           {activeTab === 'comments' && <CommentsTab />}
           {activeTab === 'purchases' && <PurchaseHistoryTab />}
         </div>

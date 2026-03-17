@@ -21,6 +21,8 @@ const tabs: TabDef[] = [
   { id: 'creator', labelKey: 'myProfile.tabs.creatorSettings', creatorOnly: true },
   { id: 'usage', labelKey: 'myProfile.tabs.serviceUsage' },
   { id: 'chatHistory', labelKey: 'myProfile.tabs.chatHistory' },
+  { id: 'favorites', labelKey: 'myProfile.tabs.favorites' },
+  { id: 'liked', labelKey: 'myProfile.tabs.liked' },
   { id: 'comments', labelKey: 'myProfile.tabs.comments' },
   { id: 'purchases', labelKey: 'myProfile.tabs.purchases' },
 ];
