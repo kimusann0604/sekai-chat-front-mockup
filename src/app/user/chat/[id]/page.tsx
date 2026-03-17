@@ -11,7 +11,9 @@ import { useSubscription } from '@/lib/subscription';
 import { usePurchaseHistory } from '@/lib/purchase';
 import AuthForm from '@/components/AuthForm';
 import ChatInterface from '@/components/ChatInterface';
-import { ArrowLeft, User, Heart, ThumbsUp, MessageCircle, Info, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, User, Heart, ThumbsUp, MessageCircle, Info, ShoppingBag, X } from 'lucide-react';
+
+type BottomPanelMode = 'none' | 'intro' | 'comments';
 
 export default function ChatPage() {
   const params = useParams();
@@ -29,11 +31,14 @@ export default function ChatPage() {
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [isFavorited, setIsFavorited] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
-  const [showCommentSection, setShowCommentSection] = useState(false);
+  const [bottomPanel, setBottomPanel] = useState<BottomPanelMode>('none');
   const [commentText, setCommentText] = useState('');
   const [postedComments, setPostedComments] = useState<string[]>([]);
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [showInfoSection, setShowInfoSection] = useState(false);
+
+  const togglePanel = (target: 'intro' | 'comments') => {
+    setBottomPanel(prev => prev === target ? 'none' : target);
+  };
 
   // Unlock popup states
   const [showUnlockPopup, setShowUnlockPopup] = useState(false);
@@ -188,9 +193,9 @@ export default function ChatPage() {
 
         {/* Comment toggle */}
         <button
-          onClick={() => setShowCommentSection(!showCommentSection)}
-          className={`bg-black/20 backdrop-blur-md border border-white/30 hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5 ${
-            showCommentSection ? 'text-teal-400' : 'text-white'
+          onClick={() => togglePanel('comments')}
+          className={`backdrop-blur-md border border-white/30 hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5 ${
+            bottomPanel === 'comments' ? 'bg-white/40 text-teal-400' : 'bg-black/20 text-white'
           }`}
           title={t('user.chat.comment')}
         >
@@ -199,9 +204,9 @@ export default function ChatPage() {
 
         {/* Info toggle */}
         <button
-          onClick={() => setShowInfoSection(!showInfoSection)}
-          className={`bg-black/20 backdrop-blur-md border border-white/30 hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5 ${
-            showInfoSection ? 'text-teal-400' : 'text-white'
+          onClick={() => togglePanel('intro')}
+          className={`backdrop-blur-md border border-white/30 hover:bg-black/30 transition-all duration-200 rounded-full shadow-lg p-2.5 ${
+            bottomPanel === 'intro' ? 'bg-white/40 text-teal-400' : 'bg-black/20 text-white'
           }`}
           title={t('chat.characterInfo.title')}
         >
@@ -271,131 +276,179 @@ export default function ChatPage() {
         )}
       </div>
 
-      {/* Character Info - scroll down to see */}
-      <div className="bg-white border-t border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
-
-          {/* Section header */}
-          <div className="text-center">
-            <h2 className="text-xl font-bold text-gray-900">{t('chat.characterInfo.title')}</h2>
-            <p className="text-sm text-gray-500 mt-1">{t('chat.characterInfo.subtitle')}</p>
+      {/* Bottom panel -- character intro or comments (mutual exclusion) */}
+      {bottomPanel !== 'none' && (
+        <div
+          className="fixed bottom-0 left-0 right-0 z-20 bg-white border-t border-gray-200 max-h-[60vh] overflow-y-auto shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]"
+          style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+        >
+          {/* Panel header with title + close button */}
+          <div className="sticky top-0 bg-white border-b border-gray-100 px-4 py-3 flex justify-between items-center z-10">
+            <h3 className="font-semibold text-gray-900 text-sm">
+              {bottomPanel === 'intro' ? t('chat.characterInfo.title') : t('user.chat.comment')}
+            </h3>
+            <button onClick={() => setBottomPanel('none')} className="text-gray-400 hover:text-gray-600 p-1">
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
-          {/* Hero - character image + basic info */}
-          <div className="flex flex-col md:flex-row gap-6">
-            <div className="w-full md:w-1/2">
-              <div className="relative aspect-[3/4] max-h-[400px] md:max-h-none rounded-2xl overflow-hidden bg-white shadow-sm">
-                <Image src={character.imageUrl} alt={character.name} fill className="object-cover object-top" unoptimized />
-              </div>
-            </div>
-            <div className="w-full md:w-1/2 flex flex-col justify-center">
-              {/* Creator name + verified badge */}
-              {character.creatorName && (
-                <div className="flex items-center gap-1.5 mb-2">
-                  <p className="text-xs text-gray-500">by {character.creatorName}</p>
-                  {character.isVerifiedCreator && (
-                    <span className="inline-flex items-center gap-0.5 text-amber-600">
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 15l-4-4 1.41-1.41L11 13.17l5.59-5.59L18 9l-7 7z" />
-                      </svg>
-                      <span className="text-xs font-medium">{t('profile.verified')}</span>
-                    </span>
+          {/* Character intro content */}
+          {bottomPanel === 'intro' && (
+            <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+              {/* Hero - character image + basic info */}
+              <div className="flex flex-col md:flex-row gap-6">
+                <div className="w-full md:w-1/2">
+                  <div className="relative aspect-[3/4] max-h-[400px] md:max-h-none rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <Image src={character.imageUrl} alt={character.name} fill className="object-cover object-top" unoptimized />
+                  </div>
+                </div>
+                <div className="w-full md:w-1/2 flex flex-col justify-center">
+                  {/* Creator name + verified badge */}
+                  {character.creatorName && (
+                    <div className="flex items-center gap-1.5 mb-2">
+                      <p className="text-xs text-gray-500">by {character.creatorName}</p>
+                      {character.isVerifiedCreator && (
+                        <span className="inline-flex items-center gap-0.5 text-amber-600">
+                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 15l-4-4 1.41-1.41L11 13.17l5.59-5.59L18 9l-7 7z" />
+                          </svg>
+                          <span className="text-xs font-medium">{t('profile.verified')}</span>
+                        </span>
+                      )}
+                    </div>
                   )}
-                </div>
-              )}
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">{character.name}</h3>
-              {character.tagline && <p className="text-base text-gray-600 mb-4">{character.tagline}</p>}
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">{character.name}</h3>
+                  {character.tagline && <p className="text-base text-gray-600 mb-4">{character.tagline}</p>}
 
-              {/* Tags */}
-              {character.tags && character.tags.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {character.tags.map(tag => (
-                    <span key={tag} className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">{tag}</span>
-                  ))}
-                </div>
-              )}
+                  {/* Tags */}
+                  {character.tags && character.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {character.tags.map(tag => (
+                        <span key={tag} className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">{tag}</span>
+                      ))}
+                    </div>
+                  )}
 
-              {/* Social stats */}
-              <div className="flex items-center gap-4 text-sm text-gray-500">
-                <div className="flex items-center gap-1">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-                  <span>{(character.viewCount ?? 0).toLocaleString()}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
-                  <span>{(character.likeCount ?? 0).toLocaleString()}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                  <span>{(character.commentCount ?? 0).toLocaleString()}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Personality & Backstory cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-gray-50 rounded-2xl p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.personality')}</h3>
-              <p className="text-gray-600 leading-relaxed">{character.personality}</p>
-            </div>
-            <div className="bg-gray-50 rounded-2xl p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.backstory')}</h3>
-              <p className="text-gray-600 leading-relaxed">{character.profile}</p>
-            </div>
-            {character.extendedSettings && (
-              <div className="bg-gray-50 rounded-2xl p-6 md:col-span-2">
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.extendedSettings')}</h3>
-                <p className="text-gray-600 leading-relaxed">{character.extendedSettings}</p>
-              </div>
-            )}
-          </div>
-
-          {/* Pricing section */}
-          <div>
-            <h3 className="text-xl font-bold text-gray-900 mb-4">{t('profile.pricingTitle')}</h3>
-            {character.priceType === 'paid' ? (
-              <div className="max-w-md">
-                {isCharacterPurchased(character.id) || (character.unlockTiers
-                  ? character.unlockTiers.every(t => isTierUnlocked(character.id, t.id) || t.isUnlocked)
-                  : isTierUnlocked(character.id, 'simple')
-                ) ? (
-                  <div className="border-2 border-teal-200 bg-teal-50 rounded-2xl p-6 flex items-center gap-3">
-                    <svg className="w-6 h-6 text-teal-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    <div>
-                      <h4 className="text-lg font-bold text-gray-900">{t('characterInfo.purchased')}</h4>
-                      <p className="text-sm text-gray-500">{t('profile.paidAccessDesc')}</p>
+                  {/* Social stats */}
+                  <div className="flex items-center gap-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                      <span>{(character.viewCount ?? 0).toLocaleString()}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+                      <span>{(character.likeCount ?? 0).toLocaleString()}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+                      <span>{(character.commentCount ?? 0).toLocaleString()}</span>
                     </div>
                   </div>
-                ) : (
-                  <div className="border-2 border-teal-500 rounded-2xl p-6">
-                    <h4 className="text-lg font-bold text-gray-900 mb-2">{t('profile.paidAccess')}</h4>
-                    {character.price != null && (
-                      <p className="text-3xl font-bold text-gray-900 mb-2">&yen;{character.price.toLocaleString()}</p>
-                    )}
-                    <p className="text-sm text-gray-500 mb-4">{t('profile.paidAccessDesc')}</p>
-                    <button
-                      onClick={() => setShowUnlockPopup(true)}
-                      className="w-full py-3 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold rounded-xl transition-all"
-                    >
-                      {t('profile.unlockAccess')}
-                    </button>
+                </div>
+              </div>
+
+              {/* Personality & Backstory cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-gray-50 rounded-2xl p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.personality')}</h3>
+                  <p className="text-gray-600 leading-relaxed">{character.personality}</p>
+                </div>
+                <div className="bg-gray-50 rounded-2xl p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.backstory')}</h3>
+                  <p className="text-gray-600 leading-relaxed">{character.profile}</p>
+                </div>
+                {character.extendedSettings && (
+                  <div className="bg-gray-50 rounded-2xl p-6 md:col-span-2">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('profile.extendedSettings')}</h3>
+                    <p className="text-gray-600 leading-relaxed">{character.extendedSettings}</p>
                   </div>
                 )}
               </div>
-            ) : (
-              <div className="max-w-md">
-                <div className="border border-gray-200 rounded-2xl p-6">
-                  <h4 className="text-lg font-bold text-gray-900 mb-2">{t('browse.free')}</h4>
-                  <p className="text-sm text-gray-500">{t('profile.freePreviewDesc')}</p>
-                </div>
+
+              {/* Pricing section */}
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4">{t('profile.pricingTitle')}</h3>
+                {character.priceType === 'paid' ? (
+                  <div className="max-w-md">
+                    {isCharacterPurchased(character.id) || (character.unlockTiers
+                      ? character.unlockTiers.every(t => isTierUnlocked(character.id, t.id) || t.isUnlocked)
+                      : isTierUnlocked(character.id, 'simple')
+                    ) ? (
+                      <div className="border-2 border-teal-200 bg-teal-50 rounded-2xl p-6 flex items-center gap-3">
+                        <svg className="w-6 h-6 text-teal-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                        </svg>
+                        <div>
+                          <h4 className="text-lg font-bold text-gray-900">{t('characterInfo.purchased')}</h4>
+                          <p className="text-sm text-gray-500">{t('profile.paidAccessDesc')}</p>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="border-2 border-teal-500 rounded-2xl p-6">
+                        <h4 className="text-lg font-bold text-gray-900 mb-2">{t('profile.paidAccess')}</h4>
+                        {character.price != null && (
+                          <p className="text-3xl font-bold text-gray-900 mb-2">&yen;{character.price.toLocaleString()}</p>
+                        )}
+                        <p className="text-sm text-gray-500 mb-4">{t('profile.paidAccessDesc')}</p>
+                        <button
+                          onClick={() => setShowUnlockPopup(true)}
+                          className="w-full py-3 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold rounded-xl transition-all"
+                        >
+                          {t('profile.unlockAccess')}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="max-w-md">
+                    <div className="border border-gray-200 rounded-2xl p-6">
+                      <h4 className="text-lg font-bold text-gray-900 mb-2">{t('browse.free')}</h4>
+                      <p className="text-sm text-gray-500">{t('profile.freePreviewDesc')}</p>
+                    </div>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+            </div>
+          )}
+
+          {/* Comments content */}
+          {bottomPanel === 'comments' && (
+            <div className="px-4 py-4 space-y-3">
+              {/* Comment preview */}
+              {character.commentPreview && (
+                <div className="bg-gray-50 rounded-lg p-3">
+                  <p className="text-sm text-gray-600">{character.commentPreview}</p>
+                </div>
+              )}
+              {/* Posted comments */}
+              {postedComments.map((comment, index) => (
+                <div key={index} className="bg-teal-50 rounded-lg p-3">
+                  <p className="text-sm text-gray-700">{comment}</p>
+                </div>
+              ))}
+              {/* Comment input with send button */}
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={commentText}
+                  onChange={(e) => setCommentText(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') handleSendComment(); }}
+                  placeholder={t('user.chat.commentPlaceholder')}
+                  className="input-field flex-1 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={handleSendComment}
+                  disabled={!commentText.trim()}
+                  className="px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-600 text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {t('user.chat.commentSend')}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      </div>
+      )}
 
       {/* Paywall overlay - blurred background with character avatar */}
       {showPaywall && (
