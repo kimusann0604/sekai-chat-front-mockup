@@ -1,12 +1,20 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import GlobalNav from '@/components/GlobalNav';
 import LeftSidebar from '@/components/LeftSidebar';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const pathname = usePathname();
+  const isChatPage = pathname.startsWith('/user/chat/');
+
+  // Chat pages use full-viewport immersive mode -- no shell chrome
+  if (isChatPage) {
+    return <main className="min-h-screen">{children}</main>;
+  }
 
   return (
     <>

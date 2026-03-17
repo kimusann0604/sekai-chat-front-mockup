@@ -107,7 +107,7 @@ export default function ChatInterface({ character, locale, onToggleLocale, t, on
   };
 
   return (
-    <div className="relative flex flex-col h-[calc(100dvh-16rem)] md:h-[calc(100dvh-8rem)] min-h-[400px]">
+    <div className="relative flex flex-col h-dvh min-h-[400px]">
       {/* Center-aligned novel game layout */}
       <div className="flex-1 flex flex-col w-full relative">
         {/* Chat log toggle button */}

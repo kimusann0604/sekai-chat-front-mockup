@@ -49,6 +49,10 @@ const tabs = [
 
 export default function MobileTabBar() {
   const pathname = usePathname();
+
+  // Hide tab bar on immersive chat pages
+  if (pathname.startsWith('/user/chat/')) return null;
+
   const { t } = useI18n();
 
   const isActive = (href: string, key: string) => {
