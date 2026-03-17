@@ -103,7 +103,10 @@ Plans:
   2. Actions (back, profile, favorite, like, comment, shop) appear as translucent floating skeleton-style buttons overlaid on the chat area
   3. Character introduction is collapsed by default; tapping a button expands it below the chat viewport
   4. Comments section appears below the chat and is toggled mutually exclusively with character intro (only one visible at a time, both can be hidden)
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 16-01-PLAN.md -- Shell hiding + header removal + floating skeleton-style action buttons
+- [ ] 16-02-PLAN.md -- Collapsible character intro panel + comments bottom panel + mutual exclusion toggle
 
 ### Phase 17: New Pages
 **Goal**: Users can access a comprehensive tabbed profile page, browse a public creator page with character grid and follow functionality, and view full rankings on a dedicated page
@@ -150,6 +153,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 13. Layout Foundation | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Search Consolidation | v1.2 | Complete    | 2026-03-16 | 2026-03-16 |
 | 15. Homepage Simplification | 1/1 | Complete    | 2026-03-16 | - |
-| 16. Chat Immersion | v1.2 | 0/0 | Not started | - |
+| 16. Chat Immersion | v1.2 | 0/2 | Not started | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
 | 18. Polish & Integration | v1.2 | 0/0 | Not started | - |
