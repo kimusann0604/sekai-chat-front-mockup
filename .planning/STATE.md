@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.3
 milestone_name: ランキング・履歴・検索強化・プロフィール拡張
-status: completed
-stopped_at: Completed 20-02-PLAN.md
-last_updated: "2026-03-17T13:02:50.342Z"
-last_activity: 2026-03-17 -- Phase 20 Plan 02 complete (creator links & follow system)
+status: in-progress
+stopped_at: Completed 21-01-PLAN.md
+last_updated: "2026-03-17T13:28:27Z"
+last_activity: 2026-03-17 -- Phase 21 Plan 01 complete (history page with horizontal scroll)
 progress:
   total_phases: 13
   completed_phases: 8
-  total_plans: 14
-  completed_plans: 14
-  percent: 20
+  total_plans: 16
+  completed_plans: 16
+  percent: 98
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-17)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 20 complete, ready for Phase 21 (v1.3 ランキング・履歴・検索強化・プロフィール拡張)
+**Current focus:** Phase 21 Plan 01 complete, ready for next plan in phase 21
 
 ## Current Position
 
-Phase: 20 of 23 (Creator Page)
-Plan: 02 complete (2/2 plans in phase)
-Status: Phase 20 complete
-Last activity: 2026-03-17 -- Phase 20 Plan 02 complete (creator links & follow system)
+Phase: 21 of 23 (History & Search Enhancement)
+Plan: 01 complete (1/? plans in phase)
+Status: Phase 21 in progress
+Last activity: 2026-03-17 -- Phase 21 Plan 01 complete (history page with horizontal scroll)
 
-Progress: [==........] 20% (v1.3)
+Progress: [██████████] 98% (v1.3)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 42 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 3)
+- Total plans completed: 43 (v1.0: 19, v1.1: 12, v1.2: 8, v1.3: 4)
 - Average duration: ~11 min
-- Total execution time: ~7.6 hours
+- Total execution time: ~7.7 hours
 
 **By Milestone:**
 
@@ -46,7 +46,7 @@ Progress: [==........] 20% (v1.3)
 | v1.0 MVP | 1-8 | 19 | Complete |
 | v1.1 Feedback v2 | 9-12 | 12 | Complete |
 | v1.2 Hashimoto v3 | 13-16.2 | 8 | Complete |
-| v1.3 Ranking etc. | 19-23 | 3/TBD | In progress |
+| v1.3 Ranking etc. | 19-23 | 4/TBD | In progress |
 
 ## Accumulated Context
 
@@ -55,6 +55,9 @@ Progress: [==........] 20% (v1.3)
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
+- [Phase 21]: Extracted useScrollArrows as reusable hook for cross-component scroll arrow logic
+- [Phase 21]: HistoryCard uses aspect-video thumbnail ratio for YouTube-style layout
+- [Phase 21]: Added isActive handler for history route sidebar highlighting
 - [Phase 20]: Object.entries over Map.entries for TypeScript downlevelIteration compatibility
 - [Phase 20]: Banner image reuses first character image as mock data
 - [Phase 20]: Follow button now persists to localStorage via sekai_followed_creators key
@@ -79,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T12:56:42Z
-Stopped at: Completed 20-02-PLAN.md
-Resume file: .planning/phases/20-creator-page/20-02-SUMMARY.md
+Last session: 2026-03-17T13:28:27Z
+Stopped at: Completed 21-01-PLAN.md
+Resume file: .planning/phases/21-history-search-enhancement/21-01-SUMMARY.md

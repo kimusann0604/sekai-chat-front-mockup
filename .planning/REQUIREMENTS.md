@@ -77,9 +77,9 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 
 ### History（履歴）
 
-- [ ] **HIST-01**: 履歴ページがYouTube風の横スクロールカード形式で表示される
-- [ ] **HIST-02**: 各セクションに「すべて表示」ボタンがある
-- [ ] **HIST-03**: 横スクロールに左右ナビゲーション矢印がある
+- [x] **HIST-01**: 履歴ページがYouTube風の横スクロールカード形式で表示される
+- [x] **HIST-02**: 各セクションに「すべて表示」ボタンがある
+- [x] **HIST-03**: 横スクロールに左右ナビゲーション矢印がある
 
 ### Chat（チャット改善）
 
@@ -134,9 +134,9 @@ Requirements for v1.3: ランキング・履歴・検索強化・プロフィー
 | CRTR-03 | Phase 20 | Complete |
 | CRTR-04 | Phase 20 | Complete |
 | CRTR-05 | Phase 20 | Complete |
-| HIST-01 | Phase 21 | Pending |
-| HIST-02 | Phase 21 | Pending |
-| HIST-03 | Phase 21 | Pending |
+| HIST-01 | Phase 21 | Complete |
+| HIST-02 | Phase 21 | Complete |
+| HIST-03 | Phase 21 | Complete |
 | SRCH-05 | Phase 21 | Pending |
 | SRCH-06 | Phase 21 | Pending |
 | CHAT-05 | Phase 21 | Pending |

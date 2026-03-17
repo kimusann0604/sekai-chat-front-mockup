@@ -207,7 +207,7 @@ Plans:
   3. Horizontal scroll rows have left/right navigation arrows that appear on desktop hover
   4. On the search results page, users can apply additional refinement filters (sort, price range, tags) without losing the original search query
   5. Users can save the current search URL as a named bookmark/favorite from within the search results, and access saved searches from a visible location
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 Plans:
 - [ ] 21-01-PLAN.md -- History page with YouTube-style horizontal scroll, time-period grouping, useScrollArrows extraction
 - [ ] 21-02-PLAN.md -- Search refinement enhancement, saved searches, SkeletonButton unification
@@ -267,6 +267,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | ~~18. Polish & Integration~~ | v1.2 | - | Superseded by v1.3 | - |
 | 19. Ranking Page | 1/1 | Complete    | 2026-03-17 | - |
 | 20. Creator Page | 2/2 | Complete    | 2026-03-17 | - |
-| 21. History & Search Enhancement | v1.3 | 0/2 | Planned | - |
+| 21. History & Search Enhancement | 1/2 | In Progress|  | - |
 | 22. Profile Foundation | v1.3 | 0/0 | Not started | - |
 | 23. Profile Activity & Points | v1.3 | 0/0 | Not started | - |
