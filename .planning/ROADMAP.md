@@ -226,7 +226,7 @@ Plans:
 **Plans:** 2/2 plans complete
 Plans:
 - [x] 22-01-PLAN.md -- Tab infrastructure + BasicInfoTab + LoginInfoTab + PaymentTab
-- [ ] 22-02-PLAN.md -- CreatorSettingsTab + ServiceUsageTab + wiring completion
+- [x] 22-02-PLAN.md -- CreatorSettingsTab + ServiceUsageTab + wiring completion
 
 ### Phase 23: Profile Activity & Points
 **Goal**: Users can review their activity history (chats, comments, purchases) and view their point balances (service points and loyalty points) from within the profile page
@@ -239,7 +239,10 @@ Plans:
   4. Service point balance is displayed prominently in the profile header or a dedicated section, showing current balance
   5. Loyalty point (T-point style) balance and recent earn/spend history are displayed in a dedicated section with clear labeling
 
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 23-01-PLAN.md -- ChatHistoryTab + CommentsTab + PurchaseHistoryTab (activity history tabs)
+- [ ] 23-02-PLAN.md -- PointsSection (service points + loyalty points with history)
 
 ## Progress
 
@@ -271,5 +274,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 19. Ranking Page | v1.3 | 1/1 | Complete | 2026-03-17 |
 | 20. Creator Page | v1.3 | 2/2 | Complete | 2026-03-17 |
 | 21. History & Search Enhancement | v1.3 | 2/2 | Complete | 2026-03-17 |
-| 22. Profile Foundation | 2/2 | Complete    | 2026-03-17 | - |
-| 23. Profile Activity & Points | v1.3 | 0/0 | Not started | - |
+| 22. Profile Foundation | v1.3 | 2/2 | Complete | 2026-03-17 |
+| 23. Profile Activity & Points | v1.3 | 0/2 | Not started | - |
