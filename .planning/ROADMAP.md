@@ -60,7 +60,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 ### v1.3 ランキング・履歴・検索強化・プロフィール拡張 (In Progress)
 
 - [x] **Phase 19: Ranking Page** - ランキング専用ページ: TOP1-3フィーチャーカード、TOP4-20リスト、期間/カテゴリ切替 (completed 2026-03-17)
-- [ ] **Phase 20: Creator Page** - 公開クリエイターページ: プロフィール、キャラグリッド、フォロー機能、カードからのリンク
+- [x] **Phase 20: Creator Page** - 公開クリエイターページ: プロフィール、キャラグリッド、フォロー機能、カードからのリンク (completed 2026-03-17)
 - [ ] **Phase 21: History & Search Enhancement** - 履歴YouTube風UI、検索追加フィルター、検索条件保存、チャットボタン統一
 - [ ] **Phase 22: Profile Foundation** - プロフィールタブレイアウト、基本情報/ログイン/カード/クリエイター設定/サービス利用
 - [ ] **Phase 23: Profile Activity & Points** - チャット/コメント/購入履歴タブ、サービスポイント、ロイヤリティポイント
@@ -192,7 +192,7 @@ Plans:
   2. The creator page displays a grid of all characters by that creator, reusing the existing CharacterCard component
   3. A "Follow" button on the creator page toggles follow state, and followed creators appear in the left sidebar's dedicated section
   4. The "by CreatorName" text on character cards throughout the app is a clickable link that navigates to that creator's public page
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
 - [ ] 20-01-PLAN.md -- Creator data model + /c/[slug] page with FANZA layout + character grid
 - [ ] 20-02-PLAN.md -- "by CreatorName" clickable links + follow system + sidebar integration
@@ -263,7 +263,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | ~~17. New Pages~~ | v1.2 | - | Superseded by v1.3 | - |
 | ~~18. Polish & Integration~~ | v1.2 | - | Superseded by v1.3 | - |
 | 19. Ranking Page | 1/1 | Complete    | 2026-03-17 | - |
-| 20. Creator Page | 1/2 | In Progress|  | - |
+| 20. Creator Page | 2/2 | Complete   | 2026-03-17 | - |
 | 21. History & Search Enhancement | v1.3 | 0/0 | Not started | - |
 | 22. Profile Foundation | v1.3 | 0/0 | Not started | - |
 | 23. Profile Activity & Points | v1.3 | 0/0 | Not started | - |
