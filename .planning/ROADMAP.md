@@ -108,6 +108,25 @@ Plans:
 - [x] 16-01-PLAN.md -- Shell hiding + header removal + floating skeleton-style action buttons
 - [x] 16-02-PLAN.md -- Collapsible character intro panel + comments bottom panel + mutual exclusion toggle
 
+### Phase 16.2: YouTube風UI改修 - 検索サジェスト、TagChipBar横スクロール化、マイページ整理 (INSERTED)
+
+**Goal:** The search bar shows YouTube-style focus suggestions (recent searches + trending), the TagChipBar renders as a YouTube-style horizontal scroll bar with "All" button and scroll arrows, and MyPage is cleaned up with redundant sections removed
+**Requirements**: YT-01, YT-02, YT-03, YT-04, YT-05, YT-06, YT-07
+**Depends on:** Phase 16
+**Success Criteria** (what must be TRUE):
+  1. Focusing the empty search bar opens a dropdown with "Recent Searches" (localStorage-backed) and "Trending Searches" sections
+  2. Search history items can be individually deleted or cleared all at once, and persist across page refreshes
+  3. TagChipBar displays as a horizontal scroll bar with "All" reset button on the left and scroll arrows on desktop
+  4. Selected tags show dark background, unselected show light background (YouTube-style pill colors)
+  5. TagChipBar is integrated into the sticky filter bar below GlobalNav as a unified container
+  6. MyPage has no "Recent Chats" section and the Creator Studio link is a simple text link
+  7. MyPage has no redundant sticky header (AppShell provides GlobalNav)
+**Plans:** 2 plans
+
+Plans:
+- [ ] 16.2-01-PLAN.md -- Search focus-state enhancement (useSearchHistory hook + SearchDropdown two-mode + GlobalNav wiring)
+- [ ] 16.2-02-PLAN.md -- TagChipBar YouTube-style rewrite + homepage sticky integration + MyPage cleanup
+
 ### Phase 16.1: Komine v3 Feedback (INSERTED)
 
 **Goal:** Character cards express played/updated status via compact thumbnail overlay badges instead of text rows, and the shop page provides comprehensive gift merit explanations, legal notice links, and payment disclaimers per Japanese e-commerce standards
@@ -151,7 +170,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13 -> 14 -> 15 -> 16 -> 16.1 -> 17 -> 18
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13 -> 14 -> 15 -> 16 -> 16.1 -> 16.2 -> 17 -> 18
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -171,6 +190,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 14. Search Consolidation | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 15. Homepage Simplification | v1.2 | 1/1 | Complete | 2026-03-16 |
 | 16. Chat Immersion | v1.2 | 2/2 | Complete | 2026-03-17 |
-| 16.1 Komine v3 Feedback | 2/2 | Complete   | 2026-03-17 | - |
+| 16.1 Komine v3 Feedback | v1.2 | 2/2 | Complete | 2026-03-17 |
+| 16.2 YouTube風UI改修 | v1.2 | 0/2 | Not started | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
 | 18. Polish & Integration | v1.2 | 0/0 | Not started | - |
