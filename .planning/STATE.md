@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: Hashimoto Feedback v3
 status: in_progress
-stopped_at: Completed 16.1-02-PLAN.md
-last_updated: "2026-03-17T08:37:16Z"
-last_activity: 2026-03-17 -- Completed 16.1-02 (gift merit explanations, payment disclaimers, enhanced legal footer)
+stopped_at: Completed quick-15 (YouTube-style status indicators)
+last_updated: "2026-03-17T08:59:35Z"
+last_activity: 2026-03-17 -- Completed quick-15 (YouTube-style status indicators on CharacterCard)
 progress:
   total_phases: 7
   completed_phases: 5
@@ -84,10 +84,12 @@ Recent decisions affecting current work:
 - [16-02]: Conditional mount/unmount (no height animation) per research anti-pattern guidance
 - [16-02]: z-20 panel layer below floating buttons (z-30) and modals (z-50)
 - [16.1-01]: Icon-only pill badges (no text labels) for status -- text only in title tooltip per Komine
-- [16.1-01]: Semi-transparent bg (bg-teal-500/90, bg-pink-500/90) for visibility on any thumbnail
+- [16.1-01]: Semi-transparent bg (bg-teal-500/90, bg-pink-500/90) for visibility on any thumbnail -- SUPERSEDED by quick-15
 - [16.1-02]: paymentDisclaimer keys separate from paymentNotice (page-level vs modal-level notices)
 - [16.1-02]: Gift merit displayed in two places: shop page header callout and GiftModal confirm step
 - [16.1-02]: Legal footer upgraded to text-sm with underlines and teal hover for better visibility
+- [quick-15]: YouTube-style status indicators -- teal progress bar for isPlayed, white NEW badge for isUpdated
+- [quick-15]: Conditional NEW badge offset (right-9) when favorite heart present to avoid overlap
 
 ### Pending Todos
 
@@ -104,6 +106,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T08:37:16Z
-Stopped at: Completed 16.1-02-PLAN.md (Phase 16.1 complete)
+Last session: 2026-03-17T08:59:35Z
+Stopped at: Completed quick-15 (YouTube-style status indicators)
 Resume file: None
