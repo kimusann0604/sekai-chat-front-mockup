@@ -99,6 +99,12 @@ None yet.
 
 - Phase 16.1 inserted after Phase 16: Komine v3 Feedback (URGENT) -- キャラカード状態アイコン化、応援アイテムメリット説明、ショップ法的表記導線、決済注意事項表示
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 15 | キャラクターカードのステータスバッジをYouTube風UIに変更 | 2026-03-17 | c0d0458 | [15-youtube-ui](./quick/15-youtube-ui/) |
+
 ### Blockers/Concerns
 
 - [Phase 17]: Profile tab grouping not explicitly specified by Hashimoto -- use recommended default
