@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: Hashimoto Feedback v3
-status: completed
-stopped_at: Completed 16-02-PLAN.md
-last_updated: "2026-03-17T07:58:45Z"
-last_activity: 2026-03-17 -- Completed 16-02 (bottom panel toggle with character intro + comments mutual exclusion)
+status: in_progress
+stopped_at: Completed 16.1-01-PLAN.md
+last_updated: "2026-03-17T08:31:23Z"
+last_activity: 2026-03-17 -- Completed 16.1-01 (character card status badges to thumbnail overlay)
 progress:
-  total_phases: 6
+  total_phases: 7
   completed_phases: 4
-  total_plans: 7
-  completed_plans: 7
+  total_plans: 9
+  completed_plans: 8
   percent: 100
 ---
 
@@ -21,21 +21,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** A complete, polished frontend mockup that a dev agency can reference to build the exact look and feel of the Sekai Chat platform
-**Current focus:** Phase 16 - Chat Immersion (v1.2 Hashimoto Feedback v3)
+**Current focus:** Phase 16.1 - Komine v3 Feedback (v1.2 Hashimoto Feedback v3)
 
 ## Current Position
 
-Phase: 16 of 18 (Chat Immersion) -- Phase 16 COMPLETE
-Plan: 2 of 2 in current phase (16-01, 16-02 done)
-Status: Phase 16 complete
-Last activity: 2026-03-17 -- Completed 16-02 (bottom panel toggle with character intro + comments mutual exclusion)
+Phase: 16.1 of 18 (Komine v3 Feedback) -- In progress
+Plan: 1 of 2 in current phase (16.1-01 done)
+Status: Phase 16.1 in progress
+Last activity: 2026-03-17 -- Completed 16.1-01 (character card status badges to thumbnail overlay)
 
-Progress: [##########] 100% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1, phase 16 done 2/2)
+Progress: [##########] 97% (v1.0+v1.1 complete, v1.2 phase 13 done 2/2, phase 14 done 2/2, phase 15 done 1/1, phase 16 done 2/2, phase 16.1 done 1/2)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 35 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01 + 16-01 + 16-02)
+- Total plans completed: 36 (Phases 1-12 + 13-01 + 13-02 + 14-01 + 14-02 + 15-01 + 16-01 + 16-02 + 16.1-01)
 - Average duration: ~13 min
 - Total execution time: ~7 hours 25 min
 
@@ -83,10 +83,16 @@ Recent decisions affecting current work:
 - [16-02]: Fixed positioning with max-h-[60vh] for bottom panel overlay to avoid scroll jumps
 - [16-02]: Conditional mount/unmount (no height animation) per research anti-pattern guidance
 - [16-02]: z-20 panel layer below floating buttons (z-30) and modals (z-50)
+- [16.1-01]: Icon-only pill badges (no text labels) for status -- text only in title tooltip per Komine
+- [16.1-01]: Semi-transparent bg (bg-teal-500/90, bg-pink-500/90) for visibility on any thumbnail
 
 ### Pending Todos
 
 None yet.
+
+### Roadmap Evolution
+
+- Phase 16.1 inserted after Phase 16: Komine v3 Feedback (URGENT) -- キャラカード状態アイコン化、応援アイテムメリット説明、ショップ法的表記導線、決済注意事項表示
 
 ### Blockers/Concerns
 
@@ -95,6 +101,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-17T07:58:45Z
-Stopped at: Completed 16-02-PLAN.md
+Last session: 2026-03-17T08:31:23Z
+Stopped at: Completed 16.1-01-PLAN.md
 Resume file: None
