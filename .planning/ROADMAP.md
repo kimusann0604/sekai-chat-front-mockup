@@ -108,6 +108,23 @@ Plans:
 - [x] 16-01-PLAN.md -- Shell hiding + header removal + floating skeleton-style action buttons
 - [x] 16-02-PLAN.md -- Collapsible character intro panel + comments bottom panel + mutual exclusion toggle
 
+### Phase 16.1: Komine v3 Feedback (INSERTED)
+
+**Goal:** Character cards express played/updated status via compact thumbnail overlay badges instead of text rows, and the shop page provides comprehensive gift merit explanations, legal notice links, and payment disclaimers per Japanese e-commerce standards
+**Requirements**: KV3-01, KV3-02, KV3-03, KV3-04
+**Depends on:** Phase 16
+**Success Criteria** (what must be TRUE):
+  1. Character cards show played/updated status as small pill badges overlaid on the thumbnail, not as a separate icon row below tags
+  2. The shop page gift section includes a merit summary explaining what support gifts can do (relationship, reactions, fan rank)
+  3. The GiftModal confirm step shows benefit descriptions before payment notices
+  4. A comprehensive payment disclaimer section appears on the shop page with all Komine-specified items (minors, refunds, expiry, auto-renewal, etc.)
+  5. The legal footer on the shop page has enhanced visibility with heading and underlined links
+**Plans:** 2 plans
+
+Plans:
+- [ ] 16.1-01-PLAN.md -- Character card status badges (thumbnail overlay)
+- [ ] 16.1-02-PLAN.md -- Shop gift merit + payment disclaimers + legal footer enhancement
+
 ### Phase 17: New Pages
 **Goal**: Users can access a comprehensive tabbed profile page, browse a public creator page with character grid and follow functionality, and view full rankings on a dedicated page
 **Depends on**: Phase 13
@@ -134,7 +151,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13 -> 14 -> 15 -> 16 -> 16.1 -> 17 -> 18
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -151,8 +168,9 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 11. Hashimoto Feedback v2 | v1.1 | 3/3 | Complete | 2026-03-13 |
 | 12. UX Review v2 (Saitou) | v1.1 | 2/2 | Complete | 2026-03-13 |
 | 13. Layout Foundation | v1.2 | 2/2 | Complete | 2026-03-16 |
-| 14. Search Consolidation | v1.2 | Complete    | 2026-03-16 | 2026-03-16 |
-| 15. Homepage Simplification | 1/1 | Complete    | 2026-03-16 | - |
+| 14. Search Consolidation | v1.2 | 2/2 | Complete | 2026-03-16 |
+| 15. Homepage Simplification | v1.2 | 1/1 | Complete | 2026-03-16 |
 | 16. Chat Immersion | v1.2 | 2/2 | Complete | 2026-03-17 |
+| 16.1 Komine v3 Feedback | v1.2 | 0/2 | Not started | - |
 | 17. New Pages | v1.2 | 0/0 | Not started | - |
 | 18. Polish & Integration | v1.2 | 0/0 | Not started | - |
